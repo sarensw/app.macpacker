@@ -16,7 +16,7 @@ export default function Header({ locale, t }: HeaderProps) {
     { name: t.nav.features, href: `${home}#features` },
     { name: t.nav.docs, href: `${home}/docs` },
     { name: t.nav.changelog, href: `${home}/changelog` },
-    { name: t.nav.blog, href: `${home}/blog` },
+    { name: t.nav.compare, href: `${home}/compare` },
   ];
 
   return (

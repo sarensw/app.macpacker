@@ -4,7 +4,7 @@
     "formats": "Formats",
     "changelog": "Changelog",
     "docs": "Docs",
-    "blog": "Blog",
+    "compare": "Compare",
     "downloadCta": "Download"
   },
   "hero": {
@@ -92,7 +92,7 @@
       },
       {
         "q": "How is MacPacker different from Keka?",
-        "a": "Keka focuses on creating and extracting archives across many formats with strong compression options. MacPacker leads with looking inside archives before anything is extracted: browse contents, preview files, navigate nested archives, and pull out individual files — and it also creates and edits ZIP and 7z archives. Both are open source; Keka still covers more formats for compression."
+        "a": "Keka focuses on creating and extracting archives across many formats with strong compression options. MacPacker leads with looking inside archives before anything is extracted: browse contents, preview files, navigate nested archives, and pull out individual files — and it also creates and edits ZIP and 7z archives. MacPacker is open source (GPL-3.0), Keka is proprietary; Keka still covers more formats for compression."
       },
       {
         "q": "Is MacPacker safe to use?",
@@ -231,7 +231,7 @@
     "backToHome": "Back to home"
   },
   "meta": {
-    "title": "MacPacker — Preview & Extract Any Archive on macOS",
+    "title": "MacPacker — Free, Open-Source Archiver for Mac",
     "titleTemplate": "%s | MacPacker",
     "description": "MacPacker is a free, open-source macOS archive manager. Preview nested archives, peek inside without extracting, and drag out only the files you need.",
     "siteName": "MacPacker"
@@ -261,6 +261,7 @@
     "featuredLead": "Featured in",
     "listedLead": "Listed in",
     "listedStars": "{n} stars",
+    "directoriesLead": "Also listed on",
     "featuresTitle": "What it does",
     "browseTitle": "Browse archives like folders",
     "browseBody": "Open an archive and move through it in a native window, the way you move through folders in Finder.",

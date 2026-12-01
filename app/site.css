@@ -670,6 +670,8 @@
   .b-get .b-icon { width: clamp(55px, 5.1vw, 67px); height: clamp(55px, 5.1vw, 67px); margin-bottom: 0; }
   .b-get .b-h2 { margin-bottom: 0; }
 
+  .b-listed { padding-bottom: clamp(48px, 6vw, 80px); }
+
   /* ─── CHINESE ─── PingFang wants normal tracking and more leading */
 
   [lang="zh"] .b-hero h1 { max-width: none; font-size: clamp(28px, 4.23vw, 50px); letter-spacing: 0; line-height: 1.16; }

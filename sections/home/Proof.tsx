@@ -7,9 +7,9 @@ interface ProofProps {
   t: Translations;
 }
 
-// HelloGitHub's magazine featured MacPacker; the big curated Mac lists and CurlShip
-// list it. Stars are each one's own on GitHub, checked 2026-11-19 and written the way
-// GitHub's Star button shows them.
+// HelloGitHub's magazine featured MacPacker; the big curated Mac lists list it. Stars are
+// each one's own on GitHub, checked 2026-11-19 and written the way GitHub's Star button
+// shows them. Directories that want a link back are in Listed.tsx.
 const FEATURED = [
   {
     name: "HelloGitHub",
@@ -28,10 +28,6 @@ const LISTINGS = [
   },
   { name: "Open Source Mac OS Apps", stars: "51.5k", href: "https://github.com/serhii-londar/open-source-mac-os-apps" },
   { name: "Awesome macOS", stars: "19.5k", href: "https://github.com/iCHAIT/awesome-macOS" },
-  // CurlShip's link to us is dofollow only while https://macpacker.app/ links back
-  // (their bot checks hourly). Any plain link counts, their badge is optional, but
-  // never with rel="nofollow", "ugc" or "sponsored".
-  { name: "CurlShip", href: "https://curlship.com" },
 ];
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
