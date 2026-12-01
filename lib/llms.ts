@@ -258,7 +258,7 @@ ${homeFaq}
 
 ## How MacPacker compares to other macOS archivers
 
-Compiled 10 August 2026 against the app versions listed below. MacPacker is an archive browser: its strength is opening and inspecting formats, and it writes ZIP only.
+Compiled 10 August 2026 against the app versions listed below; MacPacker's write, split and encryption entries rechecked 2 December 2026 against 1.3.1. MacPacker is an archive browser: its strength is opening and inspecting formats. It creates and edits ZIP and 7z archives, optionally with a password (AES-256) and split into volumes.
 
 ### All five apps
 

@@ -39,11 +39,11 @@ describe("llms.txt builders", () => {
     expect(txt).not.toMatch(/[●◑○]/);
   });
 
-  it("llms-full.txt states MacPacker's write support as ZIP only", () => {
+  it("llms-full.txt states MacPacker's write support as ZIP and 7z", () => {
     const txt = buildLlmsFullTxt(releaseFixture);
 
-    // The ZIP row is the one place MacPacker writes; 7z is read-only for it.
     expect(txt).toMatch(/^ZIP \(\.zip[^)]*\): MacPacker yes\/yes/m);
-    expect(txt).toMatch(/^7z \(\.7z\): MacPacker yes\/no/m);
+    expect(txt).toMatch(/^7z \(\.7z\): MacPacker yes\/yes/m);
+    expect(txt).not.toMatch(/writes ZIP only/);
   });
 });

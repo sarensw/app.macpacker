@@ -32,7 +32,7 @@ export const zhCompare: {
     matrixIntroPair:
       "**读取**指应用能列出压缩包内容并从中提取。**写入**指应用能生成该格式 —— 创建它，以及在注明处更新它。两款都不支持的格式不会列出。",
     capsIntro: "格式覆盖只是一半。下面这些行关乎压缩包打开之后你能对它做什么。",
-    compiled: "编译于 2026 年 8 月 10 日，对应上方列出的版本。",
+    compiled: "编译于 2026 年 8 月 10 日，对应上方列出的版本。MacPacker 的写入、分卷与加密条目已于 2026 年 12 月 2 日对照 1.3.1 复核。",
     sections: {
       contenders: "参与对比的应用",
       matrix: "格式对照表",
@@ -104,7 +104,7 @@ export const zhCompare: {
     },
     "write-encrypted-archives": {
       label: "写入加密压缩包",
-      note: "输出时使用 AES-256。MacPacker 的保存面板只提供格式与压缩级别。",
+      note: "输出时使用 AES-256。",
     },
     "modify-an-archive-in-place": {
       label: "就地修改压缩包",
@@ -139,8 +139,8 @@ export const zhCompare: {
     "分两步：先打包 tar，再压缩。没有一条命令能一次完成。",
     "写入 JAR、APK、IPA 之类，写的就是一个 ZIP 容器：这些应用都不会生成让平台安装包真正合法所需的签名或清单。",
     "Keka 的 AAR 指 Apple Archive 格式（`.aar`、`.yaa`）。MacPacker 的 `.aar` 是与之无关的、基于 ZIP 的 Android Archive。",
-    "MacPacker 只合并分卷 ZIP —— 跨卷（`.z01`…）与数字编号（`.zip.001`…）。分卷 RAR 或 7z 不被识别。",
-    "仅限 ZIP。",
+    "MacPacker 能合并分卷 ZIP —— 跨卷（`.z01`…）与数字编号（`.zip.001`…），以及分卷 7z（`.7z.001`…）。",
+    "仅限 ZIP 与 7z。",
     "7-Zip 的 macOS 版本是控制台程序：`7zz l` 能列出压缩包内容，但没有窗口。",
     "`unar` 与 `lsar` 命令行工具需要单独下载，不随应用提供。",
     "MacPacker 能读取 tar.zst，但不支持 tar.br。",

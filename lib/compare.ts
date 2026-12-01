@@ -1,7 +1,9 @@
 /**
  * Mac archiver comparison — MacPacker vs 7-Zip vs The Unarchiver vs Keka vs BetterZip.
  *
- * Compiled 10 August 2026 against the app versions listed in `apps`.
+ * Compiled 10 August 2026 against the app versions listed in `apps`. MacPacker's write,
+ * split and encryption entries were rechecked on 2 December 2026 against 1.3.1's source
+ * and release notes.
  *
  * This is a customer- and AI-facing page: keep every string here publishable.
  * No internal file or symbol names, no unreleased roadmap, no notes on how a
@@ -59,7 +61,7 @@ export const apps: CompareApp[] = [
   {
     id: "macpacker",
     name: "MacPacker",
-    version: "1.3.0",
+    version: "1.3.1",
     price: "Free",
     licence: "GPL-3.0, open source",
     requires: "macOS 14.6+",
@@ -110,7 +112,7 @@ export const bands: FormatBand[] = [
     rows: [
       { label: "ZIP", ext: ".zip .jar .war .apk .ipa .appx .xpi .epub .cbz", cells: "yy yy yn yy yy", fn: {0: 6, 1: 9, 3: 9, 7: 9, 9: 9} },
       { label: "ZIPX", ext: ".zipx", cells: "yn pn yn yn yn", fn: {2: 1, 8: 2} },
-      { label: "7z", ext: ".7z", cells: "yn yy yn yy yy" },
+      { label: "7z", ext: ".7z", cells: "yy yy yn yy yy" },
       { label: "RAR / RAR5", ext: ".rar .cbr .r00", cells: "yn yn yn yn yp", fn: {9: 3} },
       { label: "TAR", ext: ".tar", cells: "yn yy yn yy yy" },
       { label: "ARJ", ext: ".arj", cells: "yn yn pn nn yn", fn: {4: 4} },
@@ -212,9 +214,9 @@ export const bands: FormatBand[] = [
 
 export const capabilities: CapabilityRow[] = [
   { id: "open-split-multi-volume-sets", label: "Open split / multi-volume sets", note: "Joining archives that arrive as .001, .z01 or .r00 parts.", cells: "p y y y y", fn: {0: 11} },
-  { id: "create-split-volumes", label: "Create split volumes", note: "Writing an archive across several sized parts.", cells: "n y n y y" },
+  { id: "create-split-volumes", label: "Create split volumes", note: "Writing an archive across several sized parts.", cells: "y y n y y" },
   { id: "open-password-protected-archives", label: "Open password-protected archives", note: "Prompting for a password and decrypting on read.", cells: "y y y y y" },
-  { id: "write-encrypted-archives", label: "Write encrypted archives", note: "AES-256 on output. MacPacker's save panel exposes format and compression level only.", cells: "n y n y y" },
+  { id: "write-encrypted-archives", label: "Write encrypted archives", note: "AES-256 on output.", cells: "y y n y y" },
   { id: "modify-an-archive-in-place", label: "Modify an archive in place", note: "Adding, deleting or renaming entries without a full unpack-and-repack.", cells: "p y n n y", fn: {0: 12} },
   { id: "archive-browser", label: "Archive browser", note: "A window that lists an archive's contents before you extract anything.", cells: "y p n n y", fn: {1: 13} },
   { id: "browse-nested-archives", label: "Browse nested archives", note: "Opening an archive that sits inside another, without extracting the outer one first.", cells: "y n n n n" },
@@ -234,8 +236,8 @@ export const footnotes: string[] = [
   "Two passes: the tar is built first, then compressed. There is no single command for it.",
   "Writing a JAR, APK, IPA or similar means writing a ZIP container: none of these apps produce the signing or manifests that make a valid platform package.",
   "Keka's AAR is the Apple Archive format (`.aar`, `.yaa`). MacPacker's `.aar` is the unrelated ZIP-based Android Archive.",
-  "MacPacker joins split ZIP sets only — spanned (`.z01`…) and numeric (`.zip.001`…). Split RAR or 7z sets are not recognised.",
-  "ZIP only.",
+  "MacPacker joins split ZIP sets — spanned (`.z01`…) and numeric (`.zip.001`…) — and split 7z sets (`.7z.001`…).",
+  "ZIP and 7z only.",
   "The macOS build of 7-Zip is a console binary: `7zz l` lists an archive, but there is no window.",
   "The `unar` and `lsar` tools are a separate download from the app.",
   "MacPacker reads tar.zst but not tar.br.",
@@ -256,7 +258,7 @@ export const copy = {
   matrixIntro: "**Read** means the app can list an archive's contents and extract from it. **Write** means the app can produce that format — creating it, and where noted updating it. A format appears here if at least one of the five supports it.",
   matrixIntroPair: "**Read** means the app can list an archive's contents and extract from it. **Write** means the app can produce that format — creating it, and where noted updating it. Formats neither app handles are left out.",
   capsIntro: "Format coverage is half the picture. These rows cover what you can do with an archive once it opens.",
-  compiled: "Compiled 10 August 2026, against the versions listed above.",
+  compiled: "Compiled 10 August 2026, against the versions listed above. MacPacker's write, split and encryption entries rechecked 2 December 2026, against 1.3.1.",
   sections: {
     contenders: "The apps",
     matrix: "Format matrix",
