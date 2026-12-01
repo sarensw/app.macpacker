@@ -133,19 +133,19 @@ export const formats: FormatEntry[] = [
       "RAR is a proprietary archive format known for high compression ratios and multi-part archives. macOS has no built-in RAR support.",
     articleTitle: archiveTitle("RAR"),
     articleIntro:
-      "RAR archives are common for large file downloads, game mods, and multi-part archives. Unlike ZIP, macOS cannot open RAR files natively — you need a third-party tool like Keka or MacPacker to extract them.",
+      "RAR archives are common for large file downloads, game mods, and multi-part archives. Unlike ZIP, macOS cannot open RAR files natively — you need a third-party tool like MacPacker or Keka to extract them.",
     defaultMethod: {
-      tool: "Keka or unrar (third-party)",
-      command: "unrar x archive.rar",
+      tool: "Keka or unar (third-party)",
+      command: "unar archive.rar",
       steps: [
-        "Install unrar via Homebrew: brew install unrar",
+        "Install unar via Homebrew: brew install unar",
         "Open Terminal and navigate to the folder containing the .rar file.",
-        "Run: unrar x archive.rar",
+        "Run: unar archive.rar",
         "Alternatively, install Keka from the App Store and double-click the .rar file.",
       ],
-      supportsSelectiveExtraction: false,
+      supportsSelectiveExtraction: true,
       notes:
-        "macOS has no built-in RAR support. Keka extracts the entire archive. The unrar command supports extracting specific files with: unrar e archive.rar path/to/file",
+        "macOS has no built-in RAR support. Keka extracts the entire archive. The unar command can also extract only specific files: unar archive.rar path/to/file",
     },
     macpackerSelectiveExtraction: true,
     keywords: [
@@ -165,12 +165,12 @@ export const formats: FormatEntry[] = [
       {
         question: "Is there a free RAR extractor for Mac?",
         answer:
-          "Yes. MacPacker is a free, open-source archive manager that supports RAR files. You can also use Keka (free from the developer's site) or install unrar via Homebrew.",
+          "Yes. MacPacker is a free, open-source archive manager that supports RAR files. You can also use Keka (free from the developer's site) or install unar via Homebrew.",
       },
       {
         question: "Can I extract a single file from a RAR archive on Mac?",
         answer:
-          "With MacPacker, yes — open the .rar file, browse the contents, and drag out only the files you need. With the command line, use: unrar e archive.rar path/to/file",
+          "With MacPacker, yes — open the .rar file, browse the contents, and drag out only the files you need. With the command line, use: unar archive.rar path/to/file",
       },
     ],
     relatedFormats: ["zip", "7z", "tar"],
@@ -913,11 +913,11 @@ export const formats: FormatEntry[] = [
     articleIntro:
       "LHA (also known as LZH or LHarc) is an archive format that was especially popular in Japan and the Amiga computing community. While uncommon today, LHA archives are still found in retro computing archives, Japanese software distributions, and Amiga preservation projects.",
     defaultMethod: {
-      tool: "lha via Homebrew (third-party)",
-      command: "lha x archive.lha",
+      tool: "unar via Homebrew (third-party)",
+      command: "unar archive.lha",
       steps: [
-        "Install lha via Homebrew: brew install lha",
-        "Run: lha x archive.lha",
+        "Install unar via Homebrew: brew install unar",
+        "Run: unar archive.lha",
         "Alternatively, use 7-Zip: 7zz x archive.lha",
       ],
       supportsSelectiveExtraction: false,
@@ -934,7 +934,7 @@ export const formats: FormatEntry[] = [
       {
         question: "How do I open an LHA or LZH file on Mac?",
         answer:
-          "Use MacPacker to open LHA/LZH files with a visual browser. Alternatively, install lha via Homebrew (brew install lha) and run: lha x archive.lha",
+          "Use MacPacker to open LHA/LZH files with a visual browser. Alternatively, install unar via Homebrew (brew install unar) and run: unar archive.lha",
       },
     ],
     relatedFormats: ["lzh", "arj", "zip"],
@@ -952,11 +952,11 @@ export const formats: FormatEntry[] = [
     articleIntro:
       "LZH files use the same format as LHA — the extension is simply an alternative naming convention that was particularly popular in Japanese computing. If you've encountered a .lzh file on macOS, the extraction process is identical to LHA.",
     defaultMethod: {
-      tool: "lha via Homebrew (third-party)",
-      command: "lha x archive.lzh",
+      tool: "unar via Homebrew (third-party)",
+      command: "unar archive.lzh",
       steps: [
-        "Install lha via Homebrew: brew install lha",
-        "Run: lha x archive.lzh",
+        "Install unar via Homebrew: brew install unar",
+        "Run: unar archive.lzh",
         "Alternatively, use 7-Zip: 7zz x archive.lzh",
       ],
       supportsSelectiveExtraction: false,
@@ -972,7 +972,7 @@ export const formats: FormatEntry[] = [
       {
         question: "What is the difference between LHA and LZH?",
         answer:
-          "LHA and LZH are the same archive format. The .lzh extension is an alternative naming convention. Both can be opened with MacPacker or extracted with the lha command-line tool.",
+          "LHA and LZH are the same archive format. The .lzh extension is an alternative naming convention. Both can be opened with MacPacker or extracted with the unar command-line tool.",
       },
     ],
     relatedFormats: ["lha", "arj", "zip"],

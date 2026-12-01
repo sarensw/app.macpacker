@@ -11,11 +11,11 @@ const baseUrl = SITE_URL;
 // which sections actually changed instead of seeing "everything updated today"
 // on every deploy.
 const LASTMOD = {
-  home: "2026-11-06",
+  home: "2026-12-02",
   changelog: "2026-11-06",
   docs: "2026-06-29",
-  docsArticle: "2026-05-23",
-  compare: "2026-08-10",
+  docsArticle: "2026-12-02",
+  compare: "2026-12-02",
   press: "2026-06-15",
   blog: "2026-06-15",
   privacy: "2026-06-15",

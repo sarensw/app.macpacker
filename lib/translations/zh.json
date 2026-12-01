@@ -4,7 +4,7 @@
     "formats": "格式",
     "changelog": "更新日志",
     "docs": "文档",
-    "blog": "博客",
+    "compare": "对比",
     "downloadCta": "下载"
   },
   "hero": {
@@ -92,7 +92,7 @@
       },
       {
         "q": "MacPacker 与 Keka 有何不同？",
-        "a": "Keka 专注于在多种格式下创建和解压压缩包，并提供强大的压缩选项。MacPacker 以在解压之前查看压缩包内部为核心：浏览内容、预览文件、导航嵌套压缩包、提取单个文件——它也能创建和编辑 ZIP 和 7z 压缩包。两者都是开源软件；在压缩方面 Keka 仍支持更多格式。"
+        "a": "Keka 专注于在多种格式下创建和解压压缩包，并提供强大的压缩选项。MacPacker 以在解压之前查看压缩包内部为核心：浏览内容、预览文件、导航嵌套压缩包、提取单个文件——它也能创建和编辑 ZIP 和 7z 压缩包。MacPacker 是开源软件（GPL-3.0），Keka 是专有软件；在压缩方面 Keka 仍支持更多格式。"
       },
       {
         "q": "MacPacker 安全吗？",
@@ -231,7 +231,7 @@
     "backToHome": "返回首页"
   },
   "meta": {
-    "title": "MacPacker — 在 macOS 上预览和提取任何压缩包",
+    "title": "MacPacker — 免费开源的 Mac 压缩与解压软件",
     "titleTemplate": "%s | MacPacker",
     "description": "MacPacker 是一款免费、开源的 macOS 压缩包管理器。无需解压即可预览嵌套压缩包、查看文件内容，并只拖出你需要的文件。支持 ZIP、RAR、7z、DMG 等 45 种格式。",
     "siteName": "MacPacker"
@@ -261,6 +261,7 @@
     "featuredLead": "入选",
     "listedLead": "收录于",
     "listedStars": "{n} 星标",
+    "directoriesLead": "另收录于",
     "featuresTitle": "它能做什么",
     "browseTitle": "像浏览文件夹一样浏览压缩包",
     "browseBody": "打开压缩包，在原生窗口中逐层浏览，就像在访达里浏览文件夹一样。",

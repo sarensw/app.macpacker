@@ -51,14 +51,14 @@ describe("English page - header", () => {
     expect(screen.getByRole("banner")).toHaveTextContent("MacPacker");
   });
 
-  it("links Features, Docs, Changelog and Blog", async () => {
+  it("links Features, Docs, Changelog and Compare", async () => {
     await renderEnPage();
     const nav = screen.getByRole("navigation");
     for (const [label, href] of [
       ["Features", "/en#features"],
       ["Docs", "/en/docs"],
       ["Changelog", "/en/changelog"],
-      ["Blog", "/en/blog"],
+      ["Compare", "/en/compare"],
     ]) {
       expect(nav.querySelector(`a[href="${href}"]`)?.textContent).toBe(label);
     }
@@ -68,6 +68,18 @@ describe("English page - header", () => {
     await renderEnPage();
     const dl = screen.getByRole("navigation").querySelector('a[href="/en#get"]');
     expect(dl?.textContent).toBe(en.nav.downloadCta);
+  });
+});
+
+describe("English page - directories", () => {
+  // A directory drops its listing, or stops passing the link on, when ours goes missing.
+  it("links back to every directory with a plain link", async () => {
+    const { container } = await renderEnPage();
+    for (const href of ["https://curlship.com", "https://www.trymacapps.com"]) {
+      const link = container.querySelector(`a[href="${href}"]`);
+      expect(link, href).not.toBeNull();
+      expect(link?.getAttribute("rel") ?? "").not.toMatch(/nofollow|ugc|sponsored/);
+    }
   });
 });
 
