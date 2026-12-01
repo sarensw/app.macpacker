@@ -64,17 +64,17 @@ export const zhFormats: Record<string, FormatLocalization> = {
       "RAR 是一种专有压缩格式，以高压缩率和分卷压缩功能著称。macOS 不内置支持 RAR 格式。",
     articleTitle: "如何在 macOS 上从 RAR 压缩包中提取文件",
     articleIntro:
-      "RAR 压缩包常见于大型文件下载、游戏模组和分卷压缩场景。与 ZIP 不同，macOS 无法原生打开 RAR 文件，需要借助 Keka 或 MacPacker 等第三方工具来解压。",
+      "RAR 压缩包常见于大型文件下载、游戏模组和分卷压缩场景。与 ZIP 不同，macOS 无法原生打开 RAR 文件，需要借助 MacPacker 或 Keka 等第三方工具来解压。",
     defaultMethod: {
-      tool: "Keka 或 unrar（第三方工具）",
+      tool: "Keka 或 unar（第三方工具）",
       steps: [
-        "通过 Homebrew 安装 unrar：brew install unrar",
+        "通过 Homebrew 安装 unar：brew install unar",
         "打开 Terminal，进入 .rar 文件所在的文件夹。",
-        "运行：unrar x archive.rar",
+        "运行：unar archive.rar",
         "也可以从 App Store 安装 Keka，然后双击 .rar 文件即可解压。",
       ],
       notes:
-        "macOS 不内置 RAR 支持。Keka 会解压整个压缩包。unrar 命令支持提取特定文件：unrar e archive.rar path/to/file",
+        "macOS 不内置 RAR 支持。Keka 会解压整个压缩包。unar 命令也支持只提取特定文件：unar archive.rar path/to/file",
     },
     faqs: [
       {
@@ -85,12 +85,12 @@ export const zhFormats: Record<string, FormatLocalization> = {
       {
         question: "Mac 上有免费的 RAR 解压工具吗？",
         answer:
-          "有的。MacPacker 是一款免费的开源压缩包管理器，支持 RAR 文件。也可以使用 Keka（开发者官网免费下载）或通过 Homebrew 安装 unrar。",
+          "有的。MacPacker 是一款免费的开源压缩包管理器，支持 RAR 文件。也可以使用 Keka（开发者官网免费下载）或通过 Homebrew 安装 unar。",
       },
       {
         question: "能否在 Mac 上从 RAR 压缩包中提取单个文件？",
         answer:
-          "使用 MacPacker 可以做到 —— 打开 .rar 文件，浏览内容，仅拖出需要的文件即可。使用命令行的话，可运行：unrar e archive.rar path/to/file",
+          "使用 MacPacker 可以做到 —— 打开 .rar 文件，浏览内容，仅拖出需要的文件即可。使用命令行的话，可运行：unar archive.rar path/to/file",
       },
     ],
   },
@@ -592,10 +592,10 @@ export const zhFormats: Record<string, FormatLocalization> = {
     articleIntro:
       "LHA（也称为 LZH 或 LHarc）是一种在日本和 Amiga 计算社区中尤其流行的压缩格式。虽然现在已不常见，但在复古计算档案、日本软件发行包和 Amiga 保存项目中仍然可以找到 LHA 压缩包。",
     defaultMethod: {
-      tool: "通过 Homebrew 安装 lha（第三方工具）",
+      tool: "通过 Homebrew 安装 unar（第三方工具）",
       steps: [
-        "通过 Homebrew 安装 lha：brew install lha",
-        "运行命令：lha x archive.lha",
+        "通过 Homebrew 安装 unar：brew install unar",
+        "运行命令：unar archive.lha",
         "也可以使用 7-Zip：7zz x archive.lha",
       ],
       notes: "macOS 不内置 LHA 支持。",
@@ -604,7 +604,7 @@ export const zhFormats: Record<string, FormatLocalization> = {
       {
         question: "如何在 Mac 上打开 LHA 或 LZH 文件？",
         answer:
-          "您可以使用 MacPacker 以可视化方式打开 LHA/LZH 文件。也可以通过 Homebrew 安装 lha（brew install lha）后运行命令：lha x archive.lha",
+          "您可以使用 MacPacker 以可视化方式打开 LHA/LZH 文件。也可以通过 Homebrew 安装 unar（brew install unar）后运行命令：unar archive.lha",
       },
     ],
   },
@@ -617,10 +617,10 @@ export const zhFormats: Record<string, FormatLocalization> = {
     articleIntro:
       "LZH 文件使用与 LHA 相同的格式，扩展名只是一种在日本计算领域更常用的命名方式。如果您在 macOS 上遇到了 .lzh 文件，其提取方法与 LHA 完全一致。",
     defaultMethod: {
-      tool: "通过 Homebrew 安装 lha（第三方工具）",
+      tool: "通过 Homebrew 安装 unar（第三方工具）",
       steps: [
-        "通过 Homebrew 安装 lha：brew install lha",
-        "运行命令：lha x archive.lzh",
+        "通过 Homebrew 安装 unar：brew install unar",
+        "运行命令：unar archive.lzh",
         "也可以使用 7-Zip：7zz x archive.lzh",
       ],
       notes: "LZH 和 LHA 是相同的格式，只是使用了不同的扩展名。",
@@ -629,7 +629,7 @@ export const zhFormats: Record<string, FormatLocalization> = {
       {
         question: "LHA 和 LZH 有什么区别？",
         answer:
-          "LHA 和 LZH 是同一种压缩格式，.lzh 扩展名只是一种不同的命名方式。两者都可以用 MacPacker 打开，也可以使用 lha 命令行工具进行提取。",
+          "LHA 和 LZH 是同一种压缩格式，.lzh 扩展名只是一种不同的命名方式。两者都可以用 MacPacker 打开，也可以使用 unar 命令行工具进行提取。",
       },
     ],
   },

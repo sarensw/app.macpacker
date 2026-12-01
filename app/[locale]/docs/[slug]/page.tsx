@@ -204,102 +204,35 @@ export default async function ArticlePage({
             <ol className="flex flex-col gap-1.5 m-0 p-0 list-none">
               <li>
                 <a
-                  href="#default-way"
-                  className="text-[14px] text-ink-primary inline-flex items-center gap-2 hover:underline underline-offset-[3px] decoration-[0.5px] decoration-border-strong"
-                >
-                  <span className="text-ink-tertiary" aria-hidden="true">↓</span>
-                  {isZh
-                    ? `在 macOS 上打开 ${format.displayName} 文件的默认方法`
-                    : `The default way to open ${format.displayName} files on macOS`}
-                </a>
-              </li>
-              <li>
-                <a
                   href="#better-way"
                   className="text-[14px] text-ink-primary inline-flex items-center gap-2 hover:underline underline-offset-[3px] decoration-[0.5px] decoration-border-strong"
                 >
                   <span className="text-ink-tertiary" aria-hidden="true">↓</span>
                   {isZh
                     ? `使用 MacPacker 打开 ${format.displayName} 文件`
-                    : `A better way: open ${format.displayName} files with MacPacker`}
+                    : `Open ${format.displayName} files with MacPacker`}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#default-way"
+                  className="text-[14px] text-ink-primary inline-flex items-center gap-2 hover:underline underline-offset-[3px] decoration-[0.5px] decoration-border-strong"
+                >
+                  <span className="text-ink-tertiary" aria-hidden="true">↓</span>
+                  {isZh
+                    ? `在 macOS 上打开 ${format.displayName} 文件的其他方法`
+                    : `Other ways to open ${format.displayName} files on macOS`}
                 </a>
               </li>
             </ol>
           </nav>
-
-          {/* ─── DEFAULT METHOD ─── */}
-          <section id="default-way" className="max-w-[720px] mb-12 scroll-mt-8">
-            <h2 className="text-[22px] font-medium tracking-[-0.015em] text-ink-primary mb-4">
-              {isZh
-                ? `在 macOS 上打开 ${format.displayName} 文件的默认方法`
-                : `The default way to open ${format.displayName} files on macOS`}
-            </h2>
-            <p className="text-[14px] text-ink-secondary mb-4">
-              <strong className="text-ink-primary font-medium">
-                {isZh ? "工具：" : "Tool:"}
-              </strong>{" "}
-              {format.defaultMethod.tool}
-            </p>
-
-            {format.defaultMethod.command && (
-              <div className="bg-[#1b1b1b] rounded-md border-[0.5px] border-border-default py-3 px-4 mb-5 overflow-x-auto">
-                <code className="font-mono text-[13px] text-white/90 whitespace-pre">
-                  <span className="text-white/40 select-none">$ </span>
-                  {format.defaultMethod.command}
-                </code>
-              </div>
-            )}
-
-            <h3 className="text-[15px] font-medium text-ink-primary mb-3 mt-5">
-              {isZh ? "步骤" : "Steps"}
-            </h3>
-            <ol className="list-decimal pl-6 mb-5 marker:text-ink-tertiary">
-              {format.defaultMethod.steps.map((step, i) => (
-                <li
-                  key={i}
-                  className="text-[14px] leading-[1.7] text-ink-secondary mb-2 pl-1"
-                >
-                  {step}
-                </li>
-              ))}
-            </ol>
-
-            {format.defaultMethod.notes && (
-              <div className="bg-bg-surface border-[0.5px] border-border-default rounded-md p-4 text-[13px] leading-[1.6] text-ink-secondary">
-                <strong className="text-ink-primary font-medium">
-                  {isZh ? "注意：" : "Note:"}
-                </strong>{" "}
-                {format.defaultMethod.notes}
-              </div>
-            )}
-          </section>
-
-          {/* ─── SELECTIVE EXTRACTION CALLOUT ─── */}
-          {format.macpackerSelectiveExtraction && (
-            <section className="max-w-[720px] mb-12 bg-bg-surface border-[0.5px] border-border-default rounded-md p-6">
-              <h2 className="text-[17px] font-medium tracking-[-0.01em] text-ink-primary mb-2">
-                {isZh
-                  ? `从 ${format.displayName} 压缩包中提取单个文件`
-                  : `Extract individual files from a ${format.displayName} archive`}
-              </h2>
-              <p className="text-[14px] leading-[1.65] text-ink-secondary m-0">
-                {format.defaultMethod.supportsSelectiveExtraction
-                  ? isZh
-                    ? `虽然默认的 macOS 工具支持选择性提取，但过程通常涉及终端命令。MacPacker 通过可视化文件浏览器让这一切变得简单——只需浏览压缩包内容并拖出所需文件即可。`
-                    : `While the default macOS tools support selective extraction, the process typically involves Terminal commands. MacPacker makes this effortless with a visual file browser — just browse the archive contents and drag out what you need.`
-                  : isZh
-                    ? `macOS 默认工具会提取所有内容，无法选择单个文件。MacPacker 让您可以浏览 ${format.displayName} 压缩包内容，预览文件，并只提取所需的文件——无需提取整个压缩包。`
-                    : `The default macOS tools extract everything — there's no way to pick individual files. MacPacker lets you browse ${format.displayName} archive contents, preview files, and extract only what you need — without unpacking the entire archive.`}
-              </p>
-            </section>
-          )}
 
           {/* ─── MACPACKER SECTION ─── */}
           <section id="better-way" className="max-w-[720px] mb-12 scroll-mt-8">
             <h2 className="text-[22px] font-medium tracking-[-0.015em] text-ink-primary mb-4">
               {isZh
                 ? `使用 MacPacker 打开 ${format.displayName} 文件`
-                : `A better way: open ${format.displayName} files with MacPacker`}
+                : `Open ${format.displayName} files with MacPacker`}
             </h2>
             <p className="text-[15px] leading-[1.7] text-ink-secondary mb-4">
               {isZh
@@ -344,6 +277,73 @@ export default async function ArticlePage({
             latestZipUrl={release.latestZipUrl}
             className="mb-12 max-w-[720px]"
           />
+
+          {/* ─── SELECTIVE EXTRACTION CALLOUT ─── */}
+          {format.macpackerSelectiveExtraction && (
+            <section className="max-w-[720px] mb-12 bg-bg-surface border-[0.5px] border-border-default rounded-md p-6">
+              <h2 className="text-[17px] font-medium tracking-[-0.01em] text-ink-primary mb-2">
+                {isZh
+                  ? `从 ${format.displayName} 压缩包中提取单个文件`
+                  : `Extract individual files from a ${format.displayName} archive`}
+              </h2>
+              <p className="text-[14px] leading-[1.65] text-ink-secondary m-0">
+                {format.defaultMethod.supportsSelectiveExtraction
+                  ? isZh
+                    ? `虽然默认的 macOS 工具支持选择性提取，但过程通常涉及终端命令。MacPacker 通过可视化文件浏览器让这一切变得简单——只需浏览压缩包内容并拖出所需文件即可。`
+                    : `While the default macOS tools support selective extraction, the process typically involves Terminal commands. MacPacker makes this effortless with a visual file browser — just browse the archive contents and drag out what you need.`
+                  : isZh
+                    ? `macOS 默认工具会提取所有内容，无法选择单个文件。MacPacker 让您可以浏览 ${format.displayName} 压缩包内容，预览文件，并只提取所需的文件——无需提取整个压缩包。`
+                    : `The default macOS tools extract everything — there's no way to pick individual files. MacPacker lets you browse ${format.displayName} archive contents, preview files, and extract only what you need — without unpacking the entire archive.`}
+              </p>
+            </section>
+          )}
+
+          {/* ─── DEFAULT METHOD ─── */}
+          <section id="default-way" className="max-w-[720px] mb-12 scroll-mt-8">
+            <h2 className="text-[22px] font-medium tracking-[-0.015em] text-ink-primary mb-4">
+              {isZh
+                ? `在 macOS 上打开 ${format.displayName} 文件的其他方法`
+                : `Other ways to open ${format.displayName} files on macOS`}
+            </h2>
+            <p className="text-[14px] text-ink-secondary mb-4">
+              <strong className="text-ink-primary font-medium">
+                {isZh ? "工具：" : "Tool:"}
+              </strong>{" "}
+              {format.defaultMethod.tool}
+            </p>
+
+            {format.defaultMethod.command && (
+              <div className="bg-[#1b1b1b] rounded-md border-[0.5px] border-border-default py-3 px-4 mb-5 overflow-x-auto">
+                <code className="font-mono text-[13px] text-white/90 whitespace-pre">
+                  <span className="text-white/40 select-none">$ </span>
+                  {format.defaultMethod.command}
+                </code>
+              </div>
+            )}
+
+            <h3 className="text-[15px] font-medium text-ink-primary mb-3 mt-5">
+              {isZh ? "步骤" : "Steps"}
+            </h3>
+            <ol className="list-decimal pl-6 mb-5 marker:text-ink-tertiary">
+              {format.defaultMethod.steps.map((step, i) => (
+                <li
+                  key={i}
+                  className="text-[14px] leading-[1.7] text-ink-secondary mb-2 pl-1"
+                >
+                  {step}
+                </li>
+              ))}
+            </ol>
+
+            {format.defaultMethod.notes && (
+              <div className="bg-bg-surface border-[0.5px] border-border-default rounded-md p-4 text-[13px] leading-[1.6] text-ink-secondary">
+                <strong className="text-ink-primary font-medium">
+                  {isZh ? "注意：" : "Note:"}
+                </strong>{" "}
+                {format.defaultMethod.notes}
+              </div>
+            )}
+          </section>
 
           {/* ─── FAQ ─── */}
           {format.faqs.length > 0 && (
