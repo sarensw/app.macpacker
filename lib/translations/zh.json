@@ -317,5 +317,15 @@
     "faqTitle": "常见问题",
     "getTitle": "下载 MacPacker",
     "getBody": "免费且开源。需要 macOS 14.6 或更高版本。"
+  },
+  "thanks": {
+    "metaTitle": "感谢你的捐赠",
+    "title": "谢谢你！",
+    "lead": "你的捐赠让 MacPacker 能继续免费、开源，惠及你，也惠及每一位使用它的人。",
+    "note": "无论金额多少，每一份捐赠都让我知道 MacPacker 对某个人有用，也让我有动力继续做好下一个版本。感谢你成为其中的一分子。",
+    "signName": "Stephan",
+    "signRole": "MacPacker 开发者",
+    "back": "返回 MacPacker",
+    "news": "查看更新内容"
   }
 }

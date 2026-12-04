@@ -21,7 +21,8 @@ those before non-trivial work.
   `Accept-Language`. UI strings are in `lib/translations/{en,zh}.json` and must keep
   **strict key parity** — enforced by `__tests__/translations.test.ts`.
 - **Routes** under `app/[locale]/`: `page.tsx` (home), `changelog/`, `press/`,
-  `privacy/`, `imprint/`, `blog/`, `compare/` (+ `[slug]`), `docs/` (+ `docs/[slug]`). `layout.tsx` sets `html lang`, fonts, JSON-LD,
+  `privacy/`, `imprint/`, `blog/`, `compare/` (+ `[slug]`), `docs/` (+ `docs/[slug]`), `thanks/`
+  (noindex; PayPal's donate button returns donors there). `layout.tsx` sets `html lang`, fonts, JSON-LD,
   metadata, and `generateStaticParams`.
 - **Server Components by default**, statically rendered (SSG/ISR, `revalidate = 3600`).
   Interactivity is isolated in small client islands under `components/client/`

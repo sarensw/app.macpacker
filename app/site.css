@@ -672,9 +672,77 @@
 
   .b-listed { padding-bottom: clamp(48px, 6vw, 80px); }
 
+  /* ─── THANKS ─── where PayPal sends donors back to: the open-source tile's light, taller */
+
+  .b-thanks {
+    gap: 18px;
+    margin-block: clamp(16px, 3vw, 32px) clamp(56px, 8vw, 104px);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .b-thanks h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .b-thanks .b-lede { max-width: 46ch; font-size: clamp(16px, 1.4vw, 18px); color: var(--ink-soft); text-wrap: balance; }
+
+  /* hearts rise from behind the icon, one after another */
+  .b-thanks-icon { position: relative; }
+  .b-thanks-icon .b-icon { position: relative; z-index: 1; margin-bottom: 0; }
+  .b-thanks-icon svg {
+    position: absolute;
+    bottom: 40%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    fill: #f98129;
+    opacity: 0;
+    animation: b-rise 5s ease-out infinite;
+  }
+  .b-thanks-icon svg:nth-of-type(1) { --x: 10px; margin-left: 12px; fill: #feac34; }
+  .b-thanks-icon svg:nth-of-type(2) { --x: -12px; margin-left: -36px; width: 14px; height: 14px; animation-delay: 1.25s; }
+  .b-thanks-icon svg:nth-of-type(3) { --x: 6px; margin-left: -2px; width: 22px; height: 22px; fill: #f55e22; animation-delay: 2.5s; }
+  .b-thanks-icon svg:nth-of-type(4) { --x: -8px; margin-left: -24px; width: 16px; height: 16px; fill: #feac34; animation-delay: 3.75s; }
+  @keyframes b-rise {
+    0% { opacity: 0; translate: 0 0; scale: 0.5; }
+    20% { opacity: 1; }
+    100% { opacity: 0; translate: var(--x, 0) -84px; scale: 1.15; }
+  }
+
+  /* "Thank you" in every language the app speaks, drifting by, edge to edge */
+  .b-thanks-words {
+    align-self: stretch;
+    margin-inline: calc(-1 * var(--pad));
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+  .b-thanks-words p {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    font-size: clamp(17px, 1.9vw, 22px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    animation: b-drift 90s linear infinite;
+  }
+  .b-thanks-words span { padding-inline: 0.8em; white-space: nowrap; }
+  @keyframes b-drift { to { translate: -50% 0; } }
+
+  .b-thanks-note {
+    max-width: 46ch;
+    margin-top: 6px;
+    padding: 22px 26px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 1px 2px rgba(80, 30, 0, 0.06), 0 12px 32px rgba(80, 30, 0, 0.08);
+    text-align: left;
+  }
+  .b-thanks-note blockquote p { font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .b-thanks-note figcaption { margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); }
+  .b-thanks-note figcaption b { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
+  /* reduced motion: globals.css stops both animations, which leaves the hearts hidden and the line still */
+
   /* ─── CHINESE ─── PingFang wants normal tracking and more leading */
 
   [lang="zh"] .b-hero h1 { max-width: none; font-size: clamp(28px, 4.23vw, 50px); letter-spacing: 0; line-height: 1.16; }
+  [lang="zh"] .b-thanks h1 { letter-spacing: 0; line-height: 1.16; }
   [lang="zh"] .b-h2, [lang="zh"] .b-video b { letter-spacing: 0; line-height: 1.25; }
   [lang="zh"] .b-feat p, [lang="zh"] .b-free p, [lang="zh"] .b-lede, [lang="zh"] .b-faqlist details p { line-height: 1.75; }
   [lang="zh"] .b-spec dt { letter-spacing: 0.02em; }

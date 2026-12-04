@@ -30,6 +30,7 @@ vi.mock("@/lib/release", () => ({
 
 import HomePage from "@/app/[locale]/page";
 import ImprintPage from "@/app/[locale]/imprint/page";
+import ThanksPage, { generateMetadata as thanksMetadata } from "@/app/[locale]/thanks/page";
 import ChangelogPage from "@/app/[locale]/changelog/page";
 import { formatCount, extensionCount } from "@/lib/format-chips";
 
@@ -216,5 +217,16 @@ describe("English imprint page", () => {
     render(<>{jsx}</>);
     expect(screen.getByText(/Goldmühlestraße 65/)).toBeInTheDocument();
     expect(screen.getByText("DE452469174")).toBeInTheDocument();
+  });
+});
+
+// PayPal's donate button returns donors to /thanks.
+describe("English thanks page", () => {
+  it("thanks the donor and stays out of search", async () => {
+    const params = Promise.resolve({ locale: "en" });
+    render(<>{await ThanksPage({ params })}</>);
+    expect(screen.getByRole("heading", { level: 1, name: en.thanks.title })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: en.thanks.back })).toHaveAttribute("href", "/en");
+    expect((await thanksMetadata({ params })).robots).toMatchObject({ index: false });
   });
 });

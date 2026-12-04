@@ -317,5 +317,15 @@
     "faqTitle": "Common questions",
     "getTitle": "Download MacPacker",
     "getBody": "Free and open source. Requires macOS 14.6 or later."
+  },
+  "thanks": {
+    "metaTitle": "Thank you for your donation",
+    "title": "Thank you!",
+    "lead": "Your donation helps keep MacPacker free and open source, for you and for everyone else who uses it.",
+    "note": "Big or small, every donation tells me that MacPacker matters to someone, and it keeps me working on the next release. Thank you for being part of it.",
+    "signName": "Stephan",
+    "signRole": "Developer of MacPacker",
+    "back": "Back to MacPacker",
+    "news": "See what's new"
   }
 }
