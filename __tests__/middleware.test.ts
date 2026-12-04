@@ -5,10 +5,12 @@ vi.mock("next/server", () => {
   class MockNextRequest {
     nextUrl: URL;
     headers: Map<string, string>;
+    method: string;
 
-    constructor(url: string, opts?: { headers?: Record<string, string> }) {
+    constructor(url: string, opts?: { headers?: Record<string, string>; method?: string }) {
       this.nextUrl = new URL(url);
       this.headers = new Map(Object.entries(opts?.headers ?? {}));
+      this.method = opts?.method ?? "GET";
     }
   }
 
@@ -25,11 +27,12 @@ import { middleware } from "@/middleware";
 
 function createRequest(
   path: string,
-  headers: Record<string, string> = {}
+  headers: Record<string, string> = {},
+  method = "GET"
 ) {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { NextRequest } = require("next/server");
-  return new NextRequest(`https://macpacker.app${path}`, { headers });
+  return new NextRequest(`https://macpacker.app${path}`, { headers, method });
 }
 
 describe("middleware", () => {
@@ -104,6 +107,26 @@ describe("middleware", () => {
   it("skips API routes", () => {
     const req = createRequest("/api/test");
     middleware(req);
+    expect(NextResponse.next).toHaveBeenCalled();
+    expect(NextResponse.redirect).not.toHaveBeenCalled();
+  });
+
+  it("sends a PayPal return to the clean thanks page, dropping the donation's details", () => {
+    middleware(createRequest("/thanks?tx=8XY12&amt=5.00&cc=EUR&st=Completed", { "accept-language": "zh-CN" }));
+    const [url, status] = vi.mocked(NextResponse.redirect).mock.calls[0];
+    expect(String(url)).toBe("https://macpacker.app/zh/thanks");
+    expect(status).toBe(303);
+  });
+
+  it("turns a POST to the thanks page into a GET", () => {
+    middleware(createRequest("/en/thanks", {}, "POST"));
+    const [url, status] = vi.mocked(NextResponse.redirect).mock.calls[0];
+    expect(String(url)).toBe("https://macpacker.app/en/thanks");
+    expect(status).toBe(303);
+  });
+
+  it("serves the clean thanks page as it is", () => {
+    middleware(createRequest("/en/thanks"));
     expect(NextResponse.next).toHaveBeenCalled();
     expect(NextResponse.redirect).not.toHaveBeenCalled();
   });
