@@ -500,7 +500,7 @@
 
   /* the numbers tiles: the big thing on top, words below */
   .b-stat { min-height: 0; }
-  .b-feat .b-num, .b-feat .b-exts {
+  .b-feat .b-num {
     margin: 0;
     max-width: none;
     font-size: clamp(48px, 5.2vw, 64px);
@@ -510,7 +510,6 @@
     color: var(--ink);
   }
   .b-feat .b-num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .b-feat .b-exts { display: flex; gap: 0.25em; }
   .b-more { margin-top: auto; font-size: 14.5px; font-weight: 600; color: var(--ink); }
   .b-more::after { content: " ›"; color: var(--mark); }
   .b-feat .b-mono { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
@@ -595,7 +594,7 @@
     color: var(--ink-faint);
   }
   .b-spec dd { margin: 0; font-size: 15px; line-height: 1.55; }
-  /* Supported: everything it reads, then the two it writes, on the same two columns */
+  /* Supported: everything it reads, then everything it writes, on the same two columns */
   .b-caps { display: grid; gap: 28px; }
   .b-cap-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 12px; }
   .b-cap-head b { font-weight: 600; }
@@ -605,6 +604,7 @@
     .b-ext-groups > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; align-items: baseline; }
   }
   .b-ext-label { display: block; padding-top: 1px; font-size: 13px; color: var(--ink-faint); }
+  .b-ext-note { margin: 8px 0 0; }
   .b-ext-grid, .b-langs { display: grid; margin: 0; padding: 0; list-style: none; }
   .b-ext-grid {
     grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));

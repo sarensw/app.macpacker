@@ -6,9 +6,11 @@ import {
   getLocalizedFormatBySlug,
   getLocalizedRelatedFormats,
   getAllFormatSlugs,
+  writtenExtensions,
 } from "@/lib/formats";
 import { getReleaseData } from "@/lib/release";
 import { ogImage, pageMetadata, SITE_URL, snippet } from "@/lib/seo";
+import { formatCount } from "@/lib/format-chips";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DownloadCard from "@/components/DownloadCard";
@@ -57,6 +59,10 @@ export default async function ArticlePage({
   const release = await getReleaseData(locale);
   const isZh = locale === "zh";
   const related = getLocalizedRelatedFormats(slug, locale);
+  // what MacPacker writes of this format: one bullet, if any; it edits all but DMG
+  const written = writtenExtensions(format);
+  const creates = written.length ? [written.map((e) => `.${e}`).join(", ")] : [];
+  const edits = !written.includes("dmg");
 
   const baseUrl = SITE_URL;
 
@@ -236,8 +242,8 @@ export default async function ArticlePage({
             </h2>
             <p className="text-[15px] leading-[1.7] text-ink-secondary mb-4">
               {isZh
-                ? `MacPacker 是一款免费的开源 macOS 压缩包管理器，支持 ${format.displayName} 以及 30 多种其他格式。与默认工具不同，MacPacker 让您可以：`
-                : `MacPacker is a free, open-source macOS archive manager that supports ${format.displayName} and 30+ other formats. Unlike the default tools, MacPacker lets you:`}
+                ? `MacPacker 是一款免费的开源 macOS 压缩包管理器，支持 ${format.displayName} 以及其他 ${formatCount - 1} 种格式。与默认工具不同，MacPacker 让您可以：`
+                : `MacPacker is a free, open-source macOS archive manager that supports ${format.displayName} and ${formatCount - 1} other formats. Unlike the default tools, MacPacker lets you:`}
             </p>
             <ul className="list-none p-0 mb-6">
               {(isZh
@@ -246,6 +252,7 @@ export default async function ArticlePage({
                     "使用 Quick Look 预览文件而无需提取",
                     "通过拖放提取单个文件",
                     "导航嵌套的压缩包（压缩包中的压缩包）",
+                    ...creates.map((list) => `创建 ${list} 文件${edits ? "，也能在已有文件中添加或删除内容" : ""}`),
                     "以原生 SwiftUI 界面享受流畅体验",
                   ]
                 : [
@@ -253,6 +260,7 @@ export default async function ArticlePage({
                     "Preview files with Quick Look without extracting",
                     "Extract individual files via drag and drop",
                     "Navigate nested archives (archives within archives)",
+                    ...creates.map((list) => `Create ${list} files${edits ? ", and add or delete files in existing ones" : ""}`),
                     "Enjoy a native SwiftUI interface that feels right at home on macOS",
                   ]
               ).map((item) => (

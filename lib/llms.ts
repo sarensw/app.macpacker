@@ -1,4 +1,4 @@
-import { formats } from "./formats";
+import { formats, writtenExtensions } from "./formats";
 import {
   countSupport,
   decodeCells,
@@ -8,7 +8,7 @@ import {
 } from "./compare";
 import type { LocalizedComparison, Support } from "./compare";
 import type { ReleaseData } from "./release";
-import { extensionsByCategory, formatCount, type FormatCategoryKey } from "./format-chips";
+import { extensionsByCategory, formatCount, writeExtensions, type FormatCategoryKey } from "./format-chips";
 import { LANGUAGES } from "./languages";
 import { SITE_URL } from "./seo";
 import en from "./translations/en.json";
@@ -38,7 +38,7 @@ export function buildLlmsTxt(release: ReleaseData): string {
 
   return `# MacPacker
 
-> A free, open-source macOS archive manager. Preview nested archives, peek at contents without extracting, drag out only the files you need — and create or edit ZIP and 7z archives. Built with Swift / SwiftUI. macOS 14.6+, Apple Silicon native.
+> A free, open-source macOS archive manager. Preview nested archives, peek at contents without extracting, drag out only the files you need — and create or edit ZIP, 7z, tar, tarball, WIM and ISO archives, or create DMG images. Built with Swift / SwiftUI. macOS 14.6+, Apple Silicon native.
 
 The website (${SITE_URL}) is the marketing and documentation hub. The app itself is at https://github.com/sarensw/MacPacker.
 
@@ -71,6 +71,8 @@ ${en.whatIs.body} It is built by independent developer Stephan Arenswald (https:
 ## Supported formats (${formatCount} total)
 
 ${formatLines}
+
+Creates (${writeExtensions.length}): ${writeExtensions.join(", ")}. Edits all of them but dmg: add or delete files, then save. zip and 7z also take a password (AES-256) and split into volumes.
 
 ## Key pages
 
@@ -106,6 +108,7 @@ This site exposes browser-side tools via the experimental \`navigator.modelConte
 
 - "Install MacPacker" → App Store (simplest), Homebrew (for power users), or DMG (no account needed)
 - "Open a .rar / .7z / .iso / .dmg on Mac" → see /en/docs/{format} for built-in vs MacPacker guidance
+- "Create a .tar.gz / .7z / .iso / .dmg on Mac" → MacPacker: drop the files on its compress window and pick the format, or right-click them in Finder for ZIP, 7z or tar.gz
 - "Report a bug or request a feature" → https://github.com/sarensw/MacPacker/issues/new
 - "Translate the app" → https://poeditor.com/join/project/J2Qq2SUzYr
 `;
@@ -185,6 +188,14 @@ function comparisonSection(data: LocalizedComparison, url: string): string {
   ].join("\n");
 }
 
+// "It also creates .tar.gz files…" for the guides whose format MacPacker writes
+function creates(f: (typeof formats)[number]): string[] {
+  const written = writtenExtensions(f);
+  if (!written.length) return [];
+  const list = written.map((e) => `.${e}`).join(", ");
+  return [`It also creates ${list} files${written.includes("dmg") ? "" : ", and adds or deletes files in existing ones"}.`];
+}
+
 export function buildLlmsFullTxt(release: ReleaseData): string {
   const guides = formats
     .map((f) => {
@@ -206,6 +217,7 @@ export function buildLlmsFullTxt(release: ReleaseData): string {
         f.macpackerSelectiveExtraction
           ? `With MacPacker: browse the ${f.displayName} archive like a folder, preview files with Quick Look, and drag out individual files without extracting everything.`
           : `With MacPacker: open the ${f.displayName} file to inspect its contents before deciding what to extract.`,
+        ...creates(f),
       ];
       if (f.faqs.length > 0) {
         lines.push(``, `FAQ:`);
@@ -236,7 +248,7 @@ export function buildLlmsFullTxt(release: ReleaseData): string {
 
   return `# MacPacker — full site content
 
-> A free, open-source macOS archive manager. Preview nested archives, peek at contents without extracting, drag out only the files you need — and create or edit ZIP and 7z archives. Built with Swift / SwiftUI. macOS 14.6+, Apple Silicon native.
+> A free, open-source macOS archive manager. Preview nested archives, peek at contents without extracting, drag out only the files you need — and create or edit ZIP, 7z, tar, tarball, WIM and ISO archives, or create DMG images. Built with Swift / SwiftUI. macOS 14.6+, Apple Silicon native.
 
 This document contains the full content of ${SITE_URL} in one file, for AI systems and answer engines. Attribution: MacPacker (${SITE_URL}). App license: GPL-3.0. Latest version: ${release.latestVersion}.
 
@@ -258,7 +270,7 @@ ${homeFaq}
 
 ## How MacPacker compares to other macOS archivers
 
-Compiled 10 August 2026 against the app versions listed below; MacPacker's write, split and encryption entries rechecked 2 December 2026 against 1.3.1. MacPacker is an archive browser: its strength is opening and inspecting formats. It creates and edits ZIP and 7z archives, optionally with a password (AES-256) and split into volumes.
+Compiled 10 August 2026 against the app versions listed below; MacPacker's entries rechecked 7 December 2026 against 1.4.0. MacPacker is an archive browser: its strength is opening and inspecting formats. It creates ZIP, 7z, tar, eight tarball formats, WIM, ISO and DMG, and edits all of them but DMG; ZIP and 7z optionally with a password (AES-256) and split into volumes.
 
 ### All five apps
 

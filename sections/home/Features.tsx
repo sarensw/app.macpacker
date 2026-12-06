@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Translations } from "@/lib/i18n";
-import { extensionCount, formatCount } from "@/lib/format-chips";
+import { extensionCount, formatCount, writeExtensions } from "@/lib/format-chips";
 import { LANGUAGES } from "@/lib/languages";
 
 interface FeaturesProps {
@@ -100,10 +100,7 @@ export default function Features({ t }: FeaturesProps) {
 
       <div className="b-grid b-stats">
         <article className="b-tile b-feat b-stat">
-          <p className="b-exts" aria-hidden="true">
-            <span>.zip</span>
-            <span>.7z</span>
-          </p>
+          <p className="b-num">{writeExtensions.length}</p>
           <div>
             <h3>{h.createTitle}</h3>
             <p>{h.createBody}</p>

@@ -30,10 +30,13 @@ those before non-trivial work.
   Page sections live in `sections/home/*`; shared UI in `components/`.
 - **`lib/`** — `i18n.ts`, `release.ts` (live version + download URLs from the S3
   changelog / Sparkle appcast, with `release.fallback.json`), `formats*.ts`,
-  `format-chips.ts` (every count the site states, e.g. "43 formats under 66
-  extensions", comes from here). `format-registry.json` is a copy of the app's
-  `Modules/Sources/Core/Formats/Catalog.json` (id, name, kind, extensions) — sync it
-  when the app adds a format.
+  `format-chips.ts` (every count the site states, e.g. "51 formats under 78
+  extensions", comes from here, and `writeExtensions` lists what the app creates,
+  after `CompressionOptions.Format` in the app). `format-registry.json` is a copy of
+  the app's `Modules/Sources/Core/Formats/Catalog.json` (id, name, kind, extensions) —
+  sync it when the app adds a format. The format counts in the translations are
+  plain text, and a test fails when they disagree with the registry; the write
+  claims there (which formats it creates and edits) need a manual pass.
 - **Home images.** `scripts/cutouts.py` cuts the window and its details out of the
   window captures in `press-kit/assets/screenshots/en/` into `public/img/en/` (used on
   both locales until Chinese captures exist); re-run it after new screenshots.

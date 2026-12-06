@@ -19,6 +19,12 @@
       "extensions": ["arj"]
     },
     {
+      "id": "brotli",
+      "name": "Brotli File",
+      "kind": "compression",
+      "extensions": ["br"]
+    },
+    {
       "id": "bzip2",
       "name": "Bzip2 File",
       "kind": "compression",
@@ -73,10 +79,22 @@
       "extensions": ["lha", "lzh"]
     },
     {
+      "id": "lrzip",
+      "name": "Lrzip File",
+      "kind": "compression",
+      "extensions": ["lrz"]
+    },
+    {
       "id": "lz4",
       "name": "LZ4 File",
       "kind": "compression",
       "extensions": ["lz4"]
+    },
+    {
+      "id": "lzip",
+      "name": "Lzip File",
+      "kind": "compression",
+      "extensions": ["lz"]
     },
     {
       "id": "lzma",
@@ -231,6 +249,11 @@
   ],
   "compounds": [
     {
+      "id": "tar.br",
+      "name": "Brotli Tar Archive",
+      "extensions": ["tbr", "tar.br"]
+    },
+    {
       "id": "tar.bz2",
       "name": "Bzip2 Tar Archive",
       "extensions": ["tbz2", "tbz", "tbzip2", "tb", "tb2", "tar.bz2"]
@@ -239,6 +262,16 @@
       "id": "tar.gz",
       "name": "Gzip Tar Archive",
       "extensions": ["tgz", "tgzip", "tar.gz"]
+    },
+    {
+      "id": "tar.lrz",
+      "name": "Lrzip Tar Archive",
+      "extensions": ["tlrz", "tar.lrz"]
+    },
+    {
+      "id": "tar.lz",
+      "name": "Lzip Tar Archive",
+      "extensions": ["tlz", "tar.lz"]
     },
     {
       "id": "tar.lz4",
