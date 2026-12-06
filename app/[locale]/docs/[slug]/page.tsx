@@ -8,7 +8,7 @@ import {
   getAllFormatSlugs,
 } from "@/lib/formats";
 import { getReleaseData } from "@/lib/release";
-import { ogImage, pageMetadata, SITE_URL } from "@/lib/seo";
+import { ogImage, pageMetadata, SITE_URL, snippet } from "@/lib/seo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import DownloadCard from "@/components/DownloadCard";
@@ -35,7 +35,7 @@ export async function generateMetadata({
       locale,
       path: `/docs/${slug}`,
       title: format.articleTitle,
-      description: format.articleIntro.slice(0, 160),
+      description: snippet(format.articleIntro, locale),
       type: "article",
     }),
     keywords: format.keywords,
@@ -88,7 +88,7 @@ export default async function ArticlePage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: format.articleTitle,
-    description: format.articleIntro.slice(0, 160),
+    description: snippet(format.articleIntro, locale),
     inLanguage: isZh ? "zh-CN" : "en-US",
     author: {
       "@type": "Person",

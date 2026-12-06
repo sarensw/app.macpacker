@@ -29,6 +29,22 @@ export function ogImage(locale: string) {
 }
 
 /**
+ * A search snippet from running text, at most `max` characters (about what
+ * Google shows) and never cut mid-word: whole sentences when they fill most of
+ * it, otherwise cut at a word and ended with "…".
+ */
+export function snippet(text: string, locale: string, max = 160): string {
+  if (text.length <= max) return text;
+  let out = "";
+  for (const { segment } of new Intl.Segmenter(locale, { granularity: "sentence" }).segment(text)) {
+    if ((out + segment).trimEnd().length > max) break;
+    out += segment;
+  }
+  out = out.trimEnd();
+  return out.length >= max * 0.6 ? out : `${text.slice(0, max - 1).replace(/[\s,;:(]*\s+\S*$/, "")}…`;
+}
+
+/**
  * Build a consistent SEO metadata block for a localized route.
  *
  * Every page gets a self-referential canonical, a full hreflang set
