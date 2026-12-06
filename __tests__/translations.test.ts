@@ -3,6 +3,8 @@ import { getTranslations, locales, isValidLocale, defaultLocale } from "@/lib/i1
 import en from "@/lib/translations/en.json";
 import zh from "@/lib/translations/zh.json";
 import { LANGUAGES } from "@/lib/languages";
+import { formatCount, writeExtensions } from "@/lib/format-chips";
+import registry from "@/lib/format-registry.json";
 
 describe("i18n configuration", () => {
   it("has en and zh locales", () => {
@@ -141,5 +143,17 @@ describe("translation content", () => {
         expect(text).toContain(count);
       }
     }
+  });
+
+  // the FAQ and the press kit still said 45 when the registry had 51
+  it("states the format count as the registry has it", () => {
+    const stated = [...JSON.stringify([en, zh]).matchAll(/(\d+) (?:archive and disk-image formats|formats|supported|种(?:压缩包和磁盘镜像)?(?:格式|"))/g)];
+    expect(stated.length).toBeGreaterThan(5);
+    for (const [match, n] of stated) expect(Number(n), match).toBe(formatCount);
+  });
+
+  it("writes only formats the registry knows", () => {
+    const known = [...registry.formats, ...registry.compounds].flatMap((f) => f.extensions);
+    for (const ext of writeExtensions) expect(known, ext).toContain(ext);
   });
 });
