@@ -40,7 +40,7 @@ export async function generateMetadata({
         : `MacPacker vs ${rival}: Format Support Compared`,
       description: isZh
         ? `${formats} 种格式逐项对照：在 macOS 上，MacPacker 与 ${rival} 各自能打开哪些压缩包、安装包与磁盘镜像，又能创建哪些。`
-        : `A format-by-format comparison of MacPacker and ${rival} on macOS — ${formats} archive, package and disk-image formats, showing which each app can open and which it can create.`,
+        : `MacPacker and ${rival} compared on macOS: which of ${formats} archive, package and disk-image formats each app can open, and which it can create.`,
       type: "article",
     }),
     keywords: isZh

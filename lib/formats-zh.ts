@@ -17,6 +17,11 @@ export interface FormatLocalization {
     steps: string[];
     notes?: string;
   };
+  create?: {
+    title: string;
+    steps: string[];
+    notes?: string;
+  };
   faqs: { question: string; answer: string }[];
 }
 
@@ -39,6 +44,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       notes:
         "Archive Utility 始终解压整个压缩包，无法预览内容或提取单个文件。",
     },
+    create: {
+      title: "在 Mac 上创建 ZIP 文件或为其设置密码",
+      steps: [
+        "不设密码：在 Finder 中右键点击文件或文件夹，选择「压缩」。",
+        "在 Terminal 中同样可以：zip -r archive.zip folder",
+        "设置密码：zip -er archive.zip folder。Terminal 会要求输入两次密码。",
+      ],
+      notes:
+        "Finder 无法设置密码，而 zip -er 使用的 ZipCrypto 很容易被破解。MacPacker 使用 AES-256 加密：在快速压缩窗口中打开「选项」，输入密码后再拖入文件。任何加密的 ZIP 中，文件名都保持可读。",
+    },
     faqs: [
       {
         question: "如何在 Mac 上打开 ZIP 文件？",
@@ -55,6 +70,11 @@ export const zhFormats: Record<string, FormatLocalization> = {
         answer:
           "打开 Terminal，运行：unzip archive.zip —— 即可解压所有文件。如需提取特定文件，运行：unzip archive.zip path/to/file.txt",
       },
+      {
+        question: "如何在 Mac 上为 ZIP 文件设置密码？",
+        answer:
+          "在 MacPacker 中选择「文件 > 快速压缩窗口」，打开「选项」，输入密码，然后将文件拖到窗口中。ZIP 会使用 AES-256 加密。在 Terminal 中运行 zip -er archive.zip folder 也会要求输入密码，但使用的是较弱的 ZipCrypto。Finder 无法设置密码。",
+      },
     ],
   },
 
@@ -64,7 +84,7 @@ export const zhFormats: Record<string, FormatLocalization> = {
       "RAR 是一种专有压缩格式，以高压缩率和分卷压缩功能著称。macOS 不内置支持 RAR 格式。",
     articleTitle: "如何在 macOS 上从 RAR 压缩包中提取文件",
     articleIntro:
-      "RAR 压缩包常见于大型文件下载、游戏模组和分卷压缩场景。与 ZIP 不同，macOS 无法原生打开 RAR 文件，需要借助 MacPacker 或 Keka 等第三方工具来解压。",
+      "macOS 无法直接打开 RAR 文件。免费开源的 MacPacker 可以像文件夹一样打开它，解压全部内容或只提取需要的文件。RAR 常见于大型文件下载、游戏模组和分卷压缩包。",
     defaultMethod: {
       tool: "Keka 或 unar（第三方工具）",
       steps: [
@@ -113,6 +133,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       notes:
         "macOS 不内置 7z 支持。可通过 7zz 命令查看内容：7zz l archive.7z，提取特定文件：7zz e archive.7z file.txt",
     },
+    create: {
+      title: "在 Mac 上创建 7z 文件",
+      steps: [
+        "通过 Homebrew 安装 7-Zip：brew install 7zip",
+        "压缩文件夹：7zz a archive.7z folder",
+        "设置密码并隐藏文件名：7zz a -p -mhe=on archive.7z folder。Terminal 会要求输入密码。",
+      ],
+      notes:
+        "在 MacPacker 中，打开快速压缩窗口的「选项」即可设置密码并加密文件名。Archive Utility 和 Windows 资源管理器无法打开加密的 7z 文件，7-Zip、Keka 和 MacPacker 可以。",
+    },
     faqs: [
       {
         question: "如何在 Mac 上打开 7z 文件？",
@@ -149,6 +179,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       ],
       notes:
         "tar 命令支持提取特定文件：tar xf archive.tar path/to/file。可以先用 tar tf archive.tar 查看内容列表。",
+    },
+    create: {
+      title: "在 Mac 上创建 TAR 文件",
+      steps: [
+        "打开 Terminal，进入文件所在的文件夹。",
+        "运行：tar cf archive.tar folder",
+        "如需同时压缩：tar czf archive.tar.gz folder、tar cjf archive.tar.bz2 folder 或 tar cJf archive.tar.xz folder",
+      ],
+      notes:
+        "macOS 会在 tar 中写入自己的元数据。如需排除，例如用于 Linux 服务器：COPYFILE_DISABLE=1 tar --no-xattrs -cf archive.tar folder",
     },
     faqs: [
       {
@@ -187,6 +227,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       notes:
         "Archive Utility 会解压所有内容。Terminal 的 tar 命令支持从 .tar.gz 中选择性提取：tar xzf archive.tar.gz path/to/file",
     },
+    create: {
+      title: "在 Mac 上创建 tar.gz 文件",
+      steps: [
+        "打开 Terminal，进入文件所在的文件夹。",
+        "压缩文件夹：tar czf archive.tar.gz folder",
+        "压缩单个文件：gzip -k file.txt。这会生成 file.txt.gz 并保留原文件。",
+      ],
+      notes:
+        "macOS 会在 tar 中写入自己的元数据。如需排除，例如用于 Linux 服务器：COPYFILE_DISABLE=1 tar --no-xattrs -czf archive.tar.gz folder",
+    },
     faqs: [
       {
         question: "如何在 Mac 上解压 .gz 文件？",
@@ -218,6 +268,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       notes:
         "Terminal 的 tar 命令支持选择性提取：tar xjf archive.tar.bz2 path/to/file",
     },
+    create: {
+      title: "在 Mac 上创建 tar.bz2 文件",
+      steps: [
+        "打开 Terminal，进入文件所在的文件夹。",
+        "压缩文件夹：tar cjf archive.tar.bz2 folder",
+        "压缩单个文件：bzip2 -k file.txt。这会生成 file.txt.bz2 并保留原文件。",
+      ],
+      notes:
+        "macOS 会在 tar 中写入自己的元数据。如需排除，例如用于 Linux 服务器：COPYFILE_DISABLE=1 tar --no-xattrs -cjf archive.tar.bz2 folder",
+    },
     faqs: [
       {
         question: "如何在 Mac 上解压 .bz2 文件？",
@@ -242,23 +302,33 @@ export const zhFormats: Record<string, FormatLocalization> = {
     defaultMethod: {
       tool: "Terminal（系统内置）",
       steps: [
-        "对于单独的 .xz 文件：xz -d file.xz（原地解压）。",
         "对于 .tar.xz 压缩包：tar xJf archive.tar.xz",
-        "如果未安装 xz，可通过 Homebrew 安装：brew install xz",
+        "对于单独的 .xz 文件，先通过 Homebrew 安装 xz：brew install xz",
+        "然后运行：xz -d file.xz（原地解压）。",
       ],
       notes:
-        "较新版本的 macOS 已预装 xz 命令。Terminal 的 tar 命令支持选择性提取：tar xJf archive.tar.xz path/to/file",
+        "macOS 不包含 xz 命令，但内置的 tar 无需它即可读取 .tar.xz。Terminal 的 tar 命令支持选择性提取：tar xJf archive.tar.xz path/to/file",
+    },
+    create: {
+      title: "在 Mac 上创建 tar.xz 文件",
+      steps: [
+        "打开 Terminal，进入文件所在的文件夹。",
+        "压缩文件夹：tar cJf archive.tar.xz folder。系统内置的 tar 无需安装 xz 即可完成。",
+        "压缩单个文件：先安装 xz（brew install xz），再运行 xz -k file.txt。这会生成 file.txt.xz 并保留原文件。",
+      ],
+      notes:
+        "macOS 会在 tar 中写入自己的元数据。如需排除，例如用于 Linux 服务器：COPYFILE_DISABLE=1 tar --no-xattrs -cJf archive.tar.xz folder",
     },
     faqs: [
       {
         question: "如何在 Mac 上解压 .xz 文件？",
         answer:
-          "打开 Terminal，运行：xz -d file.xz。对于 .tar.xz 压缩包：tar xJf archive.tar.xz。注意 xz 格式的 tar 压缩包使用大写 J 标志。",
+          "对于 .tar.xz 压缩包，打开 Terminal 运行：tar xJf archive.tar.xz（注意大写 J）。对于单独的 .xz 文件，先安装 xz（brew install xz），再运行：xz -d file.xz。",
       },
       {
         question: "macOS 支持 XZ 格式吗？",
         answer:
-          "支持。较新版本的 macOS 已内置 xz 命令。也可以使用 MacPacker 打开 .xz 和 .tar.xz 文件，获得可视化浏览体验。",
+          "支持 .tar.xz 压缩包：内置的 tar 可以读取。处理单独 .xz 文件的 xz 命令需通过 Homebrew 安装。也可以使用 MacPacker 打开 .xz 和 .tar.xz 文件，获得可视化浏览体验。",
       },
     ],
   },
@@ -278,6 +348,14 @@ export const zhFormats: Record<string, FormatLocalization> = {
         "对于 .tar.lz4 文件：lz4 -d archive.tar.lz4 | tar xf -",
       ],
       notes: "macOS 默认不包含 lz4 命令行工具。",
+    },
+    create: {
+      title: "在 Mac 上创建 tar.lz4 文件",
+      steps: [
+        "通过 Homebrew 安装 lz4：brew install lz4",
+        "压缩文件夹：tar cf - folder | lz4 > archive.tar.lz4",
+        "压缩单个文件：lz4 file.txt。这会生成 file.txt.lz4 并保留原文件。",
+      ],
     },
     faqs: [
       {
@@ -338,6 +416,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       notes:
         "macOS 会将 DMG 文件挂载为虚拟磁盘，你可以自由浏览和复制文件，但需要先挂载。加密的 DMG 文件会提示输入密码。",
     },
+    create: {
+      title: "在 Mac 上用文件夹创建 DMG",
+      steps: [
+        "打开磁盘工具，选择「文件 > 新建映像 > 基于文件夹新建映像」。",
+        "选择文件夹，为映像命名并存储。如需密码，请先选择一种加密方式。",
+        "在 Terminal 中：hdiutil create -srcfolder folder image.dmg",
+      ],
+      notes:
+        "在 macOS 27 上，hdiutil create 仍可使用，但会提示已弃用。新命令是：diskutil image create from folder image.dmg",
+    },
     faqs: [
       {
         question: "如何在 Mac 上打开 DMG 文件？",
@@ -375,6 +463,16 @@ export const zhFormats: Record<string, FormatLocalization> = {
       ],
       notes:
         "macOS 会将 ISO 镜像挂载为只读卷宗，你可以自由复制其中的文件。某些使用特殊文件系统的 ISO 文件可能无法正常挂载。",
+    },
+    create: {
+      title: "在 Mac 上用文件夹制作 ISO",
+      steps: [
+        "将要放入光盘的所有内容放进一个文件夹。",
+        "打开 Terminal，进入文件所在的文件夹。",
+        "运行：hdiutil makehybrid -iso -joliet -o image.iso folder",
+      ],
+      notes:
+        "-joliet 选项可在 Windows 上保留完整的长文件名。生成的是数据光盘，不能用于启动电脑。",
     },
     faqs: [
       {
@@ -920,6 +1018,287 @@ export const zhFormats: Record<string, FormatLocalization> = {
         question: "如何在 Mac 上提取 TAR.Z 文件？",
         answer:
           "打开 Terminal 运行：uncompress -c archive.tar.Z | tar xf - 即可一步完成解压和提取。MacPacker 也可以直接打开 TAR.Z 文件。",
+      },
+    ],
+  },
+
+  // ── Packages, installers and newer compression (#22) ──
+  zst: {
+    fullName: "Zstandard 压缩包",
+    description:
+      "Zstandard (zstd) 的压缩率通常优于 Gzip，解压速度也快得多。常见于 Linux 软件包和备份。macOS 不内置支持。",
+    articleTitle: "如何在 macOS 上从 ZST (Zstandard) 压缩包中提取文件",
+    articleIntro:
+      "ZST 文件使用 Zstandard (zstd) 压缩，常以 .tar.zst 的形式出现。macOS 无法直接打开，需要使用 MacPacker 或 zstd 命令。Linux 软件包、备份和大型数据集中常会见到这种格式。",
+    defaultMethod: {
+      tool: "通过 Homebrew 安装 zstd（第三方工具）",
+      steps: [
+        "通过 Homebrew 安装 zstd：brew install zstd",
+        "对于单独的 .zst 文件：zstd -d file.zst（保留原文件）。",
+        "对于 .tar.zst 压缩包：tar xf archive.tar.zst。内置的 tar 会调用已安装的 zstd。",
+      ],
+      notes:
+        "macOS 不包含 zstd，Archive Utility 也无法打开 .zst 文件。提取单个文件：tar xf archive.tar.zst path/to/file",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 .zst 文件？",
+        answer:
+          "使用 MacPacker 打开即可，它也能显示 .tar.zst 中的文件夹和文件。在 Terminal 中，先安装 zstd（brew install zstd），再运行：zstd -d file.zst",
+      },
+      {
+        question: "如何在 Mac 上解压 .tar.zst 文件？",
+        answer:
+          "先运行一次 brew install zstd，然后运行：tar xf archive.tar.zst。如果没有 zstd，tar 会报错 “unable to run program zstd”。MacPacker 无需它即可打开 .tar.zst 压缩包。",
+      },
+      {
+        question: "什么是 .zst 文件？",
+        answer:
+          "使用 Zstandard 压缩的文件。Zstandard 是 Facebook 开发的开源格式，压缩率通常优于 Gzip，解压速度也快得多。",
+      },
+    ],
+  },
+
+  lzma: {
+    fullName: "LZMA 压缩包",
+    description:
+      "LZMA 是 XZ 的前身，仍可在较旧的 Linux 源代码包和固件文件中见到。",
+    articleTitle: "如何在 macOS 上从 LZMA 压缩包中提取文件",
+    articleIntro:
+      "LZMA 是后来被 XZ 取代的压缩格式。在 Mac 上，MacPacker 和 Terminal 都能打开 .lzma 与 .tar.lzma 文件。较旧的 Linux 源代码包和固件中仍会见到它。",
+    defaultMethod: {
+      tool: "Terminal（系统内置）或通过 Homebrew 安装 xz",
+      steps: [
+        "对于 .tar.lzma 压缩包：tar xf archive.tar.lzma。内置的 tar 可以读取。",
+        "对于单独的 .lzma 文件，先通过 Homebrew 安装 xz：brew install xz",
+        "然后运行：xz -d file.lzma（原地解压）。",
+      ],
+      notes:
+        "提取单个文件：tar xf archive.tar.lzma path/to/file",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 .lzma 文件？",
+        answer:
+          "使用 MacPacker 打开即可。在 Terminal 中，压缩包可运行 tar xf archive.tar.lzma；单个压缩文件则先安装 xz（brew install xz），再运行 xz -d file.lzma。",
+      },
+      {
+        question: ".lzma 和 .xz 有什么区别？",
+        answer:
+          "XZ 是更新的格式。它采用由 LZMA 发展而来的 LZMA2 压缩，并加入了可检测文件损坏的校验和。",
+      },
+    ],
+  },
+
+  zipx: {
+    fullName: "ZIPX 压缩包",
+    description:
+      "ZIPX 是 WinZip 的扩展 ZIP 格式，采用较新的压缩方法。macOS 的 Archive Utility 无法打开。",
+    articleTitle: "如何在 macOS 上从 ZIPX 压缩包中提取文件",
+    articleIntro:
+      "ZIPX 文件是 WinZip 采用较新压缩方法的 ZIP 压缩包。Mac 上的 Archive Utility 无法打开它，MacPacker 可以。其中许多文件也能用 Terminal 解压。",
+    defaultMethod: {
+      tool: "Terminal（系统内置）",
+      steps: [
+        "打开 Terminal，进入 .zipx 文件所在的文件夹。",
+        "列出文件：tar tf archive.zipx",
+        "解压：tar xf archive.zipx",
+        "如果 tar 提示不支持该压缩方法，可使用 7-Zip：brew install 7zip，然后运行 7zz x archive.zipx",
+      ],
+      notes:
+        "请使用 tar 而不是 unzip：macOS 的 unzip 命令不支持 ZIPX 使用的 LZMA、PPMd、XZ 和 BZip2 压缩。",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 ZIPX 文件？",
+        answer:
+          "使用 MacPacker 打开并提取所需文件。在 Terminal 中，内置的 tar 也能读取许多 ZIPX 文件：tar xf archive.zipx",
+      },
+      {
+        question: "ZIP 和 ZIPX 有什么区别？",
+        answer:
+          "两者的容器结构相同，但 ZIPX 使用 LZMA、PPMd 等较新的压缩方法。文件通常更小，而较旧的 ZIP 工具无法打开。",
+      },
+    ],
+  },
+
+  wim: {
+    fullName: "Windows 映像格式",
+    description:
+      "WIM 用于保存 Windows 映像，例如安装光盘中的 install.wim。macOS 不内置支持。",
+    articleTitle: "如何在 macOS 上从 WIM 磁盘镜像中提取文件",
+    articleIntro:
+      "WIM 文件保存 Windows 映像，例如安装光盘中的 install.wim。在 Mac 上，MacPacker 可以像文件夹一样打开它并取出单个文件。macOS 本身不支持 WIM。",
+    defaultMethod: {
+      tool: "通过 Homebrew 安装 7zz（第三方工具）",
+      steps: [
+        "通过 Homebrew 安装 7-Zip：brew install 7zip",
+        "列出文件：7zz l install.wim",
+        "将全部内容解压到名为 install 的文件夹：7zz x install.wim -oinstall",
+      ],
+      notes:
+        "一个 WIM 可以包含多个映像，例如 Windows 家庭版和专业版。此时 MacPacker 和 7-Zip 会将每个映像显示为带编号的文件夹：1、2，依此类推。",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 WIM 文件？",
+        answer:
+          "使用 MacPacker 打开，像文件夹一样浏览映像并拖出所需文件。在 Terminal 中，运行 brew install 7zip，然后运行：7zz x install.wim",
+      },
+      {
+        question: "Windows ISO 中的 install.wim 在哪里？",
+        answer:
+          "在 sources 文件夹中。有些 ISO 在该处包含的是压缩率更高的 install.esd。",
+      },
+      {
+        question: "WIM 和 ISO 有什么区别？",
+        answer:
+          "ISO 是整张光盘的副本。WIM 保存的是文件，并可包含共享这些文件的多个 Windows 版本。在 Windows 安装光盘上，WIM 只是其中一个文件。",
+      },
+    ],
+  },
+
+  deb: {
+    fullName: "Debian 软件包",
+    description:
+      "DEB 是 Debian 和 Ubuntu 的软件包格式。macOS 无法安装 DEB 软件包，但可以打开并取出其中的文件。",
+    articleTitle: "如何在 macOS 上从 DEB 软件包中提取文件",
+    articleIntro:
+      "DEB 文件是 Debian 和 Ubuntu 的软件包。macOS 无法安装它们，但可以用 MacPacker 打开 .deb 并取出所需文件。其中包含两个归档：data.tar 存放程序文件，control.tar 存放名称、版本和安装脚本。",
+    defaultMethod: {
+      tool: "Terminal（系统内置）",
+      steps: [
+        "解开软件包：tar xf package.deb。您会得到 control.tar 和 data.tar，通常以 .xz 或 .zst 结尾。",
+        "解开程序文件：tar xf data.tar.xz",
+        "如果文件名为 data.tar.zst（例如 Ubuntu 21.10 及更高版本的软件包），请先安装 zstd：brew install zstd",
+        "查看软件包的名称、版本和依赖：tar xOf control.tar.xz ./control",
+      ],
+      notes:
+        "其中的程序是为 Linux 构建的，无法在 macOS 上运行。字体、图标、脚本和文档可以使用。",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 .deb 文件？",
+        answer:
+          "使用 MacPacker 打开，进入 data.tar 即可看到软件包将安装的文件。在 Terminal 中，先运行 tar xf package.deb，再运行 tar xf data.tar.xz",
+      },
+      {
+        question: "可以在 macOS 上安装 .deb 文件吗？",
+        answer:
+          "不可以。DEB 软件包适用于 Debian、Ubuntu 及相关 Linux 发行版。请查找该程序的 macOS 版本，或在 Homebrew 中搜索：brew search name",
+      },
+      {
+        question: "为什么 Mac 上的 tar 无法打开 data.tar.zst？",
+        answer:
+          "它使用 Zstandard 压缩，而 macOS 不包含该工具。运行 brew install zstd 后重试，或使用自带 Zstandard 支持的 MacPacker 打开软件包。",
+      },
+    ],
+  },
+
+  rpm: {
+    fullName: "RPM 软件包",
+    description:
+      "RPM 是 Fedora、Red Hat Enterprise Linux 和 openSUSE 的软件包格式。macOS 无法安装 RPM 软件包，但可以打开并取出其中的文件。",
+    articleTitle: "如何在 macOS 上从 RPM 软件包中提取文件",
+    articleIntro:
+      "RPM 文件是 Fedora、Red Hat 和 openSUSE 的软件包。macOS 无法安装它们，但可以用 MacPacker 打开 .rpm 并取出所需文件。这些文件位于软件包内的 CPIO 归档中。",
+    defaultMethod: {
+      tool: "Terminal（系统内置）",
+      steps: [
+        "列出软件包中的文件：tar tf package.rpm",
+        "解压：tar xf package.rpm",
+        "如果 tar 报出与 zstd 有关的错误，说明软件包使用 Zstandard 压缩。安装后重试：brew install zstd",
+      ],
+      notes:
+        "如需提取单个文件，请使用 tar tf 显示的名称：tar xf package.rpm ./usr/bin/program。其中的程序是为 Linux 构建的，无法在 macOS 上运行。",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 .rpm 文件？",
+        answer:
+          "使用 MacPacker 打开，会看到一个 .cpio 归档，再打开它即可看到文件。在 Terminal 中，运行：tar xf package.rpm",
+      },
+      {
+        question: "在 Mac 上需要 rpm2cpio 吗？",
+        answer:
+          "不需要。内置的 tar 可以直接读取 RPM 软件包：tar xf package.rpm。对于使用 Zstandard 压缩的软件包，请先安装 zstd：brew install zstd",
+      },
+      {
+        question: "可以在 macOS 上安装 RPM 吗？",
+        answer:
+          "不可以。RPM 软件包中的程序是为 Linux 构建的。请查找该程序的 macOS 版本，或在 Homebrew 中搜索：brew search name",
+      },
+    ],
+  },
+
+  msi: {
+    fullName: "Windows Installer 安装包",
+    description:
+      "MSI 是 Windows 的安装包格式。macOS 无法运行 MSI 文件，但可以打开并提取其中的文件。",
+    articleTitle: "如何在 macOS 上从 MSI 安装包中提取文件",
+    articleIntro:
+      "MSI 文件是 Windows 的安装包。macOS 无法运行它们，但 MacPacker 无需 Windows 即可打开 .msi 并提取其中的文件。当驱动、字体或文档只以 Windows 安装包形式提供时，这很有用。",
+    defaultMethod: {
+      tool: "通过 Homebrew 安装 msitools（第三方工具）",
+      steps: [
+        "通过 Homebrew 安装 msitools：brew install msitools",
+        "列出文件：msiextract -l installer.msi",
+        "提取到当前文件夹：msiextract installer.msi",
+      ],
+      notes:
+        "MacPacker 和 7-Zip 显示的 MSI 文件通常使用内部名称且没有文件夹，因为安装包就是这样存储的。msiextract 会还原名称和文件夹。",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 MSI 文件？",
+        answer:
+          "使用 MacPacker 打开即可查看并提取其中的文件。在 Terminal 中，先安装 msitools（brew install msitools），再运行：msiextract installer.msi",
+      },
+      {
+        question: "可以在 macOS 上运行 MSI 文件吗？",
+        answer:
+          "不可以。MSI 文件用于安装 Windows 程序。如需使用程序本身，您需要它的 macOS 版本，或在虚拟机中运行 Windows。",
+      },
+      {
+        question: "为什么 MSI 中的文件名很奇怪？",
+        answer:
+          "MSI 以内部名称存储文件，并用一张表记录每个文件的真实名称和位置。MacPacker 和 7-Zip 显示内部名称，msiextract 会应用这张表。",
+      },
+    ],
+  },
+
+  exe: {
+    fullName: "Windows 程序或安装程序",
+    description:
+      "EXE 文件是 Windows 程序和安装程序。macOS 无法运行它们，但可以从许多 EXE 中提取文件。",
+    articleTitle: "如何在 macOS 上从 EXE 文件中提取文件",
+    articleIntro:
+      "EXE 文件是 Windows 程序，macOS 无法运行。如果 .exe 是自解压压缩包或 NSIS 安装程序，MacPacker 可以打开它并提取其中的文件。对于其他程序，则会显示其组成部分，例如图标和其他资源。",
+    defaultMethod: {
+      tool: "通过 Homebrew 安装 7zz（第三方工具）",
+      steps: [
+        "通过 Homebrew 安装 7-Zip：brew install 7zip",
+        "列出其中的内容：7zz l setup.exe",
+        "解压到名为 setup 的文件夹：7zz x setup.exe -osetup",
+      ],
+      notes:
+        "使用 Inno Setup 制作的安装程序在 MacPacker 和 7-Zip 中只会显示程序的组成部分。可以尝试 innoextract：brew install innoextract，然后运行 innoextract setup.exe",
+    },
+    faqs: [
+      {
+        question: "如何在 Mac 上打开 EXE 文件？",
+        answer:
+          "macOS 无法运行 Windows 程序，但 MacPacker 可以打开该文件。对于自解压压缩包和许多安装程序，您可以看到并提取其中的文件。在 Terminal 中，运行 brew install 7zip，然后运行：7zz x setup.exe",
+      },
+      {
+        question: "可以在 Mac 上运行 EXE 文件吗？",
+        answer:
+          "不能直接运行。您需要 Wine 或 CrossOver 等兼容层，或在虚拟机中运行 Windows。请先确认该程序是否有 macOS 版本。",
+      },
+      {
+        question: "可以在不运行的情况下从 EXE 中提取文件吗？",
+        answer:
+          "可以。MacPacker 和 7-Zip 只读取文件。这适用于自解压的 7z、ZIP 和 RAR 压缩包，以及使用 NSIS 制作的安装程序。",
       },
     ],
   },

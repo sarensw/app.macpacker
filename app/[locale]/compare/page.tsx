@@ -29,11 +29,11 @@ export async function generateMetadata({
       locale,
       path: "/compare",
       title: isZh
-        ? "Mac 压缩工具对比：MacPacker、7-Zip、The Unarchiver、Keka、BetterZip"
-        : "Mac Archiver Comparison: MacPacker vs 7-Zip vs The Unarchiver vs Keka vs BetterZip",
+        ? "Keka、The Unarchiver、BetterZip、7-Zip、MacPacker 对比"
+        : "Keka vs The Unarchiver vs BetterZip vs 7-Zip vs MacPacker",
       description: isZh
         ? "69 种格式、9 项能力的逐项对照：MacPacker、7-Zip、The Unarchiver、Keka 与 BetterZip 在 macOS 上各自能读什么、能写什么。"
-        : "A format-by-format comparison of five macOS archivers across 69 formats and 9 capabilities — what MacPacker, 7-Zip, The Unarchiver, Keka and BetterZip can each actually read and write.",
+        : "Five Mac archivers compared across 69 formats and 9 capabilities: what Keka, The Unarchiver, BetterZip, 7-Zip and MacPacker can each read and write.",
       type: "article",
     }),
     keywords: isZh

@@ -51,6 +51,11 @@ export const writeExtensions = [
   "wim", "iso", "dmg",
 ];
 
+// What the released app creates. 1.4.0 came out without the formats after 7z, so
+// the guides go by this list and never give steps that don't work yet. Once a
+// release has them, extend this list: the guides' MacPacker steps follow.
+export const releasedWriteExtensions = ["zip", "7z"];
+
 // ─── CATEGORIZED LIST (for the press kit's full formats breakdown) ───
 // Groups every supported format under the four human-facing categories. LHA/LZH
 // stays a single entry here so the total matches formatCount (the chip list

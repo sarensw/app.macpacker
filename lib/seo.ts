@@ -29,19 +29,36 @@ export function ogImage(locale: string) {
 }
 
 /**
- * A search snippet from running text, at most `max` characters (about what
- * Google shows) and never cut mid-word: whole sentences when they fill most of
- * it, otherwise cut at a word and ended with "…".
+ * How wide a text is in a search result, which Google cuts by width: a Chinese
+ * character or full-width sign takes about two Latin letters. Titles have room
+ * for 60, descriptions for 160 (__tests__/seo.test.ts checks every page).
  */
-export function snippet(text: string, locale: string, max = 160): string {
-  if (text.length <= max) return text;
+export function displayWidth(text: string): number {
+  return [...text].reduce((n, c) => n + (c >= "\u2e80" ? 2 : 1), 0);
+}
+
+// as many whole sentences or words from the start of `text` as fit into `max`
+function fit(text: string, locale: string, granularity: "sentence" | "word", max: number): string {
   let out = "";
-  for (const { segment } of new Intl.Segmenter(locale, { granularity: "sentence" }).segment(text)) {
-    if ((out + segment).trimEnd().length > max) break;
+  for (const { segment } of new Intl.Segmenter(locale, { granularity }).segment(text)) {
+    if (displayWidth((out + segment).trimEnd()) > max) break;
     out += segment;
   }
-  out = out.trimEnd();
-  return out.length >= max * 0.6 ? out : `${text.slice(0, max - 1).replace(/[\s,;:(]*\s+\S*$/, "")}…`;
+  return out.trimEnd();
+}
+
+/**
+ * A search snippet from running text, at most `max` wide (see displayWidth) and
+ * never cut mid-word: whole sentences when they fill most of it, otherwise cut
+ * at a word and ended with "…".
+ */
+export function snippet(text: string, locale: string, max = 160): string {
+  if (displayWidth(text) <= max) return text;
+  const sentences = fit(text, locale, "sentence", max);
+  if (displayWidth(sentences) >= max * 0.6) return sentences;
+  const words = fit(text, locale, "word", max - 1);
+  // the segmenter sees no sentence end before a lower-case "macOS"
+  return /[.!?。！？]$/.test(words) ? words : `${words.replace(/[\s,;:(，、；：（—–-]+$/, "")}…`;
 }
 
 /**
@@ -53,6 +70,8 @@ export function snippet(text: string, locale: string, max = 160): string {
  *
  * `path` is the route below the locale segment, e.g. "" (home), "/docs",
  * "/docs/zip", "/press". Pass already-localized `title` / `description`.
+ * Articles (guides, comparisons) need the room and go without the
+ * " | MacPacker" that the layout adds to the other titles.
  */
 export function pageMetadata(opts: {
   locale: string;
@@ -65,7 +84,7 @@ export function pageMetadata(opts: {
   const url = `${SITE_URL}/${locale}${path}`;
 
   return {
-    title,
+    title: type === "article" ? { absolute: title } : title,
     description,
     alternates: {
       canonical: url,
