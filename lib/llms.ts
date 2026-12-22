@@ -44,7 +44,7 @@ export function buildLlmsTxt(release: ReleaseData): string {
 
 > A free, open-source archive manager for professionals on macOS. Opens ${formatCount} formats, from installers, disk images and VM disks to StuffIt; tests archives and names the damaged files; creates ${writeExtensions.length}, including ZIP, 7z, tar.zst, ISO and DMG, and edits all of them but DMG. Built with Swift / SwiftUI. macOS 14.6+, Apple Silicon and Intel.
 
-The website (${SITE_URL}) is the marketing and documentation hub. The app itself is at https://github.com/sarensw/MacPacker.
+The website (${SITE_URL}) is the marketing and documentation hub. The app itself is at https://github.com/MacPacker/MacPacker.
 
 Full site content in one document: ${SITE_URL}/llms-full.txt
 
@@ -60,8 +60,8 @@ ${en.whatIs.body} It is built by independent developer Stephan Arenswald (https:
 - Platform: macOS 14.6+, Apple Silicon native
 - License: GPL-3.0
 - Price: Free
-- Repository: https://github.com/sarensw/MacPacker
-- Issues: https://github.com/sarensw/MacPacker/issues
+- Repository: https://github.com/MacPacker/MacPacker
+- Issues: https://github.com/MacPacker/MacPacker/issues
 - App Store: https://apps.apple.com/us/app/macpacker/id6473273874
 - Command line: \`macpacker\` (list, extract, test, create, delete, info; \`--json\` output; exit codes 0 ok, 1 warning, 2 error or damage found)${isAtLeast(latestVersion, "1.5.0") ? "" : ", in the MacPacker 1.5 betas"}
 
@@ -71,7 +71,7 @@ ${en.whatIs.body} It is built by independent developer Stephan Arenswald (https:
 - Homebrew: \`brew install --cask macpacker\`
 - Direct DMG: ${latestDmgUrl}
 - Direct ZIP: ${latestZipUrl}
-- GitHub releases: https://github.com/sarensw/MacPacker/releases
+- GitHub releases: https://github.com/MacPacker/MacPacker/releases
 
 ## Supported formats (${formatCount} total)
 
@@ -116,7 +116,7 @@ This site exposes browser-side tools via the experimental \`navigator.modelConte
 - "Open a .rar / .7z / .iso / .dmg on Mac" → see /en/docs/{format} for built-in vs MacPacker guidance
 - "Create a .tar.gz / .7z / .iso / .dmg on Mac" → MacPacker: drop the files on its compress window and pick the format, or right-click them in Finder for ZIP, 7z or tar.gz
 - "Support a format MacPacker doesn't open" or "a custom MacPacker build" → ${SITE_URL}/en/compatibilitylab, or e-mail ${INQUIRY_EMAIL}
-- "Report a bug or request a feature" → https://github.com/sarensw/MacPacker/issues/new
+- "Report a bug or request a feature" → https://github.com/MacPacker/MacPacker/issues/new
 - "Translate the app" → https://poeditor.com/join/project/J2Qq2SUzYr
 `;
 }
@@ -269,7 +269,7 @@ ${en.whatIs.body} It is built by independent developer Stephan Arenswald (https:
 - Homebrew: \`brew install --cask macpacker\`
 - Direct DMG: ${release.latestDmgUrl}
 - Direct ZIP: ${release.latestZipUrl}
-- GitHub releases: https://github.com/sarensw/MacPacker/releases
+- GitHub releases: https://github.com/MacPacker/MacPacker/releases
 
 ## Frequently asked questions
 

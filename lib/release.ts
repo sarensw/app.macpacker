@@ -29,7 +29,7 @@ const CHANGELOG_URL =
   "https://macpacker-releases.s3.eu-central-1.amazonaws.com/Changelog.json";
 const APPCAST_URL =
   "https://macpacker-releases.s3.eu-central-1.amazonaws.com/appcast.xml";
-const GITHUB_RELEASES_URL = "https://github.com/sarensw/MacPacker/releases";
+const GITHUB_RELEASES_URL = "https://github.com/MacPacker/MacPacker/releases";
 const FETCH_TIMEOUT_MS = 5000;
 const REVALIDATE_SECONDS = 3600;
 

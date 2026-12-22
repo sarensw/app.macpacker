@@ -142,7 +142,7 @@ function JsonLd({
       "https://apps.apple.com/us/app/macpacker/id6473273874",
       dmgUrl,
       zipUrl,
-      "https://github.com/sarensw/MacPacker/releases",
+      "https://github.com/MacPacker/MacPacker/releases",
     ],
     installUrl: "https://apps.apple.com/us/app/macpacker/id6473273874",
     softwareHelp: {
@@ -225,10 +225,10 @@ function JsonLd({
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      url: "https://github.com/sarensw/MacPacker/issues",
+      url: "https://github.com/MacPacker/MacPacker/issues",
     },
     sameAs: [
-      "https://github.com/sarensw/MacPacker",
+      "https://github.com/MacPacker/MacPacker",
       "https://apps.apple.com/us/app/macpacker/id6473273874",
       "https://formulae.brew.sh/cask/macpacker",
       `${SITE_URL}/en/press`,

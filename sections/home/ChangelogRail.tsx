@@ -36,7 +36,7 @@ export default function ChangelogRail({
           </h1>
         </div>
         <a
-          href="https://github.com/sarensw/MacPacker/releases"
+          href="https://github.com/MacPacker/MacPacker/releases"
           target="_blank"
           rel="noopener noreferrer"
           className="text-[13px] text-ink-secondary hover:text-ink-primary transition-colors"
