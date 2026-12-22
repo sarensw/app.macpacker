@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { formats, searchFormats } from "@/lib/formats";
+import { formats, searchFormats, writtenExtensions } from "@/lib/formats";
 import release from "@/lib/release.fallback.json";
 
 // ─── DRAFT NAVIGATOR.MODELCONTEXT TYPE DECLARATIONS ───
@@ -126,6 +126,7 @@ function handleGetSupportedFormats(params: Record<string, unknown>) {
       popular: f.popular,
       description: f.description,
       selectiveExtraction: f.macpackerSelectiveExtraction,
+      creates: writtenExtensions(f),
       docsUrl: `https://macpacker.app/en/docs/${f.slug}`,
     })),
   };
@@ -252,7 +253,7 @@ export default function WebMCP() {
     ctx.addTool({
       name: "get_supported_formats",
       description:
-        "Get all archive and disk image formats supported by MacPacker, with names, extensions, and docs URLs",
+        "Get all archive and disk image formats supported by MacPacker, with names, extensions, the extensions MacPacker also creates, and docs URLs",
       parameters: {
         type: "object",
         properties: {

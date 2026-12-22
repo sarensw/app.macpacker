@@ -43,6 +43,14 @@ const everyFormat = [...registry.formats, ...registry.compounds];
 export const formatCount = everyFormat.length;
 export const extensionCount = everyFormat.reduce((n, f) => n + f.extensions.length, 0);
 
+// ─── WRITE ───
+// What MacPacker creates since 1.4.0, in the order the app offers it. It edits
+// every one of them but DMG; ZIP and 7z also take a password and split into volumes.
+export const writeExtensions = [
+  "zip", "7z", "tar", "tar.gz", "tar.bz2", "tar.xz", "tar.lz", "tar.zst", "tar.br", "tar.lz4", "tar.lrz",
+  "wim", "iso", "dmg",
+];
+
 // ─── CATEGORIZED LIST (for the press kit's full formats breakdown) ───
 // Groups every supported format under the four human-facing categories. LHA/LZH
 // stays a single entry here so the total matches formatCount (the chip list

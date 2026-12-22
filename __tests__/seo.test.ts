@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import sitemap from "@/app/sitemap";
-import { ogImage, pageMetadata } from "@/lib/seo";
+import { ogImage, pageMetadata, snippet } from "@/lib/seo";
 import robots from "@/app/robots";
 import { locales } from "@/lib/i18n";
-import { getAllFormatSlugs } from "@/lib/formats";
+import { formats, getAllFormatSlugs } from "@/lib/formats";
+import { zhFormats } from "@/lib/formats-zh";
 import { getCompetitorSlugs } from "@/lib/compare";
 
 describe("sitemap.ts", () => {
@@ -71,6 +72,21 @@ describe("link preview", () => {
     for (const url of urls) expect(existsSync(`public${url}`), url).toBe(true);
     const og = pageMetadata({ locale: "zh", path: "/docs", title: "t", description: "d" }).openGraph;
     expect(og?.images).toEqual([ogImage("zh")]);
+  });
+});
+
+describe("docs descriptions", () => {
+  it("end on a whole sentence within 160 characters", () => {
+    expect(snippet("One two. Three four.", "en", 12)).toBe("One two.");
+    const intros = [
+      ...formats.map((f) => ["en", f.slug, f.articleIntro]),
+      ...Object.entries(zhFormats).map(([slug, z]) => ["zh", slug, z.articleIntro]),
+    ];
+    for (const [locale, slug, intro] of intros) {
+      const d = snippet(intro, locale);
+      expect(d.length, `${locale}/${slug}`).toBeLessThanOrEqual(160);
+      expect(d, `${locale}/${slug}`).toMatch(/[.!?。！？…]$/);
+    }
   });
 });
 

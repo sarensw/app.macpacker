@@ -3,6 +3,7 @@ import { buildLlmsTxt, buildLlmsFullTxt } from "@/lib/llms";
 import { getAllFormatSlugs } from "@/lib/formats";
 import { getCompetitorSlugs, getPairComparison } from "@/lib/compare";
 import { SITE_URL } from "@/lib/seo";
+import { writeExtensions } from "@/lib/format-chips";
 import { releaseFixture } from "./fixtures/release";
 
 describe("llms.txt builders", () => {
@@ -39,11 +40,12 @@ describe("llms.txt builders", () => {
     expect(txt).not.toMatch(/[●◑○]/);
   });
 
-  it("llms-full.txt states MacPacker's write support as ZIP and 7z", () => {
-    const txt = buildLlmsFullTxt(releaseFixture);
-
-    expect(txt).toMatch(/^ZIP \(\.zip[^)]*\): MacPacker yes\/yes/m);
-    expect(txt).toMatch(/^7z \(\.7z\): MacPacker yes\/yes/m);
-    expect(txt).not.toMatch(/writes ZIP only/);
+  it("states what MacPacker writes, in the matrix and the format list", () => {
+    const full = buildLlmsFullTxt(releaseFixture);
+    for (const row of ["ZIP \\(\\.zip[^)]*\\)", "7z \\(\\.7z\\)", "TAR \\(\\.tar\\)", "ISO 9660 \\(\\.iso\\)", "Apple Disk Image \\([^)]*\\)", "Windows imaging \\([^)]*\\)"]) {
+      expect(full).toMatch(new RegExp(`^${row}: MacPacker yes/yes`, "m"));
+    }
+    expect(full).not.toMatch(/writes ZIP only/);
+    expect(buildLlmsTxt(releaseFixture)).toContain(`Creates (${writeExtensions.length}): zip, 7z, tar, tar.gz,`);
   });
 });

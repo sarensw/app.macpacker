@@ -10,7 +10,7 @@
   "hero": {
     "eyebrowFree": "Free & open source",
     "title": "The archive manager for macOS.",
-    "sub": "Browse archives like folders. Preview files without extracting. Drag out only the ones you need — or create and edit ZIP and 7z archives.",
+    "sub": "Browse archives like folders. Preview files without extracting. Drag out only the ones you need — or create and edit ZIP, 7z, tar.gz and more.",
     "brewCommand": "brew install --cask macpacker",
     "copy": "Copy",
     "copied": "Copied",
@@ -23,7 +23,7 @@
   },
   "whatIs": {
     "title": "What is MacPacker?",
-    "body": "MacPacker is a free, open-source archive manager for macOS. Unlike Archive Utility — the built-in macOS tool that unpacks everything at once into a new folder — MacPacker lets you open an archive and browse its contents like a Finder window, seeing folders, file names, and sizes without extracting anything. You can preview individual files with Quick Look, drill straight into nested archives (archives stored inside other archives), and drag out just the one file you need instead of unpacking gigabytes. And MacPacker is no longer read-only: you can create ZIP and 7z archives from scratch, add or delete files in an existing one and save, or compress files and folders straight from Finder. Whether you're a developer pulling a single file out of a build artifact or just want to peek inside a download before unpacking it, MacPacker turns a clumsy multi-step chore into one drag. It supports 45 formats — including ZIP, RAR, 7z, TAR, DMG, and ISO — runs natively on Apple Silicon (macOS 14.6 and later), and is released under the GPL-3.0 license."
+    "body": "MacPacker is a free, open-source archive manager for macOS. Unlike Archive Utility — the built-in macOS tool that unpacks everything at once into a new folder — MacPacker lets you open an archive and browse its contents like a Finder window, seeing folders, file names, and sizes without extracting anything. You can preview individual files with Quick Look, drill straight into nested archives (archives stored inside other archives), and drag out just the one file you need instead of unpacking gigabytes. And MacPacker is no longer read-only: you can create ZIP, 7z, tar, tar.gz and other tarballs, WIM, ISO and DMG from scratch, add or delete files in an existing archive and save, or compress files and folders straight from Finder. Whether you're a developer pulling a single file out of a build artifact or just want to peek inside a download before unpacking it, MacPacker turns a clumsy multi-step chore into one drag. It supports 51 formats — including ZIP, RAR, 7z, TAR, DMG, and ISO — runs natively on Apple Silicon (macOS 14.6 and later), and is released under the GPL-3.0 license."
   },
   "features": {
     "heading": "Core features",
@@ -72,7 +72,7 @@
       },
       {
         "q": "What file formats does MacPacker support?",
-        "a": "MacPacker opens 45 archive and disk-image formats, including ZIP, RAR, 7z, TAR (and tar.gz, tar.xz, tar.bz2), DMG, ISO, CAB, and more. ZIP and 7z archives can also be created, edited (add or delete files), and re-saved."
+        "a": "MacPacker opens 51 archive and disk-image formats, including ZIP, RAR, 7z, TAR (and tar.gz, tar.xz, tar.bz2, tar.zst), DMG, ISO, CAB, and more. It also creates ZIP, 7z, tar, eight kinds of tarball (tar.gz, tar.bz2, tar.xz, tar.lz, tar.zst, tar.br, tar.lz4, tar.lrz), WIM, ISO and DMG, and edits all of them but DMG: add or delete files, then save."
       },
       {
         "q": "Does MacPacker work on Apple Silicon?",
@@ -92,7 +92,7 @@
       },
       {
         "q": "How is MacPacker different from Keka?",
-        "a": "Keka focuses on creating and extracting archives across many formats with strong compression options. MacPacker leads with looking inside archives before anything is extracted: browse contents, preview files, navigate nested archives, and pull out individual files — and it also creates and edits ZIP and 7z archives. MacPacker is open source (GPL-3.0), Keka is proprietary; Keka still covers more formats for compression."
+        "a": "Keka focuses on creating and extracting archives across many formats with strong compression options. MacPacker leads with looking inside archives before anything is extracted: browse contents, preview files, navigate nested archives, and pull out individual files — and it also creates and edits ZIP, 7z, tar, tarball, WIM and ISO archives, and creates DMG images. MacPacker is open source (GPL-3.0), Keka is proprietary; Keka still covers more formats for compression."
       },
       {
         "q": "Is MacPacker safe to use?",
@@ -100,7 +100,7 @@
       },
       {
         "q": "Can MacPacker create archives?",
-        "a": "Yes — ZIP and 7z. MacPacker creates new ZIP and 7z archives from scratch, optionally split into volumes and protected with a password, adds or deletes files in an existing one and saves it, and compresses files and folders straight from Finder. It started as a browser and extractor, and write support for more formats is being developed in the open on GitHub."
+        "a": "Yes. MacPacker creates ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.lz, tar.zst, tar.br, tar.lz4, tar.lrz, WIM, ISO and DMG from scratch, ZIP and 7z optionally split into volumes and protected with a password. It adds or deletes files in an existing archive in any of these formats but DMG and saves it, and compresses files and folders straight from Finder to ZIP, 7z or tar.gz."
       }
     ]
   },
@@ -155,17 +155,17 @@
     "fCategory": "Category",
     "fCategoryValue": "Utilities / Productivity",
     "fFormats": "Formats",
-    "fFormatsValue": "45 supported",
+    "fFormatsValue": "51 supported",
     "fLanguages": "Languages",
     "fLanguagesValue": "App in 23 · site in EN, 中文",
     "fWebsite": "Website",
     "boilerEyebrow": "Copy & paste",
     "boilerTitle": "Boilerplate",
     "boilerIntro": "Approved descriptions in two lengths. Click to copy the current language.",
-    "boilerShortLabel": "Short · ~45 words",
-    "boilerLongLabel": "Long · ~100 words",
-    "boilerShort": "MacPacker is a free, open-source archive manager for macOS. It lets users browse and preview the contents of an archive without extracting it, open nested archives directly, and extract individual files rather than the whole archive. It can also create and edit ZIP and 7z archives.",
-    "boilerLong": "MacPacker is a free, open-source archive manager for macOS, written in Swift and SwiftUI. It lets users browse and preview the contents of an archive without extracting it, open nested archives (archives stored inside other archives) directly, and extract individual files instead of the entire archive. ZIP and 7z archives can also be created from scratch, edited by adding or deleting files, and re-saved, and files can be compressed directly from Finder. MacPacker supports 45 formats, including ZIP, RAR, 7z, TAR, DMG, and ISO. It runs on macOS 14.6 and later and is released under the GPL-3.0 license.",
+    "boilerShortLabel": "Short · ~50 words",
+    "boilerLongLabel": "Long · ~110 words",
+    "boilerShort": "MacPacker is a free, open-source archive manager for macOS. It lets users browse and preview the contents of an archive without extracting it, open nested archives directly, and extract individual files rather than the whole archive. It also creates and edits ZIP, 7z, tar, WIM and ISO archives, and creates DMG images.",
+    "boilerLong": "MacPacker is a free, open-source archive manager for macOS, written in Swift and SwiftUI. It lets users browse and preview the contents of an archive without extracting it, open nested archives (archives stored inside other archives) directly, and extract individual files instead of the entire archive. ZIP, 7z, tar, tarball (such as tar.gz and tar.zst), WIM and ISO archives can also be created from scratch, edited by adding or deleting files, and re-saved, DMG images can be created, and files can be compressed directly from Finder. MacPacker supports 51 formats, including ZIP, RAR, 7z, TAR, DMG, and ISO. It runs on macOS 14.6 and later and is released under the GPL-3.0 license.",
     "copy": "Copy",
     "copied": "Copied",
     "featuresEyebrow": "Features",
@@ -176,24 +176,23 @@
     "feat2Desc": "Archives stored inside other archives can be opened directly, without extracting the outer one first.",
     "feat3Title": "Selective extraction",
     "feat3Desc": "Individual files or folders can be extracted instead of the entire archive.",
-    "feat4Title": "Create & edit ZIP and 7z archives",
-    "feat4Desc": "New ZIP and 7z archives can be created from scratch, split into volumes and protected with a password, and files can be added to or deleted from an existing archive and saved. Files and folders can also be compressed from Finder. Write support currently covers ZIP and 7z.",
+    "feat4Title": "Create & edit ZIP, 7z, tar.gz, ISO and more",
+    "feat4Desc": "New archives can be created from scratch as ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.lz, tar.zst, tar.br, tar.lz4, tar.lrz, WIM, ISO or DMG; ZIP and 7z can be split into volumes and protected with a password. Files can be added to or deleted from an existing archive in any of these formats but DMG, and saved. Files and folders can also be compressed from Finder, to ZIP, 7z or tar.gz.",
     "scopeEyebrow": "Scope",
     "scopeTitle": "What it is, and what it will become",
     "scopeIsLabel": "What it is today",
     "scopeIs": [
-      "Opens, browses, and previews archives across 45 formats",
+      "Opens, browses, and previews archives across 51 formats",
       "Extracts individual files instead of the whole archive",
-      "Creates and edits ZIP and 7z archives — add or delete files, then save (ZIP since 0.18, 7z since 1.1)",
-      "Compresses files and folders to ZIP or 7z straight from Finder"
+      "Creates and edits ZIP, 7z, tar, tarball, WIM and ISO archives, and creates DMG images — add or delete files, then save (ZIP since 0.18, 7z since 1.1, the rest since 1.4)",
+      "Compresses files and folders to ZIP, 7z or tar.gz straight from Finder"
     ],
     "scopeFutureLabel": "What it will become",
     "scopeFuture": [
-      "Write support for more formats than ZIP and 7z",
       "Richer editing — rename, reorder, and more",
       "Growing into a full general-purpose archive manager"
     ],
-    "scopeNote": "Write support — ZIP creation and editing in 0.18, passwords and split volumes in 1.0, 7z editing in 1.1 — is the foundation for general archive creation and management. More will follow, format by format.",
+    "scopeNote": "Write support — ZIP creation and editing in 0.18, passwords and split volumes in 1.0, 7z editing in 1.1, tar, tarballs, WIM, ISO and DMG in 1.4 — is the foundation for general archive creation and management.",
     "formatsEyebrow": "Supported formats",
     "formatsTitle": "formats, one app",
     "fmtArchives": "Archives",
@@ -278,12 +277,12 @@
     "nestedAlt": "Raw Files.zip open inside Photo Delivery.zip, with the breadcrumb that leads back out",
     "finderAlt": "Finder's context menu with the MacPacker submenu: open, extract and compress",
     "compressTitle": "Compress with a drop",
-    "compressBody": "Drop files onto the compress window to pack them into a ZIP or 7z archive. The format and its options are right in the window.",
+    "compressBody": "Drop files onto the compress window to pack them as ZIP, 7z, tar.gz, ISO, DMG and more. The format and its options are right in the window.",
     "compressAlt": "PDF files dropped onto MacPacker's quick compress window",
     "finderTitle": "Compress from Finder",
     "finderBody": "Right-click files or a folder and choose MacPacker. Settings decide which entries the menu shows.",
-    "createTitle": "Create and edit archives",
-    "createBody": "ZIP and 7z, split into volumes and protected with a password. Existing ones take new files and let go of old ones.",
+    "createTitle": "formats it creates",
+    "createBody": "ZIP, 7z, tar and its tarballs, WIM, ISO and DMG. All but DMG also take new files and let go of old ones.",
     "formatsTitle": "formats it opens",
     "formatsBody": "From 7z, RAR and ZIP to disk images like DMG and ISO, under {extensions} file extensions.",
     "formatsLink": "Every format",
@@ -307,11 +306,11 @@
     "diskImages": "Disk images",
     "allFormats": "Every format with its extensions",
     "write": "Write",
-    "writeSum": "ZIP and 7z",
+    "writeSum": "{formats} formats",
     "create": "Create",
-    "createVal": "New archives, optionally split into volumes and protected with a password",
+    "createVal": "ZIP and 7z also split into volumes and protected with a password",
     "edit": "Edit",
-    "editVal": "Add and delete files in existing archives, then save",
+    "editVal": "Add and delete files in existing archives, then save: every format above but DMG",
     "languages": "Languages",
     "languagesSum": "23 languages",
     "faqTitle": "Common questions",
