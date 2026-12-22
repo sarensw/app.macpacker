@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Locale, Translations } from "@/lib/i18n";
-import { extensionCount, extensionsByCategory, formatCount } from "@/lib/format-chips";
+import { extensionCount, extensionsByCategory, formatCount, writeExtensions } from "@/lib/format-chips";
 import { LANGUAGES } from "@/lib/languages";
 
 interface SpecsProps {
@@ -9,7 +9,7 @@ interface SpecsProps {
 }
 
 // Formats and languages: what it reads (every format, from the registry), what
-// it writes (ZIP and 7z), and the languages, as one data sheet.
+// it writes (writeExtensions), and the languages, as one data sheet.
 export default function Specs({ locale, t }: SpecsProps) {
   const h = t.home;
   const readSum = h.readSum
@@ -47,12 +47,19 @@ export default function Specs({ locale, t }: SpecsProps) {
             <div>
               <p className="b-cap-head">
                 <b>{h.write}</b>
-                <span>{h.writeSum}</span>
+                <span>{h.writeSum.replace("{formats}", String(writeExtensions.length))}</span>
               </p>
               <div className="b-ext-groups">
                 <div>
                   <span className="b-ext-label">{h.create}</span>
-                  <p>{h.createVal}</p>
+                  <div>
+                    <ul className="b-ext-grid">
+                      {writeExtensions.map((extension) => (
+                        <li key={extension}>{extension}</li>
+                      ))}
+                    </ul>
+                    <p className="b-ext-note">{h.createVal}</p>
+                  </div>
                 </div>
                 <div>
                   <span className="b-ext-label">{h.edit}</span>

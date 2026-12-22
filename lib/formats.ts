@@ -5,6 +5,8 @@
  * Used by the landing page, docs/article pages, sitemap, and WebMCP tools.
  */
 
+import { writeExtensions } from "./format-chips";
+
 export type FormatType = "archive" | "disk-image" | "compression" | "installer";
 
 export interface FormatEntry {
@@ -1431,6 +1433,13 @@ export function getFormatBySlug(slug: string): FormatEntry | undefined {
 }
 
 /** Get all format slugs (for static path generation) */
+/** The extensions of a guide's format that MacPacker also creates, e.g. ["tar.gz"] for the gz guide. */
+export function writtenExtensions(format: FormatEntry): string[] {
+  return format.extensions
+    .map((e) => e.slice(1).toLowerCase())
+    .filter((e) => writeExtensions.includes(e));
+}
+
 export function getAllFormatSlugs(): string[] {
   return formats.map((f) => f.slug);
 }

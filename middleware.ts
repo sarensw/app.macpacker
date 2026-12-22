@@ -42,21 +42,32 @@ export function middleware(request: NextRequest) {
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 
-  if (pathnameHasLocale) {
+  // PayPal sends donors back to /thanks with the donation's details (transaction,
+  // amount) in the query, or as a POST. A 303 to the bare page drops them and turns
+  // the POST into a GET, so they never reach the page or the analytics.
+  const isThanks = pathname === "/thanks" || locales.some((l) => pathname === `/${l}/thanks`);
+  const paypalReturn = isThanks && (request.nextUrl.search !== "" || request.method === "POST");
+
+  if (pathnameHasLocale && !paypalReturn) {
     return NextResponse.next();
   }
 
-  // Detect preferred locale from Accept-Language header
-  // Parse properly: extract language tags and match against supported locales
-  // in order of user preference (highest quality factor first)
-  const acceptLanguage = request.headers.get("accept-language") ?? "";
-  const preferredLocale = parseAcceptLanguage(acceptLanguage);
-  const locale = preferredLocale ?? defaultLocale;
+  const url = request.nextUrl.clone();
+  if (!pathnameHasLocale) {
+    // Detect preferred locale from Accept-Language header
+    // Parse properly: extract language tags and match against supported locales
+    // in order of user preference (highest quality factor first)
+    const acceptLanguage = request.headers.get("accept-language") ?? "";
+    const locale = parseAcceptLanguage(acceptLanguage) ?? defaultLocale;
+    url.pathname = `/${locale}${pathname}`;
+  }
+  if (paypalReturn) {
+    url.search = "";
+    return NextResponse.redirect(url, 303);
+  }
 
   // Redirect to locale-prefixed path. Use 308 (permanent) so search engines
   // pass link equity to the localized URL instead of treating it as temporary.
-  const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname}`;
   return NextResponse.redirect(url, 308);
 }
 

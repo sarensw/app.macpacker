@@ -1,9 +1,8 @@
 /**
  * Mac archiver comparison — MacPacker vs 7-Zip vs The Unarchiver vs Keka vs BetterZip.
  *
- * Compiled 10 August 2026 against the app versions listed in `apps`. MacPacker's write,
- * split and encryption entries were rechecked on 2 December 2026 against 1.3.1's source
- * and release notes.
+ * Compiled 10 August 2026 against the app versions listed in `apps`. MacPacker's entries
+ * were rechecked on 7 December 2026 against 1.4.0's source and release notes.
  *
  * This is a customer- and AI-facing page: keep every string here publishable.
  * No internal file or symbol names, no unreleased roadmap, no notes on how a
@@ -61,7 +60,7 @@ export const apps: CompareApp[] = [
   {
     id: "macpacker",
     name: "MacPacker",
-    version: "1.3.1",
+    version: "1.4.0",
     price: "Free",
     licence: "GPL-3.0, open source",
     requires: "macOS 14.6+",
@@ -114,7 +113,7 @@ export const bands: FormatBand[] = [
       { label: "ZIPX", ext: ".zipx", cells: "yn pn yn yn yn", fn: {2: 1, 8: 2} },
       { label: "7z", ext: ".7z", cells: "yy yy yn yy yy" },
       { label: "RAR / RAR5", ext: ".rar .cbr .r00", cells: "yn yn yn yn yp", fn: {9: 3} },
-      { label: "TAR", ext: ".tar", cells: "yn yy yn yy yy" },
+      { label: "TAR", ext: ".tar", cells: "yy yy yn yy yy" },
       { label: "ARJ", ext: ".arj", cells: "yn yn pn nn yn", fn: {4: 4} },
       { label: "LHA / LZH", ext: ".lha .lzh", cells: "yn yn yn yn yn", fn: {6: 2} },
       { label: "CAB", ext: ".cab", cells: "yn yn yn yn yn" },
@@ -138,7 +137,7 @@ export const bands: FormatBand[] = [
       { label: "Apple signed archive", ext: ".xip", cells: "yn yn yn yn yn", fn: {0: 7, 4: 2, 8: 2} },
       { label: "MSI / OLE compound", ext: ".msi .doc .xls", cells: "yn yn yn yn nn" },
       { label: "Self-extracting EXE / NSIS", ext: ".exe .nsis", cells: "yn yn pn yn pn" },
-      { label: "Windows imaging", ext: ".wim .swm .esd", cells: "yn yy nn yy yn" },
+      { label: "Windows imaging", ext: ".wim .swm .esd", cells: "yy yy nn yy yn" },
       { label: "Apple Archive", ext: ".aar .yaa .aea", cells: "nn nn nn yy nn", fn: {6: 10, 7: 10} },
     ],
   },
@@ -173,9 +172,9 @@ export const bands: FormatBand[] = [
       { label: "Unix compress", ext: ".Z", cells: "yn yn yn yn yy", fn: {6: 2} },
       { label: "LZ4", ext: ".lz4", cells: "yn nn nn yn nn", fn: {6: 2} },
       { label: "Zstandard", ext: ".zst", cells: "yn yn nn yy yy" },
-      { label: "Brotli", ext: ".br", cells: "nn nn nn yy yy" },
-      { label: "lzip", ext: ".lz", cells: "nn nn nn yy nn" },
-      { label: "lrzip", ext: ".lrz", cells: "nn nn nn yy nn" },
+      { label: "Brotli", ext: ".br", cells: "yn nn nn yy yy" },
+      { label: "lzip", ext: ".lz", cells: "yn nn nn yy nn" },
+      { label: "lrzip", ext: ".lrz", cells: "yn nn nn yy nn" },
       { label: "LZO / Snappy", ext: ".lzo .sz", cells: "nn nn nn yn nn", fn: {6: 2} },
     ],
   },
@@ -183,17 +182,17 @@ export const bands: FormatBand[] = [
     id: "compound-tar-streams",
     label: "Compound tar streams",
     rows: [
-      { label: "tar.gz / tar.bz2 / tar.xz / tar.Z", ext: ".tgz .tbz2 .txz .taz", cells: "yn yp yn yy yy", fn: {3: 8} },
-      { label: "tar.lz4", ext: ".tlz4", cells: "yn nn nn yn nn", fn: {6: 2} },
-      { label: "tar.zst / tar.br", ext: ".tzst .tbr", cells: "pn pp nn yy yy", fn: {0: 15, 2: 8, 3: 8} },
+      { label: "tar.gz / tar.bz2 / tar.xz / tar.Z", ext: ".tgz .tbz2 .txz .taz", cells: "yp yp yn yy yy", fn: {1: 15, 3: 8} },
+      { label: "tar.lz4", ext: ".tlz4", cells: "yy nn nn yn nn", fn: {6: 2} },
+      { label: "tar.zst / tar.br", ext: ".tzst .tbr", cells: "yy pp nn yy yy", fn: {2: 8, 3: 8} },
     ],
   },
   {
     id: "disk-images-and-filesystems",
     label: "Disk images and filesystems",
     rows: [
-      { label: "Apple Disk Image", ext: ".dmg .smi", cells: "yn yn nn yy yy" },
-      { label: "ISO 9660", ext: ".iso", cells: "yn yn yn yy yy" },
+      { label: "Apple Disk Image", ext: ".dmg .smi", cells: "yy yn nn yy yy" },
+      { label: "ISO 9660", ext: ".iso", cells: "yy yn yn yy yy" },
       { label: "Raw disc images", ext: ".bin .mdf .nrg .cdi", cells: "nn nn yn nn nn" },
       { label: "UDF", ext: ".udf .iso", cells: "nn yn nn nn nn" },
       { label: "SquashFS", ext: ".squashfs .sfs", cells: "yn yn nn yn nn", fn: {6: 2} },
@@ -237,10 +236,10 @@ export const footnotes: string[] = [
   "Writing a JAR, APK, IPA or similar means writing a ZIP container: none of these apps produce the signing or manifests that make a valid platform package.",
   "Keka's AAR is the Apple Archive format (`.aar`, `.yaa`). MacPacker's `.aar` is the unrelated ZIP-based Android Archive.",
   "MacPacker joins split ZIP sets — spanned (`.z01`…) and numeric (`.zip.001`…) — and split 7z sets (`.7z.001`…).",
-  "ZIP and 7z only.",
+  "In ZIP, 7z, tar, tarball, WIM and ISO archives: files can be added and deleted, not renamed.",
   "The macOS build of 7-Zip is a console binary: `7zz l` lists an archive, but there is no window.",
   "The `unar` and `lsar` tools are a separate download from the app.",
-  "MacPacker reads tar.zst but not tar.br.",
+  "MacPacker writes tar.gz, tar.bz2 and tar.xz, but not tar.Z.",
 ];
 
 /** Page chrome + prose. Mirrored key-for-key by `zhCompare`. */
@@ -258,7 +257,7 @@ export const copy = {
   matrixIntro: "**Read** means the app can list an archive's contents and extract from it. **Write** means the app can produce that format — creating it, and where noted updating it. A format appears here if at least one of the five supports it.",
   matrixIntroPair: "**Read** means the app can list an archive's contents and extract from it. **Write** means the app can produce that format — creating it, and where noted updating it. Formats neither app handles are left out.",
   capsIntro: "Format coverage is half the picture. These rows cover what you can do with an archive once it opens.",
-  compiled: "Compiled 10 August 2026, against the versions listed above. MacPacker's write, split and encryption entries rechecked 2 December 2026, against 1.3.1.",
+  compiled: "Compiled 10 August 2026, against the versions listed above. MacPacker's entries rechecked 7 December 2026, against 1.4.0.",
   sections: {
     contenders: "The apps",
     matrix: "Format matrix",
