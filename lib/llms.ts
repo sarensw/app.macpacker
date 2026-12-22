@@ -218,6 +218,14 @@ export function buildLlmsFullTxt(release: ReleaseData): string {
           ? `With MacPacker: browse the ${f.displayName} archive like a folder, preview files with Quick Look, and drag out individual files without extracting everything.`
           : `With MacPacker: open the ${f.displayName} file to inspect its contents before deciding what to extract.`,
         ...creates(f),
+        ...(f.create
+          ? [
+              ``,
+              `${f.create.title}, with macOS or Homebrew tools: \`${f.create.command}\``,
+              ...f.create.steps.map((s, i) => `${i + 1}. ${s}`),
+              ...(f.create.notes ? [``, `Note: ${f.create.notes}`] : []),
+            ]
+          : []),
       ];
       if (f.faqs.length > 0) {
         lines.push(``, `FAQ:`);

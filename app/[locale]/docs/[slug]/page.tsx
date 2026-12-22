@@ -63,6 +63,17 @@ export default async function ArticlePage({
   const written = writtenExtensions(format);
   const creates = written.length ? [written.map((e) => `.${e}`).join(", ")] : [];
   const edits = !written.includes("dmg");
+  const createSteps = written.length
+    ? isZh
+      ? [
+          `在 MacPacker 中选择「文件 > 快速压缩窗口」，并在窗口标题栏中选择 ${written[0]}。`,
+          `将文件或文件夹拖放到该窗口，.${written[0]} 文件会出现在它们旁边。`,
+        ]
+      : [
+          `In MacPacker, choose File > Quick Compress Window and pick ${written[0]} in the window's title bar.`,
+          `Drop your files or folders on the window. The .${written[0]} file appears next to them.`,
+        ]
+    : [];
 
   const baseUrl = SITE_URL;
 
@@ -112,8 +123,8 @@ export default async function ArticlePage({
       },
     },
     image: `${baseUrl}${ogImage(locale).url}`,
-    datePublished: "2026-05-23",
-    dateModified: "2026-05-23",
+    datePublished: format.published ?? "2026-05-23",
+    dateModified: "2026-12-22",
     mainEntityOfPage: `${baseUrl}/${locale}/docs/${slug}`,
   };
 
@@ -230,6 +241,17 @@ export default async function ArticlePage({
                     : `Other ways to open ${format.displayName} files on macOS`}
                 </a>
               </li>
+              {format.create && (
+                <li>
+                  <a
+                    href="#create"
+                    className="text-[14px] text-ink-primary inline-flex items-center gap-2 hover:underline underline-offset-[3px] decoration-[0.5px] decoration-border-strong"
+                  >
+                    <span className="text-ink-tertiary" aria-hidden="true">↓</span>
+                    {format.create.title}
+                  </a>
+                </li>
+              )}
             </ol>
           </nav>
 
@@ -320,38 +342,38 @@ export default async function ArticlePage({
               {format.defaultMethod.tool}
             </p>
 
-            {format.defaultMethod.command && (
-              <div className="bg-[#1b1b1b] rounded-md border-[0.5px] border-border-default py-3 px-4 mb-5 overflow-x-auto">
-                <code className="font-mono text-[13px] text-white/90 whitespace-pre">
-                  <span className="text-white/40 select-none">$ </span>
-                  {format.defaultMethod.command}
-                </code>
-              </div>
-            )}
+            {format.defaultMethod.command && <Command>{format.defaultMethod.command}</Command>}
 
             <h3 className="text-[15px] font-medium text-ink-primary mb-3 mt-5">
               {isZh ? "步骤" : "Steps"}
             </h3>
-            <ol className="list-decimal pl-6 mb-5 marker:text-ink-tertiary">
-              {format.defaultMethod.steps.map((step, i) => (
-                <li
-                  key={i}
-                  className="text-[14px] leading-[1.7] text-ink-secondary mb-2 pl-1"
-                >
-                  {step}
-                </li>
-              ))}
-            </ol>
+            <Steps items={format.defaultMethod.steps} />
 
-            {format.defaultMethod.notes && (
-              <div className="bg-bg-surface border-[0.5px] border-border-default rounded-md p-4 text-[13px] leading-[1.6] text-ink-secondary">
-                <strong className="text-ink-primary font-medium">
-                  {isZh ? "注意：" : "Note:"}
-                </strong>{" "}
-                {format.defaultMethod.notes}
-              </div>
-            )}
+            {format.defaultMethod.notes && <Note isZh={isZh}>{format.defaultMethod.notes}</Note>}
           </section>
+
+          {/* ─── CREATE ─── */}
+          {format.create && (
+            <section id="create" className="max-w-[720px] mb-12 scroll-mt-8">
+              <h2 className="text-[22px] font-medium tracking-[-0.015em] text-ink-primary mb-4">
+                {format.create.title}
+              </h2>
+              {createSteps.length > 0 && (
+                <>
+                  <h3 className="text-[15px] font-medium text-ink-primary mb-3 mt-5">
+                    {isZh ? "使用 MacPacker" : "With MacPacker"}
+                  </h3>
+                  <Steps items={createSteps} />
+                  <h3 className="text-[15px] font-medium text-ink-primary mb-3 mt-5">
+                    {isZh ? "其他方法" : "Other ways"}
+                  </h3>
+                </>
+              )}
+              <Command>{format.create.command}</Command>
+              <Steps items={format.create.steps} />
+              {format.create.notes && <Note isZh={isZh}>{format.create.notes}</Note>}
+            </section>
+          )}
 
           {/* ─── FAQ ─── */}
           {format.faqs.length > 0 && (
@@ -417,5 +439,38 @@ export default async function ArticlePage({
 
       <Footer locale={locale} t={t} />
     </>
+  );
+}
+
+// ─── BLOCKS ───
+
+function Command({ children }: { children: string }) {
+  return (
+    <div className="bg-[#1b1b1b] rounded-md border-[0.5px] border-border-default py-3 px-4 mb-5 overflow-x-auto">
+      <code className="font-mono text-[13px] text-white/90 whitespace-pre">
+        <span className="text-white/40 select-none">$ </span>
+        {children}
+      </code>
+    </div>
+  );
+}
+
+function Steps({ items }: { items: string[] }) {
+  return (
+    <ol className="list-decimal pl-6 mb-5 marker:text-ink-tertiary">
+      {items.map((step) => (
+        <li key={step} className="text-[14px] leading-[1.7] text-ink-secondary mb-2 pl-1">
+          {step}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Note({ isZh, children }: { isZh: boolean; children: string }) {
+  return (
+    <div className="bg-bg-surface border-[0.5px] border-border-default rounded-md p-4 text-[13px] leading-[1.6] text-ink-secondary">
+      <strong className="text-ink-primary font-medium">{isZh ? "注意：" : "Note:"}</strong> {children}
+    </div>
   );
 }

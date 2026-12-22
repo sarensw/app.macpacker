@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isValidLocale, getTranslations } from "@/lib/i18n";
 import {
+  getAllFormatSlugs,
   getLocalizedPopularFormats,
   getLocalizedFormatsByType,
 } from "@/lib/formats";
@@ -21,6 +22,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const isZh = locale === "zh";
+  const more = getAllFormatSlugs().length - 5; // besides the five named
 
   return pageMetadata({
     locale,
@@ -29,8 +31,8 @@ export async function generateMetadata({
       ? "macOS 压缩包提取指南 — 全部格式"
       : "macOS Archive Extraction Guides — Every Format",
     description: isZh
-      ? "在 macOS 上打开并提取每一种压缩包和磁盘镜像格式的分步指南，涵盖内置工具、终端命令以及 ZIP、RAR、7z、DMG、ISO 等 25 多种格式。"
-      : "Learn how to extract files from every archive and disk image format on macOS. Step-by-step guides for ZIP, RAR, 7z, DMG, ISO, and 25+ more formats.",
+      ? `在 macOS 上打开和提取压缩包、磁盘镜像与安装包的分步指南：ZIP、RAR、7z、DMG、ISO 以及另外 ${more} 种格式，涵盖内置工具和终端命令。`
+      : `Learn how to extract files from archives, disk images and installers on macOS. Step-by-step guides for ZIP, RAR, 7z, DMG, ISO and ${more} more formats.`,
   });
 }
 

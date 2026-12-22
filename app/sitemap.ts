@@ -13,9 +13,9 @@ const baseUrl = SITE_URL;
 const LASTMOD = {
   home: "2026-12-02",
   changelog: "2026-11-06",
-  docs: "2026-06-29",
-  docsArticle: "2026-12-02",
-  compare: "2026-12-02",
+  docs: "2026-12-22",
+  docsArticle: "2026-12-22",
+  compare: "2026-12-22",
   press: "2026-06-15",
   blog: "2026-06-15",
   privacy: "2026-06-15",

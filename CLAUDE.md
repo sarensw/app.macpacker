@@ -37,6 +37,14 @@ those before non-trivial work.
   sync it when the app adds a format. The format counts in the translations are
   plain text, and a test fails when they disagree with the registry; the write
   claims there (which formats it creates and edits) need a manual pass.
+- **Format guides.** One entry in `lib/formats.ts` plus its Chinese half in
+  `lib/formats-zh.ts`; sitemap, `llms-full.txt` and WebMCP pick it up. `create` adds a
+  "Create a … file" section with the macOS or Homebrew way. MacPacker's own create steps
+  appear only for formats in `releasedWriteExtensions` (`lib/format-chips.ts`), what the
+  released app really writes; `writeExtensions` runs ahead of it until those formats ship.
+- **Search results.** Titles fit in 60 characters and descriptions in 160, where a Chinese
+  character counts as two; `__tests__/seo.test.ts` checks every page in the sitemap.
+  Guides and comparisons go without the " | MacPacker" suffix (`pageMetadata`).
 - **Home images.** `scripts/cutouts.py` cuts the window and its details out of the
   window captures in `press-kit/assets/screenshots/en/` into `public/img/en/` (used on
   both locales until Chinese captures exist); re-run it after new screenshots.
