@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="b-lang" role="group" aria-label="Language">
+    <div className="mp-lang" role="group" aria-label="Language">
       <button
         type="button"
         onClick={() => switchTo("en")}

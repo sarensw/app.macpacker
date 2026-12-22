@@ -1,751 +1,385 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Site chrome (header, footer) and the home page, "design B".
-   A port of the approved mock: one tile vocabulary on white, the app icon's
-   orange used only as light (the stage, the open-source tile, two numbers).
-   Plain CSS on purpose: the gradients, the glass header and the drawn macOS
-   UI are hand-tuned and read better here than as utility strings. Every
-   class starts with b- (or dl-/gh- for the download row and the official
-   buttons), so nothing collides with the Tailwind component classes that
-   docs, blog and compare still use.
+   Site chrome (header, footer), the home page and CompatibilityLab: the
+   "pro" design, ported from the approved mock (mock/pro in the pro worktree).
+   A hairline grid on white, numbered spec sections, monospace data, and two
+   dark bands: the hero, on the lab's graph paper, and automation. The app
+   icon's orange is light only (bars, markers, the lab mark), never text.
+   Plain CSS on purpose: the drawn macOS UI and the grids read better here
+   than as utility strings. Every class starts with mp- (the services' own
+   buttons keep their names), so nothing collides with the Tailwind classes
+   docs, blog and compare use. The thanks page keeps its look in thanks.css.
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
   --paper: #ffffff;
-  --ink: #1d1d1f;
-  --ink-soft: rgba(29, 29, 31, 0.68);
-  --ink-faint: rgba(29, 29, 31, 0.48);
-  --hairline: rgba(29, 29, 31, 0.10);
-  --edge: rgba(29, 29, 31, 0.14);
-  --surface-2: #efeff2;
-  --surface-3: #e4e4e8;
-  --field: #ffffff;
-  --btn-bg: #1d1d1f;
-  --btn-fg: #ffffff;
-  --btn-hover: #3a3a3e;
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --tile: #f5f5f7;
-  --stage: #fff3e8;
-  --glow-amber: rgba(254, 172, 52, 0.55);
-  --glow-red: rgba(245, 94, 34, 0.40);
-  --video: #1d1d1f;
-  --menu: rgba(250, 250, 252, 0.94);
-  --select: #2a64e0;            /* the selection blue of the app's own rows */
-  --shadow: rgba(80, 30, 0, 0.26);
-  --grad: linear-gradient(160deg, #feac34 0%, #f98129 48%, #f55e22 100%);  /* the icon */
-  --mark: #f55e22;
-  --link-line: rgba(245, 94, 34, 0.5);
-  --live: #17a34a;
-  --shell-bg: #1d1d1f;          /* the Homebrew command, as a terminal line */
-  --shell-ink: #f5f5f7;
-  /* GitHub's own button colours (Primer), for Sponsor and Fork me */
+  --paper-2: #f6f6f4;
+  --ink: #15161a;
+  --ink-2: #3b3d44;
+  --ink-soft: #686b74;
+  --ink-faint: #a3a5ab;
+  --rule: rgba(21, 22, 26, 0.10);
+  --rule-strong: rgba(21, 22, 26, 0.18);
+  --char: #121317;            /* charcoal: the hero, automation, terminals */
+  --char-2: #1b1c22;
+  --char-rule: rgba(255, 255, 255, 0.10);
+  --char-ink: #ececf0;
+  --char-soft: #9a9daa;
+  --orange: #f45a20;
+  --amber: #fd9c30;
+  --grad: linear-gradient(90deg, #fd9c30, #f45a20);   /* the icon's, as light */
+  --ok: #1d8f4e;
+  --bad: #cf3a2b;
+  --warn: #b86a00;
+  --blue: #2a64e0;            /* the selection blue of the app's own rows */
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  --w: 1200px;
+  /* GitHub's own button colours (Primer), for Sponsor */
   --gh-btn-bg: #f6f8fa;
   --gh-btn-hover: #eff2f5;
   --gh-btn-border: #d1d9e0;
   --gh-btn-ink: #25292e;
   --gh-heart: #bf3989;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-  --pad: clamp(22px, 2.6vw, 32px);
-  --tile-radius: 26px;
 }
 
+html { scroll-padding-top: 72px; }
+@media (max-width: 980px) { html { scroll-padding-top: 108px; } }
+
 @layer components {
-  .b-wrap {
-    max-width: 1160px;
-    margin-inline: auto;
-    padding-inline: clamp(20px, 4vw, 40px);
-  }
-  .b-page { color: var(--ink); }
-  .b-page h1, .b-page h2, .b-page h3 { text-wrap: balance; }
+  .mp-page { background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.55; }
+  .mp-page h1, .mp-page h2, .mp-page h3 { text-wrap: balance; }
+  /* a title may carry its own line break: Chinese has no spaces to break at */
+  .mp-page h1, .mp-page h2 { white-space: pre-line; }
+  .mp-wrap { max-width: var(--w); margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+  .mp-label { font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .mp-sq { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 1px; background: var(--orange); }
+  /* what is in a beta, not a release yet */
+  .mp-tag { display: inline-block; font: 600 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); border: 1px solid currentColor; border-radius: 3px; padding: 3px 5px; vertical-align: 2px; white-space: nowrap; }
 
   /* ─── BUTTONS ─── */
-
-  .b-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    height: 38px;
-    padding: 0 18px;
-    border-radius: 10px;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    font-size: 14.5px;
-    font-weight: 560;
-    white-space: nowrap;
-    transition: background-color 0.18s ease;
-  }
-  .b-btn:hover { background: var(--btn-hover); }
-  .b-btn-sm { height: 32px; padding: 0 14px; font-size: 13.5px; }
-  .b-btn-outline {
-    background: var(--field);
-    color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--edge);
-  }
-  .b-btn-outline:hover { background: var(--surface-2); }
-  .b-btn svg { flex: none; width: 15px; height: 15px; }
+  .mp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 7px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease; }
+  .mp-btn:hover { background: #2c2e35; }
+  .mp-ghost { background: var(--paper); color: var(--ink); border-color: var(--rule-strong); }
+  .mp-ghost:hover { background: var(--paper-2); }
+  .mp-btn-sm { height: 32px; padding: 0 13px; font-size: 13px; }
+  .mp-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .mp-meta { display: flex; flex-wrap: wrap; margin-top: 20px; font: 12px/1.7 var(--mono); color: var(--ink-soft); }
+  .mp-meta > span:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--ink-faint); }
+  .appstore-badge img { height: 40px; width: auto; }   /* Apple: at least 40px tall, never altered */
 
   /* ─── HEADER ─── glass, sticky on every page */
-
-  .b-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    border-bottom: 1px solid var(--hairline);
-    background: var(--header-bg);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    color: var(--ink);
-  }
-  .b-header-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-block: 11px;
-  }
-  .b-brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 620; letter-spacing: -0.01em; }
-  .b-brand img { width: 26px; height: 26px; }
-  .b-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 26px); }
-  .b-nav a { font-size: 14px; color: var(--ink-soft); transition: color 0.18s ease; }
-  .b-nav a:hover { color: var(--ink); }
-  .b-nav a.b-btn { color: var(--btn-fg); }
-  .b-nav-link { display: none; }
-  @media (min-width: 820px) { .b-nav .b-nav-link { display: block; } }
+  .mp-top { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.86); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--rule); color: var(--ink); }
+  .mp-top-row { display: flex; align-items: center; gap: 28px; height: 56px; }
+  .mp-brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+  .mp-nav { display: flex; gap: 22px; font-size: 13.5px; color: var(--ink-2); }
+  .mp-nav a { white-space: nowrap; }
+  .mp-nav a:hover { color: var(--ink); }
+  .mp-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  .mp-top-r { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .mp-gh { font: 500 12px/1 var(--mono); color: var(--ink-2); }
+  .mp-gh:hover { color: var(--ink); }
 
   /* language switch, segmented */
-  .b-lang {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 999px;
-    background: var(--surface-2);
-    box-shadow: inset 0 0 0 1px var(--hairline);
-    padding: 2px;
-  }
-  .b-lang button {
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    padding: 5px 11px;
-    font-size: 12.5px;
-    font-weight: 590;
-    color: var(--ink-faint);
-    cursor: pointer;
-    transition: color 0.18s ease, background-color 0.18s ease;
-  }
-  .b-lang button:hover { color: var(--ink); }
-  .b-lang button[aria-current="true"] {
-    background: var(--field);
-    color: var(--ink);
-    box-shadow: 0 1px 2px rgba(26, 19, 12, 0.10);
-  }
+  .mp-lang { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; padding: 2px; }
+  .mp-lang button { border: 0; border-radius: 4px; background: transparent; padding: 4px 8px; font: 500 11.5px/1 var(--mono); color: var(--ink-soft); cursor: pointer; }
+  .mp-lang button:hover { color: var(--ink); }
+  .mp-lang button[aria-current="true"] { background: var(--ink); color: #fff; }
 
-  /* ─── FOOTER ─── */
+  /* ─── CompatibilityLab: the mark, the name, the stamp ─── */
+  .mp-lab-mark { width: 1em; height: 1em; flex: none; }
+  .mp-labname { display: inline-flex; align-items: center; gap: 0.45em; font-weight: 650; letter-spacing: -0.015em; color: var(--ink); }
+  .mp-nav .mp-labname { font-weight: inherit; letter-spacing: 0; color: inherit; }
+  .mp-labname-lg { font-size: 20px; margin-bottom: 18px; }
+  .mp-stamp { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; padding: 7px 11px 7px 9px; border-radius: 6px; background: var(--char); color: var(--char-soft); font: 500 12px/1.3 var(--mono); }
+  .mp-stamp b { color: #fff; font-weight: 600; }
+  .mp-stamp .mp-lab-mark { color: #fff; font-size: 14px; }
+  .mp-stamp:hover b { text-decoration: underline; }
 
-  .b-footer { border-top: 1px solid var(--hairline); background: var(--paper); color: var(--ink); }
-  .b-footer-grid {
-    display: grid;
-    grid-template-columns: minmax(220px, 1.4fr) repeat(auto-fit, minmax(130px, 1fr));
-    gap: 30px clamp(24px, 4vw, 56px);
-    padding-top: clamp(30px, 4vw, 46px);
-    padding-bottom: 20px;
-  }
-  /* phones: the 220 + 130 px minimums are wider than a 390 px screen, so the brand
-     takes its own row and the four link columns go two by two */
-  @media (max-width: 599px) {
-    .b-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .b-footer-grid > :first-child { grid-column: 1 / -1; }
-  }
-  .b-tagline { margin-top: 12px; max-width: 32ch; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
-  .b-fcol { display: flex; flex-direction: column; gap: 9px; }
-  .b-fcol-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .b-fcol a { font-size: 14px; color: var(--ink-soft); transition: color 0.18s ease; }
-  .b-fcol a:hover { color: var(--ink); }
-  .b-copyright {
-    padding-top: 6px;
-    padding-bottom: 42px;
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .b-copyright a:hover { color: var(--ink); }
-
-  /* ─── HERO ─── */
-
-  .b-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    padding-top: clamp(48px, 7vw, 96px);
-    padding-bottom: clamp(36px, 5vw, 56px);
-    text-align: center;
-  }
-  .b-icon {
-    width: clamp(62px, 5.8vw, 76px);
-    height: clamp(62px, 5.8vw, 76px);
-    margin-bottom: 4px;
-    filter: drop-shadow(0 12px 24px rgba(245, 94, 34, 0.28));
-  }
-  .b-hero h1 {
-    max-width: 17ch;
-    font-size: clamp(34px, 4.7vw, 56px);
-    font-weight: 700;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-  }
-  .b-lede { max-width: 50ch; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.5; color: var(--ink-soft); }
-  .b-hero .dl-group, .b-get .dl-group { align-self: center; justify-content: center; margin-top: 6px; }
-  /* a centred button opens its menu centred below it, so it never runs off a phone screen */
-  .b-hero .dl-menu, .b-get .dl-menu { left: 50%; translate: -50% 0; }
-  .b-meta {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px 16px;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-  .b-meta .b-pair { display: inline-flex; align-items: center; gap: 7px; }
-  .b-meta .b-ver { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .b-meta .b-oss { color: var(--ink); font-weight: 600; }
-  .b-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--live);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--live) 22%, transparent);
-  }
-
-  /* ─── DOWNLOAD ROW ─── Apple's badge first, everything else behind one button */
-
-  .dl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  /* Apple: badge at least 40px tall, never altered */
-  .appstore-badge img { height: 40px; width: auto; }
-  /* the badge's corners pass through (2, 2) at 45°, a 7px radius at 40px tall;
-     the buttons beside it take the same corners so the row reads as one set */
-  .dl-group .b-btn, .dl-group .gh-fork { border-radius: 7px; }
-  .dl-more-wrap { position: relative; }
-  .dl-more { height: 40px; gap: 6px; border: 0; padding: 0 13px 0 16px; cursor: pointer; }
-  .dl-more > svg { width: 14px; height: 14px; transition: transform 0.18s ease; }
-  .dl-more[aria-expanded="true"] > svg { transform: rotate(180deg); }
-  /* the button hints at what is behind it: a download | Homebrew | GitHub */
-  .dl-hint { display: inline-flex; align-items: center; gap: 7px; margin-inline: 5px 3px; color: var(--ink-soft); }
-  .dl-hint i { width: 1px; height: 14px; background: var(--edge); }
-  /* Homebrew's mug is drawn in thin lines; a little more size makes it weigh the same */
-  .dl-hint .dl-brew { width: 18px; height: 18px; }
-
-  .dl-menu {
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    z-index: 30;
-    width: max-content;
-    min-width: 100%;
-    max-width: min(380px, calc(100vw - 32px));
-    border-radius: 12px;
-    background: var(--field);
-    box-shadow: 0 0 0 1px var(--edge), 0 18px 40px -14px rgba(15, 17, 20, 0.3);
-    padding: 6px;
-    text-align: left;
-  }
-  .dl-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-radius: 9px;
-    padding: 9px 10px;
-    color: var(--ink);
-  }
-  a.dl-item:hover { background: var(--surface-2); }
-  .dl-item > svg { flex: none; width: 17px; height: 17px; color: var(--ink-soft); }
-  .dl-item > .dl-brew { width: 21px; height: 21px; margin-inline: -2px; }
-  .dl-item > span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .dl-item b { font-size: 14px; font-weight: 600; }
-  .dl-item small { font-size: 12.5px; color: var(--ink-faint); }
-  .dl-copy {
-    flex: none;
-    border: 0;
-    border-radius: 7px;
-    padding: 5px 9px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    cursor: pointer;
-  }
-  /* Homebrew: the command as a terminal line with its prompt, the copy button inside it */
-  .dl-shell {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 5px;
-    border-radius: 7px;
-    background: var(--shell-bg);
-    box-shadow: inset 0 0 0 1px var(--edge);
-    padding: 4px 4px 4px 10px;
-  }
-  .dl-shell code {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    font-family: var(--mono);
-    font-size: 12px;
-    white-space: nowrap;
-    color: var(--shell-ink);
-  }
-  .dl-shell code::before { content: "$ "; color: rgba(255, 255, 255, 0.45); user-select: none; }
-  .dl-shell .dl-copy { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.78); }
-  .dl-shell .dl-copy:hover { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
-  /* a terminal's colours on the dark strip */
-  .sh-cmd { color: #7ee787; }
-  .sh-flag { color: #79c0ff; }
-  .sh-arg { color: #ffa657; }
-  .dl-note {
-    margin: 4px 10px;
-    border-top: 1px solid var(--hairline);
-    padding-top: 9px;
-    max-width: 44ch;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--ink-faint);
-  }
-
-  /* ─── PROOF ─── the window rises out of a lit stage; the product video takes its place later */
-
-  .b-stage {
-    position: relative;
-    margin: 0;
+  /* ─── HERO ─── the lab's graph paper, at night */
+  .mp-hero-bg {
+    background-color: var(--char);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: #fff;
     overflow: hidden;
-    border-radius: var(--tile-radius);
-    background:
-      radial-gradient(60% 85% at 15% 0%, var(--glow-amber), transparent 70%),
-      radial-gradient(55% 80% at 88% 4%, var(--glow-red), transparent 70%),
-      var(--stage);
-    padding: clamp(40px, 6vw, 80px) clamp(16px, 7vw, 120px) 0;
   }
-  .b-stage img {
-    width: 100%;
-    max-width: 900px;
-    height: auto;
-    margin: 0 auto calc(-1 * clamp(56px, 14vw, 180px));
-    filter: drop-shadow(0 28px 48px var(--shadow));
-  }
+  .mp-hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 7vw, 96px) clamp(72px, 8vw, 112px); }
+  .mp-oss { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border: 1px solid var(--char-rule); border-radius: 6px; background: var(--char-2); font: 500 12.5px/1.2 var(--mono); color: var(--char-soft); }
+  .mp-oss:hover { border-color: rgba(255, 255, 255, 0.35); }
+  .mp-oss b { color: #fff; font-weight: 600; }
+  .mp-oss b ~ span::before { content: "·"; margin-right: 10px; color: #5b5e6a; }
+  .mp-hero h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.042em; font-weight: 700; margin: 18px 0 20px; color: #fff; }
+  .mp-lead { font-size: 18px; line-height: 1.5; max-width: 32em; margin: 0 0 28px; color: #c3c5cf; text-wrap: pretty; }
+  .mp-hero .mp-btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .mp-hero .mp-btn:hover { background: #e6e6ea; }
+  .mp-hero .mp-ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+  .mp-hero .mp-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+  .mp-hero .mp-meta { color: var(--char-soft); }
+  .mp-hero .mp-meta > span:not(:last-child)::after { color: #5b5e6a; }
+  .mp-hero :focus-visible, .mp-dark :focus-visible { outline-color: #fff; }
 
-  /* the Trendshift badge and a GitHub one drawn to the same spec */
-  .b-awards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    padding-top: 24px;
-  }
-  .b-awards img { height: 55px; width: auto; }
-  .b-ghbadge {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    width: 250px;
-    height: 55px;
-    border: 1px solid #1f2328;
-    border-radius: 10px;
-    background: #ffffff;
-    padding: 0 14px;
-    color: #1f2328;
-    font-family: Arial, Helvetica, sans-serif;
-    text-align: left;
-  }
-  .b-ghbadge svg { flex: none; width: 28px; height: 28px; fill: #1f2328; }
-  .b-ghbadge small { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #59636e; }
-  .b-ghbadge b { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; }
+  .mp-shot { position: relative; }
+  .mp-win { border-radius: 11px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.6); background: #fff; }
+  .mp-term { background: var(--char); color: var(--char-ink); border-radius: 10px; font: 12.5px/1.7 var(--mono); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.55); }
+  .mp-term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--char-rule); }
+  .mp-term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3c46; }
+  .mp-term-bar span { margin-left: 8px; font-size: 11px; color: var(--char-soft); }
+  .mp-term-bar .mp-tag { margin-left: auto; color: var(--amber); }
+  .mp-term pre { margin: 0; padding: 12px 16px 14px; overflow-x: auto; font: inherit; }
+  .mp-t-p { color: var(--char-soft); }
+  .mp-t-c { color: #fff; }
+  .mp-t-ok { color: #4ade80; }
+  .mp-t-bad { color: #ff7a6b; }
+  .mp-t-dim { color: #7f8290; }
+  .mp-shot .mp-term { position: absolute; left: -40px; bottom: -48px; width: min(440px, 80%); }
 
-  /* ─── SECTIONS AND TILES ─── */
+  /* ─── READOUT AND RECOGNITION ─── */
+  .mp-readout { border-bottom: 1px solid var(--rule); }
+  .mp-readout .mp-wrap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mp-cell { padding: 24px 20px 22px; border-left: 1px solid var(--rule); }
+  .mp-cell:first-child { border-left: 0; padding-left: 0; }
+  .mp-n { font-size: clamp(30px, 3.4vw, 44px); font-weight: 650; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .mp-n small { font-size: inherit; color: var(--ink-faint); }
+  .mp-cell .mp-label { display: block; margin-top: 10px; }
+  .mp-trust { padding-block: 14px; font: 12px/1.7 var(--mono); color: var(--ink-soft); border-bottom: 1px solid var(--rule); }
+  .mp-trust a:hover { color: var(--ink); text-decoration: underline; }
+  .mp-trust > span:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--ink-faint); }
 
-  .b-section { padding-top: clamp(72px, 10vw, 128px); scroll-margin-top: 56px; }
-  .b-h2 {
-    margin-bottom: 0.85em;
-    font-size: clamp(26px, 3vw, 36px);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.028em;
-    text-align: center;
-  }
-  .b-tile {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--tile-radius);
-    background: var(--tile);
-    padding: var(--pad);
-  }
-  .b-grid { display: grid; grid-auto-flow: dense; gap: 14px; }
-  @media (min-width: 700px) {
-    .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .b-wide { grid-column: span 2; }
-  }
-  @media (min-width: 1000px) { .b-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* ─── BUILT FOR ─── */
+  .mp-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .mp-role { padding: 30px 24px 32px; border-left: 1px solid var(--rule); }
+  .mp-role:first-child { border-left: 0; padding-left: 0; }
+  .mp-role h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 10px 0 6px; }
+  .mp-role p { margin: 0 0 14px; color: var(--ink-2); font-size: 14.5px; text-wrap: pretty; }
+  .mp-exts { font: 12px/1.75 var(--mono); color: var(--ink-soft); }
 
-  /* what people say: the video as the big tile, App Store reviews beside it */
-  .b-video {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 8px;
-    min-height: 270px;
-    background:
-      radial-gradient(70% 95% at 100% 0%, rgba(245, 94, 34, 0.55), transparent 65%),
-      radial-gradient(50% 70% at 70% 0%, rgba(254, 172, 52, 0.30), transparent 70%),
-      var(--video);
-    color: #ffffff;
-  }
-  .b-play {
-    position: absolute;
-    top: var(--pad);
-    right: var(--pad);
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-  .b-play svg { width: 24px; height: 24px; margin-left: 3px; fill: currentColor; }
-  .b-video:hover .b-play { transform: scale(1.06); background: rgba(255, 255, 255, 0.26); }
-  .b-video small { font-size: 13px; opacity: 0.7; }
-  .b-video b { max-width: 20ch; font-size: clamp(21px, 2.1vw, 25px); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; }
-  .b-video .b-note { font-size: 14.5px; opacity: 0.78; }
+  /* ─── NUMBERED SECTIONS ─── */
+  .mp-sec { padding-block: clamp(64px, 8vw, 112px); border-bottom: 1px solid var(--rule); }
+  .mp-alt { background: var(--paper-2); }
+  .mp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .mp-sec-label { grid-column: 1 / span 3; align-self: start; position: sticky; top: 84px; display: flex; gap: 10px; align-items: center; }
+  .mp-sec-label b { font: 600 12px/1 var(--mono); }
+  .mp-sec-body { grid-column: 4 / span 9; min-width: 0; }
+  .mp-page h2 { font-size: clamp(28px, 3.3vw, 44px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 18px; max-width: 19em; }
+  .mp-sec-lead { font-size: 17px; color: var(--ink-2); max-width: 38em; margin: 0 0 44px; text-wrap: pretty; }
+  .mp-foot { font: 12px/1.6 var(--mono); color: var(--ink-soft); margin: 14px 0 0; }
+  .mp-foot a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--rule-strong); }
+  .mp-foot a:hover { text-decoration-color: currentColor; }
+  .mp-page table { border-collapse: collapse; width: 100%; }
+  .mp-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
 
-  .b-quote { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; margin: 0; }
-  .b-quote blockquote { margin: 0; font-size: clamp(15.5px, 1.35vw, 17px); font-weight: 500; line-height: 1.45; letter-spacing: -0.012em; }
-  .b-quote figcaption { font-size: 13px; color: var(--ink-faint); }
-  .b-quote figcaption b { font-weight: 600; color: var(--ink); }
+  /* formats: the comparison as bars, then the registry by kind */
+  .mp-bars { display: grid; gap: 12px; margin-bottom: 48px; max-width: 760px; }
+  .mp-bar { display: grid; grid-template-columns: 170px minmax(0, 1fr) 40px; gap: 16px; align-items: center; font-size: 14px; }
+  .mp-bar .mp-who { color: var(--ink-2); }
+  .mp-bar.mp-me .mp-who { color: var(--ink); font-weight: 600; }
+  .mp-track { height: 12px; background: rgba(21, 22, 26, 0.05); border-radius: 2px; }
+  .mp-track i { display: block; height: 100%; width: calc(var(--v) / var(--max) * 100%); background: var(--ink-faint); border-radius: 2px; }
+  .mp-bar.mp-me .mp-track i { background: var(--grad); }
+  .mp-bar .mp-val { font: 600 14px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .mp-fmt th, .mp-fmt td { text-align: left; vertical-align: top; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .mp-fmt tr:last-child th, .mp-fmt tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .mp-fmt th { width: 200px; font-weight: 600; font-size: 14px; padding-right: 24px; }
+  .mp-fmt th small { font: 500 12px var(--mono); color: var(--ink-soft); margin-left: 6px; }
+  .mp-fmt td { font: 13px/1.9 var(--mono); color: var(--ink-2); word-spacing: 0.5em; }
+  .mp-fmt td.mp-note { font-family: inherit; font-size: 14px; line-height: 1.6; word-spacing: 0; color: var(--ink-soft); }
 
-  /* inline items, not flex, so the rows balance: no lone last item on a phone */
-  .b-press {
-    margin-top: 22px;
-    font-size: 14px;
-    color: var(--ink-faint);
-    text-align: center;
-    text-wrap: balance;
-  }
-  .b-press > * { display: inline-block; margin: 3px 9px; white-space: nowrap; }
-  .b-press a { font-weight: 600; color: var(--ink-soft); }
-  .b-press a:hover { color: var(--ink); }
-  .b-press small { margin-left: 5px; font-size: 13px; font-weight: 400; color: var(--ink-faint); }
-  .b-press + .b-press { margin-top: 0; } /* featured, then listed: one block */
+  /* integrity: the facts, and the progress window drawn after the app's */
+  .mp-spec { margin: 0; }
+  .mp-spec > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 13px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+  .mp-spec > div:last-child { border-bottom: 1px solid var(--rule); }
+  .mp-spec dt, .mp-specs dt { font: 500 11px/1.9 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+  .mp-pw { border-radius: 11px; border: 1px solid var(--rule-strong); background: #fff; box-shadow: 0 26px 60px -30px rgba(20, 22, 30, 0.35); font-size: 13px; overflow: hidden; }
+  .mp-pw-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--rule); background: #fbfbfa; }
+  .mp-pw-bar i { width: 11px; height: 11px; border-radius: 50%; }
+  .mp-pw-bar i:nth-child(1) { background: #ff5f57; }
+  .mp-pw-bar i:nth-child(2) { background: #febc2e; }
+  .mp-pw-bar i:nth-child(3) { background: #28c840; }
+  .mp-pw-bar span { margin-inline: auto; transform: translateX(-24px); font-weight: 600; color: var(--ink-2); }
+  .mp-pw li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 16px; border-bottom: 1px solid var(--rule); }
+  .mp-pw li:last-child { border-bottom: 0; }
+  .mp-ico { width: 28px; height: 32px; border-radius: 4px; border: 1px solid var(--rule-strong); background: linear-gradient(#fff, #f1f1f3); font: 600 7.5px/32px var(--mono); text-align: center; color: var(--ink-soft); text-transform: uppercase; }
+  .mp-pw b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mp-pw small { display: block; font-size: 12.5px; line-height: 1.4; }
+  .mp-pw small + small { color: var(--ink-soft); }
+  .mp-v-ok { color: var(--ok); }
+  .mp-v-bad { color: var(--bad); }
+  .mp-v-warn { color: var(--warn); }
+  .mp-v-run { color: var(--ink-soft); }
+  .mp-mark { font-weight: 700; font-size: 13px; }
+  .mp-prog { width: 120px; height: 5px; border-radius: 3px; background: rgba(21, 22, 26, 0.08); overflow: hidden; }
+  .mp-prog i { display: block; width: 64%; height: 100%; background: var(--blue); }
 
-  /* features: copy on top, the app's own UI at the bottom */
-  .b-feat { display: flex; flex-direction: column; gap: 22px; min-height: 340px; }
-  .b-feat h3 { font-size: clamp(17px, 1.5vw, 19px); font-weight: 700; line-height: 1.15; letter-spacing: -0.022em; }
-  .b-feat p { margin-top: 8px; max-width: 40ch; font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
-  /* ─── feature screenshots ───
-     Each tile holds a whole window capture (2655 x 1783 px, transparent, with the
-     window's own shadow) drawn at --s of its pixels: 0.375 is 75 % of real size on a
-     Retina screen. Nothing is cropped; the tile's edge does the cutting. Every place
-     below is written in the capture's own pixels times --s, so a new scale (phones)
-     keeps the same view, and the window's left edge lines up with the tile's text. */
-  @media (min-width: 1000px) { .b-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .b-stats { margin-top: 14px; }
-  @media (min-width: 700px) { .b-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .b-shot {
-    --s: 0.375;
-    position: relative;
-    height: calc(var(--rows) * var(--s));
-    margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad));
-  }
-  @media (max-width: 699px) { .b-shot { --s: 0.3; } }
-  /* captures that matter at their bottom, or start mid-menu, hang from the tile's top */
-  .b-feat-top .b-shot { order: -1; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0; }
-  .b-shot-row1 { --rows: 1067px; }   /* capture pixels shown, per row of tiles */
-  .b-shot-row2 { --rows: 1147px; }
-  .b-shot-row3 { --rows: 960px; }
-  .b-cap { position: absolute; width: calc(2655px * var(--s)); max-width: none; height: auto; pointer-events: none; }
-  /* the window's top-left corner (159, 108) at the text's left edge, 24px into the shot */
-  .b-cap-browse, .b-cap-preview { left: calc(var(--pad) - 159px * var(--s)); top: calc(24px - 108px * var(--s)); }
-  /* the magnifier and the breadcrumb: the capture down to y 1700 (below the callout) */
-  .b-cap-nested { left: calc(var(--pad) - 159px * var(--s)); bottom: calc(-83px * var(--s)); }
-  /* the capture starts mid-menu at y 373: that cut sits on the tile's top edge */
-  .b-cap-finder { left: calc(var(--pad) - 372px * var(--s)); top: calc(-373px * var(--s)); }
-  /* the dragged PDF and the cursor end near x 1900: keep them in view, the file
-     names run off the tile's left edge */
-  .b-cap-extract { left: calc(100% - 1900px * var(--s) - 16px); top: calc(24px - 108px * var(--s)); }
-  /* the compress window (341, 325), whole with its shadow and the trail of PDFs */
-  .b-cap-compress { left: calc(var(--pad) - 341px * var(--s)); top: calc(24px - 325px * var(--s)); }
-  .b-key {
-    position: absolute;
-    bottom: 22px;
-    left: var(--pad);
-    z-index: 1;
-    display: grid;
-    place-items: end center;
-    width: 96px;
-    height: 54px;
-    border-radius: 10px;
-    background: linear-gradient(#3b3b40, #1f1f23);
-    padding-bottom: 9px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 0 #0d0d0f, 0 12px 22px -8px rgba(0, 0, 0, 0.55);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.86);
-  }
+  /* automation: the dark band */
+  .mp-dark { background: var(--char); color: var(--char-ink); border-bottom: 0; }
+  .mp-dark .mp-sec-label b, .mp-dark h2, .mp-dark h3 { color: #fff; }
+  .mp-dark .mp-label { color: var(--char-soft); }
+  .mp-dark .mp-sec-lead { color: #c3c5cf; }
+  .mp-dark .mp-tag { color: var(--amber); }
+  .mp-dark .mp-foot { color: var(--char-soft); }
+  .mp-dark .mp-term { font-size: 12px; background: var(--char-2); border-color: rgba(255, 255, 255, 0.08); box-shadow: none; }
+  .mp-codes { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px; align-items: start; }
+  .mp-exit { margin: 12px 0 0; font-size: 14px; }
+  .mp-exit > div { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 11px 0; border-top: 1px solid var(--char-rule); color: #c3c5cf; }
+  .mp-exit > div:last-child { border-bottom: 1px solid var(--char-rule); }
+  .mp-exit dt { font: 600 14px/1.5 var(--mono); color: #fff; }
+  .mp-ints { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 56px; border-top: 1px solid var(--char-rule); }
+  .mp-int { padding: 24px 22px 6px; border-left: 1px solid var(--char-rule); }
+  .mp-int:first-child { border-left: 0; padding-left: 0; }
+  .mp-int h3 { font-size: 15px; font-weight: 700; margin: 8px 0 6px; }
+  .mp-int p { margin: 0; font-size: 14px; color: #b9bcc6; text-wrap: pretty; }
 
-  /* the numbers tiles: the big thing on top, words below */
-  .b-stat { min-height: 0; }
-  .b-feat .b-num {
-    margin: 0;
-    max-width: none;
-    font-size: clamp(48px, 5.2vw, 64px);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-    color: var(--ink);
-  }
-  .b-feat .b-num { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .b-more { margin-top: auto; font-size: 14.5px; font-weight: 600; color: var(--ink); }
-  .b-more::after { content: " ›"; color: var(--mark); }
-  .b-feat .b-mono { margin-top: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-faint); }
+  /* fidelity, and every table of the same build */
+  .mp-fid th { text-align: left; font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding: 0 16px 12px 0; }
+  .mp-fid th:last-child { text-align: right; padding-right: 0; }
+  .mp-fid td { padding: 15px 16px 15px 0; border-top: 1px solid var(--rule); vertical-align: top; font-size: 14.5px; }
+  .mp-fid tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .mp-fid td:first-child { width: 44%; color: var(--ink); font-weight: 550; }
+  .mp-fid td:nth-child(2) { color: var(--ink-2); }
+  .mp-fid td:last-child { width: 110px; font: 12.5px/1.6 var(--mono); text-align: right; padding-right: 0; white-space: nowrap; color: var(--ink-soft); }
+  .mp-fid td:last-child a + a { margin-left: 6px; }
+  .mp-fid a:hover { color: var(--ink); text-decoration: underline; }
+  .mp-fid td.mp-date { font: 12.5px/1.7 var(--mono); color: var(--ink-soft); white-space: nowrap; }
 
-  /* ─── FREE AND OPEN SOURCE ─── the hero's light again */
+  /* the lab, in figures */
+  .mp-facts { margin: 0 0 28px; }
+  .mp-facts > div { padding: 16px 0; border-top: 1px solid var(--rule); }
+  .mp-facts > div:last-child { border-bottom: 1px solid var(--rule); }
+  .mp-facts .mp-n { font-size: 30px; }
+  .mp-facts p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); }
+  .mp-sec-body > .mp-cta { margin-top: 36px; }
 
-  .b-free {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding-block: clamp(44px, 6vw, 76px);
-    background:
-      radial-gradient(55% 90% at 12% 0%, var(--glow-amber), transparent 70%),
-      radial-gradient(50% 90% at 92% 100%, var(--glow-red), transparent 70%),
-      var(--stage);
-    text-align: center;
-  }
-  .b-free .b-h2 { margin-bottom: 0; }
-  .b-free p { max-width: 56ch; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
-  .b-support-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
-  .b-support-source {
-    display: inline-block;
-    margin-top: 2px;
-    font-size: 14px;
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-decoration-color: var(--link-line);
-    text-underline-offset: 3px;
-  }
-  .b-support-source:hover { color: var(--ink); }
-
+  /* open source: price and licence beside the others, then the donation buttons */
+  .mp-lic td { padding: 12px 16px 12px 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); }
+  .mp-lic tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .mp-lic td:last-child { padding-right: 0; }
+  .mp-lic .mp-me td { color: var(--ink); font-weight: 600; }
+  .mp-support { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .mp-support p { flex: 1 1 260px; margin: 0; font-size: 14px; color: var(--ink-2); }
+  .mp-support-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   /* the services' own buttons, all at 40px so the row lines up */
   .bmc-button img { height: 40px; width: auto; }
-  .paypal-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 40px;
-    min-width: 150px;
-    border-radius: 4px;
-    background: #ffc439; /* PayPal button gold */
-    padding: 0 24px;
-  }
+  .paypal-button { display: inline-flex; align-items: center; justify-content: center; height: 40px; min-width: 150px; border-radius: 4px; background: #ffc439; padding: 0 24px; }
   .paypal-button:hover { background: #f2ba36; }
   .paypal-button img { height: 21px; width: auto; }
-  /* GitHub's own buttons (Primer secondary): Sponsor with the sponsors heart, Fork me with the mark */
-  .gh-sponsor, .gh-fork {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    height: 40px;
-    border: 1px solid var(--gh-btn-border);
-    border-radius: 6px;
-    background: var(--gh-btn-bg);
-    padding: 0 16px;
-    font: 500 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-    color: var(--gh-btn-ink);
-    white-space: nowrap;
-  }
-  .gh-sponsor:hover, .gh-fork:hover { background: var(--gh-btn-hover); }
+  .gh-sponsor { display: inline-flex; align-items: center; gap: 8px; height: 40px; border: 1px solid var(--gh-btn-border); border-radius: 6px; background: var(--gh-btn-bg); padding: 0 16px; font: 500 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; color: var(--gh-btn-ink); white-space: nowrap; }
+  .gh-sponsor:hover { background: var(--gh-btn-hover); }
   .gh-sponsor svg { width: 16px; height: 16px; fill: var(--gh-heart); }
-  .gh-fork svg { width: 18px; height: 18px; fill: currentColor; }
 
-  /* ─── FORMATS AND LANGUAGES ─── a data sheet: rows, mono labels, one hairline between */
+  /* releases */
+  .mp-rel td { padding: 15px 18px 15px 0; border-top: 1px solid var(--rule); vertical-align: top; font-size: 14.5px; }
+  .mp-rel tr:last-child td { border-bottom: 1px solid var(--rule); }
+  .mp-rel td:first-child { width: 110px; font: 600 13.5px/1.6 var(--mono); }
+  .mp-rel td:nth-child(2) { width: 130px; font: 12.5px/1.75 var(--mono); color: var(--ink-soft); }
+  .mp-rel td:last-child { color: var(--ink-2); padding-right: 0; }
+  .mp-next { margin-top: 18px; font-size: 14px; color: var(--ink-2); }
+  .mp-next b { font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-right: 10px; }
+  .mp-next a { text-decoration: underline; text-underline-offset: 2px; }
 
-  .b-spec { margin: 0; }
-  .b-spec > div {
-    display: grid;
-    gap: 6px 32px;
-    border-bottom: 1px solid var(--hairline);
-    padding-block: 16px;
-  }
-  .b-spec > div:last-child { border-bottom: 0; }
-  @media (min-width: 760px) { .b-spec > div { grid-template-columns: 170px minmax(0, 1fr); } }
-  .b-spec dt {
-    padding-top: 3px;
-    font-family: var(--mono);
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .b-spec dd { margin: 0; font-size: 15px; line-height: 1.55; }
-  /* Supported: everything it reads, then everything it writes, on the same two columns */
-  .b-caps { display: grid; gap: 28px; }
-  .b-cap-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 12px; }
-  .b-cap-head b { font-weight: 600; }
-  .b-ext-groups { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-  @media (min-width: 760px) {
-    .b-cap-head { grid-template-columns: 140px minmax(0, 1fr); gap: 16px; }
-    .b-ext-groups > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; align-items: baseline; }
-  }
-  .b-ext-label { display: block; padding-top: 1px; font-size: 13px; color: var(--ink-faint); }
-  .b-ext-note { margin: 8px 0 0; }
-  .b-ext-grid, .b-langs { display: grid; margin: 0; padding: 0; list-style: none; }
-  .b-ext-grid {
-    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
-    gap: 3px 12px;
-    font-family: var(--mono);
-    font-size: 13.5px;
-  }
-  .b-langs {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 4px 12px;
-    margin-top: 10px;
-    font-size: 14.5px;
-    color: var(--ink-soft);
-  }
-  .b-flag { margin-inline-end: 0.45em; }
-  .b-spec-more {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: 14px;
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-decoration-color: var(--link-line);
-    text-underline-offset: 3px;
-  }
-  .b-spec-more:hover { color: var(--ink); }
+  /* specifications */
+  .mp-specs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin: 0; }
+  .mp-specs > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+  .mp-specs dd { margin: 0; color: var(--ink); }
+  .mp-specs .mp-wide { grid-column: 1 / -1; }
+  .mp-langs { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; color: var(--ink-2); }
 
-  /* ─── FAQ ─── */
+  /* questions */
+  .mp-faq details { border-top: 1px solid var(--rule); }
+  .mp-faq details:last-child { border-bottom: 1px solid var(--rule); }
+  .mp-faq summary { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-size: 16px; font-weight: 600; cursor: pointer; list-style: none; }
+  .mp-faq summary::-webkit-details-marker { display: none; }
+  .mp-faq summary::after { content: "+"; font: 400 18px/1.2 var(--mono); color: var(--ink-soft); }
+  .mp-faq details[open] summary::after { content: "−"; }
+  .mp-faq details p { margin: 0 0 18px; max-width: 46em; font-size: 15px; color: var(--ink-2); }
 
-  .b-faq { display: grid; gap: 8px 56px; }
-  @media (min-width: 900px) {
-    .b-faq { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: start; }
-    .b-faq .b-h2 { text-align: left; }
-  }
-  .b-faqlist details { border-top: 1px solid var(--hairline); }
-  .b-faqlist details:last-of-type { border-bottom: 1px solid var(--hairline); }
-  .b-faqlist summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 17px;
-    font-size: 16px;
-    font-weight: 560;
-    letter-spacing: -0.012em;
-    cursor: pointer;
-    list-style: none;
-  }
-  .b-faqlist summary::-webkit-details-marker { display: none; }
-  .b-faqlist summary::after { content: "+"; font-family: var(--mono); font-size: 17px; color: var(--ink-faint); }
-  .b-faqlist details[open] summary::after { content: "–"; }
-  .b-faqlist details p { max-width: 62ch; padding-bottom: 18px; font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+  /* ─── DOWNLOAD BAND ─── where the header's Download button points */
+  .mp-get { padding-block: clamp(64px, 8vw, 104px); }
+  .mp-get h2 { margin-top: 14px; }
+  .mp-get .mp-cta { margin-top: 28px; }
+  .mp-listed { padding-bottom: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; font: 12px/1.7 var(--mono); color: var(--ink-soft); }
+  .mp-listed a:hover { color: var(--ink); text-decoration: underline; }
+  .mp-listed img { height: 48px; width: auto; }
 
-  /* ─── DOWNLOAD ─── */
+  /* ─── FOOTER ─── */
+  .mp-footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; background: var(--paper); font-size: 13.5px; color: var(--ink-2); }
+  .mp-cols { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 24px; }
+  .mp-fhead { display: block; font: 500 11px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; }
+  .mp-fcol { display: grid; gap: 8px; align-content: start; }
+  .mp-footer a:hover { color: var(--ink); text-decoration: underline; }
+  .mp-small { font: 12px/1.7 var(--mono); color: var(--ink-soft); margin-top: 10px; max-width: 30em; }
+  .mp-copyright { margin-top: 40px; font: 12px/1.7 var(--mono); color: var(--ink-soft); }
 
-  .b-get {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    padding-bottom: clamp(72px, 10vw, 128px);
-    text-align: center;
+  /* ─── COMPATIBILITYLAB PAGE ─── the lab's own graph paper behind the hero */
+  .mp-paper {
+    background-color: #fafaf8;
+    background-image: linear-gradient(rgba(21, 22, 26, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(21, 22, 26, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
-  .b-get .b-icon { width: clamp(55px, 5.1vw, 67px); height: clamp(55px, 5.1vw, 67px); margin-bottom: 0; }
-  .b-get .b-h2 { margin-bottom: 0; }
+  .mp-lab-hero { border-bottom: 1px solid var(--rule); }
+  .mp-lab-hero .mp-wrap { padding-block: clamp(56px, 8vw, 112px) clamp(56px, 7vw, 96px); }
+  .mp-lab-hero .mp-labname { font-size: 22px; }
+  .mp-lab-hero h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.042em; font-weight: 700; max-width: 13em; margin: 22px 0 20px; }
+  .mp-lab-hero .mp-lead { max-width: 36em; color: var(--ink-2); }
+  .mp-by { font: 500 11px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-left: 12px; }
+  .mp-readout-foot { margin: 0 auto; padding-block: 10px 14px; }
+  .mp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+  .mp-step { padding: 24px 22px 26px; border-left: 1px solid var(--rule); }
+  .mp-step:first-child { border-left: 0; padding-left: 0; }
+  .mp-step h3 { font-size: 16px; font-weight: 700; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  .mp-step p { margin: 0; font-size: 14.5px; color: var(--ink-2); text-wrap: pretty; }
+  .mp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .mp-two h3 { font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+  .mp-two ul, .mp-ask { margin: 0; padding-left: 18px; list-style: disc; color: var(--ink-2); font-size: 14.5px; display: grid; gap: 8px; }
+  .mp-two a { text-decoration: underline; text-underline-offset: 2px; }
+  .mp-corpus li { display: grid; grid-template-columns: 196px 34px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+  .mp-corpus li:last-child { border-bottom: 1px solid var(--rule); }
+  .mp-corpus .mp-dir { font: 500 13px var(--mono); }
+  .mp-corpus .mp-cnt { font: 600 13px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+  .mp-corpus .mp-what { position: relative; padding-top: 8px; color: var(--ink-2); }
+  .mp-corpus .mp-what::before { content: ""; position: absolute; top: 0; left: 0; height: 3px; width: calc(var(--v) / var(--max) * 100%); background: var(--grad); border-radius: 2px; opacity: 0.85; }
+  .mp-makers { display: flex; flex-wrap: wrap; margin: 28px 0 0; font: 12.5px/1.9 var(--mono); color: var(--ink-2); }
+  .mp-makers > span:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--ink-faint); }
+  .mp-ask { margin: 12px 0 28px; max-width: 40em; }
 
-  .b-listed { padding-bottom: clamp(48px, 6vw, 80px); }
-
-  /* ─── THANKS ─── where PayPal sends donors back to: the open-source tile's light, taller */
-
-  .b-thanks {
-    gap: 18px;
-    margin-block: clamp(16px, 3vw, 32px) clamp(56px, 8vw, 104px);
-    padding-block: clamp(56px, 8vw, 96px);
+  /* ─── NARROW SCREENS ─── */
+  @media (max-width: 980px) {
+    .mp-top-row { flex-wrap: wrap; height: auto; padding-block: 10px 0; row-gap: 8px; }
+    .mp-nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none; }
+    .mp-gh { display: none; }
+    .mp-hero, .mp-split, .mp-codes { grid-template-columns: minmax(0, 1fr); }
+    .mp-shot .mp-term { position: relative; left: auto; bottom: auto; width: auto; margin: -36px 14px 0; }
+    .mp-readout .mp-wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mp-cell:nth-child(4) { border-left: 0; padding-left: 0; }
+    .mp-cell:nth-child(n+4) { border-top: 1px solid var(--rule); }
+    .mp-roles, .mp-ints, .mp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mp-role:nth-child(3), .mp-int:nth-child(3), .mp-step:nth-child(3) { border-left: 0; padding-left: 0; }
+    .mp-step:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .mp-sec-label { grid-column: 1 / -1; position: static; margin-bottom: 20px; }
+    .mp-sec-body { grid-column: 1 / -1; }
+    .mp-specs, .mp-two { grid-template-columns: minmax(0, 1fr); }
+    .mp-cols { grid-template-columns: 1fr 1fr; }
   }
-  .b-thanks h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
-  .b-thanks .b-lede { max-width: 46ch; font-size: clamp(16px, 1.4vw, 18px); color: var(--ink-soft); text-wrap: balance; }
-
-  /* hearts rise from behind the icon, one after another */
-  .b-thanks-icon { position: relative; }
-  .b-thanks-icon .b-icon { position: relative; z-index: 1; margin-bottom: 0; }
-  .b-thanks-icon svg {
-    position: absolute;
-    bottom: 40%;
-    left: 50%;
-    width: 18px;
-    height: 18px;
-    fill: #f98129;
-    opacity: 0;
-    animation: b-rise 5s ease-out infinite;
+  @media (max-width: 600px) {
+    .mp-roles, .mp-ints, .mp-steps { grid-template-columns: minmax(0, 1fr); }
+    .mp-role, .mp-int, .mp-step { border-left: 0 !important; padding-left: 0 !important; border-top: 1px solid var(--rule); }
+    .mp-role:first-child, .mp-int:first-child, .mp-step:first-child { border-top: 0; }
+    /* the numbers two by two */
+    .mp-readout .mp-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mp-cell:nth-child(even) { border-left: 1px solid var(--rule); padding-left: 16px; }
+    .mp-cell:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .mp-cell:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .mp-int { border-top-color: var(--char-rule); }
+    .mp-bar { grid-template-columns: 112px minmax(0, 1fr) 32px; }
+    .mp-fmt th { width: 120px; }
+    .mp-fid td:first-child { width: auto; }
+    .mp-fid td:last-child { width: 52px; white-space: normal; }
+    .mp-fid td.mp-date { white-space: normal; }
+    .mp-corpus li { grid-template-columns: 120px 36px minmax(0, 1fr); }
+    .mp-specs > div { grid-template-columns: 100px minmax(0, 1fr); }
   }
-  .b-thanks-icon svg:nth-of-type(1) { --x: 10px; margin-left: 12px; fill: #feac34; }
-  .b-thanks-icon svg:nth-of-type(2) { --x: -12px; margin-left: -36px; width: 14px; height: 14px; animation-delay: 1.25s; }
-  .b-thanks-icon svg:nth-of-type(3) { --x: 6px; margin-left: -2px; width: 22px; height: 22px; fill: #f55e22; animation-delay: 2.5s; }
-  .b-thanks-icon svg:nth-of-type(4) { --x: -8px; margin-left: -24px; width: 16px; height: 16px; fill: #feac34; animation-delay: 3.75s; }
-  @keyframes b-rise {
-    0% { opacity: 0; translate: 0 0; scale: 0.5; }
-    20% { opacity: 1; }
-    100% { opacity: 0; translate: var(--x, 0) -84px; scale: 1.15; }
-  }
-
-  /* "Thank you" in every language the app speaks, drifting by, edge to edge */
-  .b-thanks-words {
-    align-self: stretch;
-    margin-inline: calc(-1 * var(--pad));
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
-  }
-  .b-thanks-words p {
-    display: flex;
-    width: max-content;
-    max-width: none;
-    font-size: clamp(17px, 1.9vw, 22px);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--ink-faint);
-    animation: b-drift 90s linear infinite;
-  }
-  .b-thanks-words span { padding-inline: 0.8em; white-space: nowrap; }
-  @keyframes b-drift { to { translate: -50% 0; } }
-
-  .b-thanks-note {
-    max-width: 46ch;
-    margin-top: 6px;
-    padding: 22px 26px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.66);
-    box-shadow: 0 1px 2px rgba(80, 30, 0, 0.06), 0 12px 32px rgba(80, 30, 0, 0.08);
-    text-align: left;
-  }
-  .b-thanks-note blockquote p { font-size: 16px; line-height: 1.6; color: var(--ink); }
-  .b-thanks-note figcaption { margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); }
-  .b-thanks-note figcaption b { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
-  /* reduced motion: globals.css stops both animations, which leaves the hearts hidden and the line still */
 
   /* ─── CHINESE ─── PingFang wants normal tracking and more leading */
-
-  [lang="zh"] .b-hero h1 { max-width: none; font-size: clamp(28px, 4.23vw, 50px); letter-spacing: 0; line-height: 1.16; }
-  [lang="zh"] .b-thanks h1 { letter-spacing: 0; line-height: 1.16; }
-  [lang="zh"] .b-h2, [lang="zh"] .b-video b { letter-spacing: 0; line-height: 1.25; }
-  [lang="zh"] .b-feat p, [lang="zh"] .b-free p, [lang="zh"] .b-lede, [lang="zh"] .b-faqlist details p { line-height: 1.75; }
-  [lang="zh"] .b-spec dt { letter-spacing: 0.02em; }
-  [lang="zh"] .b-copyright { letter-spacing: 0.02em; text-transform: none; }
-  [lang="zh"] .b-fcol-label { letter-spacing: 0.04em; }
+  [lang="zh"] .mp-page h1 { letter-spacing: 0; line-height: 1.16; }
+  [lang="zh"] .mp-page h2 { letter-spacing: 0; line-height: 1.25; }
+  [lang="zh"] .mp-lead, [lang="zh"] .mp-sec-lead, [lang="zh"] .mp-role p, [lang="zh"] .mp-faq details p, [lang="zh"] .mp-step p { line-height: 1.75; }
+  [lang="zh"] .mp-label, [lang="zh"] .mp-fhead, [lang="zh"] .mp-spec dt, [lang="zh"] .mp-specs dt { letter-spacing: 0.02em; }
 }

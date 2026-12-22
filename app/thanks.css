@@ -1,0 +1,154 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   The thanks page, where PayPal sends donors back to. It keeps the look it
+   shipped with ("design B": the open-source tile's light, hearts rising from
+   the icon), so its rules and tokens live here, scoped to its .b-page, and
+   the site's own design in site.css stays free of them.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  .b-page {
+    --ink: #1d1d1f;
+    --ink-soft: rgba(29, 29, 31, 0.68);
+    --ink-faint: rgba(29, 29, 31, 0.48);
+    --edge: rgba(29, 29, 31, 0.14);
+    --surface-2: #efeff2;
+    --field: #ffffff;
+    --btn-bg: #1d1d1f;
+    --btn-fg: #ffffff;
+    --btn-hover: #3a3a3e;
+    --tile: #f5f5f7;
+    --stage: #fff3e8;
+    --glow-amber: rgba(254, 172, 52, 0.55);
+    --glow-red: rgba(245, 94, 34, 0.40);
+    --pad: clamp(22px, 2.6vw, 32px);
+    --tile-radius: 26px;
+    color: var(--ink);
+  }
+  .b-page h1, .b-page h2, .b-page h3 { text-wrap: balance; }
+  .b-wrap {
+    max-width: 1160px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+
+  .b-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 14.5px;
+    font-weight: 560;
+    white-space: nowrap;
+    transition: background-color 0.18s ease;
+  }
+  .b-btn:hover { background: var(--btn-hover); }
+  .b-btn-outline {
+    background: var(--field);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+  .b-btn-outline:hover { background: var(--surface-2); }
+
+  .b-icon {
+    width: clamp(62px, 5.8vw, 76px);
+    height: clamp(62px, 5.8vw, 76px);
+    margin-bottom: 4px;
+    filter: drop-shadow(0 12px 24px rgba(245, 94, 34, 0.28));
+  }
+  .b-lede { max-width: 50ch; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.5; color: var(--ink-soft); }
+
+  .b-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--tile-radius);
+    background: var(--tile);
+    padding: var(--pad);
+  }
+  .b-free {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-block: clamp(44px, 6vw, 76px);
+    background:
+      radial-gradient(55% 90% at 12% 0%, var(--glow-amber), transparent 70%),
+      radial-gradient(50% 90% at 92% 100%, var(--glow-red), transparent 70%),
+      var(--stage);
+    text-align: center;
+  }
+  .b-free p { max-width: 56ch; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+  .b-support-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+
+  .b-thanks {
+    gap: 18px;
+    margin-block: clamp(16px, 3vw, 32px) clamp(56px, 8vw, 104px);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .b-thanks h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; }
+  .b-thanks .b-lede { max-width: 46ch; font-size: clamp(16px, 1.4vw, 18px); color: var(--ink-soft); text-wrap: balance; }
+
+  /* hearts rise from behind the icon, one after another */
+  .b-thanks-icon { position: relative; }
+  .b-thanks-icon .b-icon { position: relative; z-index: 1; margin-bottom: 0; }
+  .b-thanks-icon svg {
+    position: absolute;
+    bottom: 40%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    fill: #f98129;
+    opacity: 0;
+    animation: b-rise 5s ease-out infinite;
+  }
+  .b-thanks-icon svg:nth-of-type(1) { --x: 10px; margin-left: 12px; fill: #feac34; }
+  .b-thanks-icon svg:nth-of-type(2) { --x: -12px; margin-left: -36px; width: 14px; height: 14px; animation-delay: 1.25s; }
+  .b-thanks-icon svg:nth-of-type(3) { --x: 6px; margin-left: -2px; width: 22px; height: 22px; fill: #f55e22; animation-delay: 2.5s; }
+  .b-thanks-icon svg:nth-of-type(4) { --x: -8px; margin-left: -24px; width: 16px; height: 16px; fill: #feac34; animation-delay: 3.75s; }
+  @keyframes b-rise {
+    0% { opacity: 0; translate: 0 0; scale: 0.5; }
+    20% { opacity: 1; }
+    100% { opacity: 0; translate: var(--x, 0) -84px; scale: 1.15; }
+  }
+
+  /* "Thank you" in every language the app speaks, drifting by, edge to edge */
+  .b-thanks-words {
+    align-self: stretch;
+    margin-inline: calc(-1 * var(--pad));
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  }
+  .b-thanks-words p {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    font-size: clamp(17px, 1.9vw, 22px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-faint);
+    animation: b-drift 90s linear infinite;
+  }
+  .b-thanks-words span { padding-inline: 0.8em; white-space: nowrap; }
+  @keyframes b-drift { to { translate: -50% 0; } }
+
+  .b-thanks-note {
+    max-width: 46ch;
+    margin-top: 6px;
+    padding: 22px 26px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 1px 2px rgba(80, 30, 0, 0.06), 0 12px 32px rgba(80, 30, 0, 0.08);
+    text-align: left;
+  }
+  .b-thanks-note blockquote p { font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .b-thanks-note figcaption { margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); }
+  .b-thanks-note figcaption b { display: block; font-size: 15px; font-weight: 650; color: var(--ink); }
+  /* reduced motion: globals.css stops both animations, which leaves the hearts hidden and the line still */
+
+  [lang="zh"] .b-thanks h1 { letter-spacing: 0; line-height: 1.16; }
+  [lang="zh"] .b-free p, [lang="zh"] .b-lede { line-height: 1.75; }
+}

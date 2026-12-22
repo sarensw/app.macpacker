@@ -7,6 +7,8 @@ export interface ReleaseItem {
   type: ReleaseItemType;
   title: string;
   pr?: number;
+  /** what the changelog leads with */
+  highlight?: boolean;
 }
 
 export interface Release {
@@ -35,6 +37,7 @@ interface ChangelogJsonItem {
   type: string;
   title: Record<string, string>;
   pr?: number;
+  highlight?: boolean;
 }
 interface ChangelogJsonVersion {
   version: string;
@@ -122,6 +125,7 @@ function buildReleases(
       type: isReleaseItemType(it.type) ? it.type : "feat",
       title: it.title[key] ?? it.title.en ?? "",
       ...(it.pr !== undefined ? { pr: it.pr } : {}),
+      ...(it.highlight ? { highlight: true } : {}),
     }));
     const date = dateByVersion.get(v.version);
     return { version: v.version, items, ...(date ? { date } : {}) };
@@ -204,4 +208,14 @@ export async function getReleaseData(locale: Locale): Promise<ReleaseData> {
     comingNext,
     releases,
   };
+}
+
+/** Whether a version (1.4.0) is at least another (1.5.0): what the site may call released. */
+export function isAtLeast(version: string, min: string): boolean {
+  const a = version.split(".").map((n) => parseInt(n, 10) || 0);
+  const b = min.split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  }
+  return true;
 }

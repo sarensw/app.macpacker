@@ -19,6 +19,7 @@ describe("sitemap.ts", () => {
       locales.length + // privacy
       locales.length + // docs index
       locales.length + // compare hub
+      locales.length + // compatibilitylab
       locales.length * getCompetitorSlugs().length + // head-to-head pages
       locales.length * slugs.length; // docs articles
     // Note: /blog is intentionally excluded (noindex until posts ship).

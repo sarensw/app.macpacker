@@ -11,7 +11,8 @@ const baseUrl = SITE_URL;
 // which sections actually changed instead of seeing "everything updated today"
 // on every deploy.
 const LASTMOD = {
-  home: "2026-12-02",
+  home: "2026-12-22",
+  lab: "2026-12-22",
   changelog: "2026-11-06",
   docs: "2026-06-29",
   docsArticle: "2026-12-02",
@@ -65,6 +66,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
+  const labPages = locales.map((locale) => ({
+    url: `${baseUrl}/${locale}/compatibilitylab`,
+    lastModified: LASTMOD.lab,
+    changeFrequency: "monthly" as const,
+    priority: locale === "en" ? 0.8 : 0.6,
+    alternates: { languages: languagesFor("/compatibilitylab") },
+  }));
+
   const changelogPages = locales.map((locale) => ({
     url: `${baseUrl}/${locale}/changelog`,
     lastModified: LASTMOD.changelog,
@@ -108,6 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...docsArticlePages,
     ...comparePages,
     ...comparePairPages,
+    ...labPages,
     ...changelogPages,
     ...pressPages,
     ...privacyPages,

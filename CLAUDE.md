@@ -20,16 +20,22 @@ those before non-trivial work.
   (`lib/i18n.ts`); `middleware.ts` redirects bare paths to a locale prefix via
   `Accept-Language`. UI strings are in `lib/translations/{en,zh}.json` and must keep
   **strict key parity** — enforced by `__tests__/translations.test.ts`.
-- **Routes** under `app/[locale]/`: `page.tsx` (home), `changelog/`, `press/`,
+- **Routes** under `app/[locale]/`: `page.tsx` (home), `compatibilitylab/` (format work on
+  request, ending in an e-mail inquiry), `changelog/`, `press/`,
   `privacy/`, `imprint/`, `blog/`, `compare/` (+ `[slug]`), `docs/` (+ `docs/[slug]`), `thanks/`
   (noindex; PayPal's donate button returns donors there). `layout.tsx` sets `html lang`, fonts, JSON-LD,
   metadata, and `generateStaticParams`.
 - **Server Components by default**, statically rendered (SSG/ISR, `revalidate = 3600`).
   Interactivity is isolated in small client islands under `components/client/`
-  (`DownloadMenu`, `BrewCopyButton`, `CopyTextButton`, `LanguageSwitcher`, `WebMCP`).
-  Page sections live in `sections/home/*`; shared UI in `components/`.
-- **`lib/`** — `i18n.ts`, `release.ts` (live version + download URLs from the S3
-  changelog / Sparkle appcast, with `release.fallback.json`), `formats*.ts`,
+  (`BrewCopyButton`, `CopyTextButton`, `LanguageSwitcher`, `WebMCP`).
+  Page sections live in `sections/home/*`, numbered 01–09 through `components/Section.tsx`;
+  shared UI in `components/`.
+- **`lib/`** — `i18n.ts` (`fill()` puts counts into `{formats}`-style placeholders, so
+  copy never states a number by hand), `release.ts` (live version + download URLs from the S3
+  changelog / Sparkle appcast, with `release.fallback.json`), `links.ts` (repository,
+  App Store, inquiry address, the hero's live star count), `lab.ts` (CompatibilityLab's
+  figures, counted from the private corpus's manifest and the app's CI: recount there
+  before changing one), `formats*.ts`,
   `format-chips.ts` (every count the site states, e.g. "51 formats under 78
   extensions", comes from here, and `writeExtensions` lists what the app creates,
   after `CompressionOptions.Format` in the app). `format-registry.json` is a copy of
@@ -63,24 +69,29 @@ npm run press-kit  # Rebuild only the media kit into public/press/
 
 Two systems live side by side; know which one a file belongs to.
 
-### Site chrome and home page — `app/site.css` (use this for new marketing UI)
+### Site chrome, home page and CompatibilityLab — `app/site.css` (use this for new marketing UI)
 
-The header, the footer and the home page use plain CSS in `app/site.css`, a port of
-the approved "design B" mock: white page, one tile vocabulary (`b-tile`, 26px corners,
-`#f5f5f7`), the app icon's orange used only as light (the stage and open-source
-gradients, the big numbers) and never for text. Light theme only, like the rest of
-the site. Every class is prefixed `b-` (or `dl-`/`gh-` for the download row and the
-services' own buttons) so it never collides with the Tailwind component classes.
-Tokens are plain custom properties on `:root` at the top of the file (`--ink`,
-`--ink-soft`, `--tile`, `--stage`, `--grad`, …).
+The header, the footer, the home page and the lab page use plain CSS in `app/site.css`,
+the "pro" design: a hairline grid on white, numbered spec sections (`Section`), monospace
+data, and two dark bands: the home hero, on the lab's graph paper at night, and
+Automation. The lab's own hero is the same graph paper in light. The app icon's orange
+is light only (bars, markers, the lab mark) and never text. Every class is prefixed
+`mp-` (the services' own buttons keep theirs) so it never collides with Tailwind's
+utilities: a `p-` prefix would. Tokens are plain custom properties on `:root` at the top
+of the file (`--ink`, `--paper-2`, `--char`, `--grad`, `--mono`, …).
 
 - Type: the system stack; headlines bold and tight (`clamp()` sizes in the file),
-  running text 15px; `--mono` for labels and extensions. Chinese gets normal tracking
-  and more leading (`[lang="zh"]` rules at the end of the file).
-- Download row: Apple's badge first, unaltered, 40px tall; the buttons beside it take
-  its 7px corners. Everything else sits in `DownloadMenu`.
+  running text 15px; `--mono` for labels, data and extensions. Chinese gets normal
+  tracking and more leading (`[lang="zh"]` rules at the end of the file); a Chinese
+  title may carry its own `\n` to break at a word.
+- Plain headlines: say what MacPacker is and does, no wordplay. What ships only in a
+  beta carries the `mp-tag` marker (the command line until 1.5.0 is the latest release).
+- Download: Apple's badge, unaltered, 40px tall, beside 40px buttons; every way to get
+  the app sits in the band at `#get`, where the header's Download button points.
 - Official buttons stay official: Buy Me a Coffee and PayPal artwork, GitHub's Primer
-  colours for Sponsor and Fork me.
+  colours for Sponsor.
+- The thanks page keeps the earlier "design B" look; its rules live in `app/thanks.css`,
+  scoped to its `.b-page`.
 
 ### Tailwind tokens — docs, blog, compare, press, privacy, imprint
 

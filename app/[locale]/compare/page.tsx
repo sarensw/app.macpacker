@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isValidLocale, locales, getTranslations } from "@/lib/i18n";
-import { getComparison, getCompetitorSlugs, getPairComparison } from "@/lib/compare";
+import { capabilities, getComparison, getCompetitorSlugs, getPairComparison, rowCount } from "@/lib/compare";
 import { getReleaseData } from "@/lib/release";
 import { ogImage, pageMetadata, SITE_URL } from "@/lib/seo";
 import Header from "@/components/Header";
@@ -32,8 +32,8 @@ export async function generateMetadata({
         ? "Mac 压缩工具对比：MacPacker、7-Zip、The Unarchiver、Keka、BetterZip"
         : "Mac Archiver Comparison: MacPacker vs 7-Zip vs The Unarchiver vs Keka vs BetterZip",
       description: isZh
-        ? "69 种格式、9 项能力的逐项对照：MacPacker、7-Zip、The Unarchiver、Keka 与 BetterZip 在 macOS 上各自能读什么、能写什么。"
-        : "A format-by-format comparison of five macOS archivers across 69 formats and 9 capabilities — what MacPacker, 7-Zip, The Unarchiver, Keka and BetterZip can each actually read and write.",
+        ? `${rowCount()} 种格式、${capabilities.length} 项能力的逐项对照：MacPacker、7-Zip、The Unarchiver、Keka 与 BetterZip 在 macOS 上各自能读什么、能写什么。`
+        : `A format-by-format comparison of five macOS archivers across ${rowCount()} formats and ${capabilities.length} capabilities — what MacPacker, 7-Zip, The Unarchiver, Keka and BetterZip can each actually read and write.`,
       type: "article",
     }),
     keywords: isZh

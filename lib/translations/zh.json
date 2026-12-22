@@ -1,16 +1,16 @@
 {
   "nav": {
-    "features": "功能",
-    "formats": "格式",
-    "changelog": "更新日志",
-    "docs": "文档",
+    "label": "主导航",
     "compare": "对比",
+    "lab": "CompatibilityLab",
+    "docs": "文档",
+    "changelog": "更新日志",
     "downloadCta": "下载"
   },
   "hero": {
     "eyebrowFree": "免费开源",
-    "title": "macOS 的压缩包管理器。",
-    "sub": "像浏览文件夹一样浏览压缩包。无需解压即可预览文件。只拖出你需要的那些——也可以创建和编辑 ZIP、7z、tar.gz 等压缩包。",
+    "title": "专业人士的\n压缩包管理器。",
+    "sub": "打开 {formats} 种格式，从安装包、虚拟机磁盘到 30 年前的 StuffIt 压缩包，并能创建其中 {writes} 种。测试压缩包时会指出损坏的文件。免费开源。",
     "brewCommand": "brew install --cask macpacker",
     "copy": "复制",
     "copied": "已复制",
@@ -18,36 +18,10 @@
     "zipCta": ".zip",
     "appStore": "App Store",
     "appStoreNote": "因 Apple 审核流程，App Store 版本可能比直接下载晚几天。",
-    "releasesCta": "发行版",
-    "screenshotPlaceholder": "MacPacker 显示压缩包内容的应用截图"
+    "releasesCta": "发行版"
   },
   "whatIs": {
-    "title": "什么是 MacPacker？",
-    "body": "MacPacker 是一款免费、开源的 macOS 压缩包管理器。与一次性把全部内容解压到新文件夹的系统自带工具「归档实用工具」不同，MacPacker 让你像在访达窗口中一样浏览压缩包的内容——查看文件夹、文件名和大小——而无需解压任何文件。你可以用快速查看预览单个文件，直接进入嵌套压缩包（压缩包中的压缩包），并只拖出需要的那一个文件，而不必解压数 GB 的数据。而且 MacPacker 不再是只读的：你可以从零创建 ZIP、7z、tar、tar.gz 等 tar 压缩包、WIM、ISO 和 DMG，在现有压缩包中添加或删除文件并保存，或直接从访达压缩文件和文件夹。无论你是想从构建产物中取出单个文件的开发者，还是只想在解压前先看看下载内容的普通用户，MacPacker 都能把繁琐的多步操作变成一次拖拽。它支持 51 种格式——包括 ZIP、RAR、7z、TAR、DMG 和 ISO——原生支持 Apple 芯片（macOS 14.6 及更高版本），并以 GPL-3.0 许可证发布。"
-  },
-  "features": {
-    "heading": "核心功能",
-    "peek": {
-      "title": "快速预览",
-      "description": "无需解压即可浏览压缩包的完整内容。"
-    },
-    "nested": {
-      "title": "嵌套压缩包",
-      "description": "压缩包中还有压缩包？无缝深入，无需中间解压。"
-    },
-    "selective": {
-      "title": "选择性提取",
-      "description": "只拖出需要的文件。不必为一个配置文件解压整个 2 GB 的压缩包。"
-    },
-    "editing": {
-      "title": "创建与编辑",
-      "description": "从零创建 ZIP 和 7z 压缩包，添加或删除文件并保存。也可直接从访达压缩。更多格式即将推出。"
-    }
-  },
-  "formats": {
-    "eyebrow": "支持的格式",
-    "title": "支持的格式",
-    "fullListLink": "查看完整列表 →"
+    "body": "MacPacker 是一款免费、开源的 macOS 压缩包管理器，面向专业人士：开发者、IT 与 Mac 管理员、DevOps 工程师和档案管理员。它支持 51 种格式，从 ZIP、RAR、7z、TAR，到安装包（PKG、MSI、CAB）、磁盘镜像（DMG、ISO）、虚拟机磁盘（VMDK、VHDX、QCOW2、VDI），以及经典 Mac、Amiga 和 DOS 压缩包（StuffIt、LHA、ARJ），并按内容而非扩展名识别格式。你可以像在访达窗口中一样浏览压缩包，用快速查看预览文件，直接打开嵌套压缩包，并只拖出需要的文件。「测试压缩包」会将每个文件与其校验和比对，并指出损坏的文件。MacPacker 可以创建 ZIP、7z、tar、八种 tar 压缩包、WIM、ISO 和 DMG，在现有压缩包中添加或删除文件，并可直接从访达压缩。GBK、Big5、Shift-JIS 等旧代码页编码的文件名可自动识别或手动选择。它原生支持 Apple 芯片和 Intel Mac（macOS 14.6 及更高版本），不收集任何数据，并以 GPL-3.0 许可证发布。"
   },
   "download": {
     "heading": "获取 MacPacker",
@@ -101,12 +75,19 @@
       {
         "q": "MacPacker 能创建压缩包吗？",
         "a": "可以。MacPacker 可以从零创建 ZIP、7z、tar、tar.gz、tar.bz2、tar.xz、tar.lz、tar.zst、tar.br、tar.lz4、tar.lrz、WIM、ISO 和 DMG，其中 ZIP 和 7z 可分卷、可设置密码。除 DMG 外，这些格式的现有压缩包都能添加或删除文件并保存。还能直接从访达把文件和文件夹压缩为 ZIP、7z 或 tar.gz。"
+      },
+      {
+        "q": "MacPacker 能检查压缩包是否损坏吗？",
+        "a": "能。「测试压缩包」会解码压缩包中的每个文件，与其校验和比对，且不向磁盘写入任何内容。结果会指出损坏的文件，或说明压缩包提前结束、未通过自身校验。加密压缩包会使用其密码测试。可从工具栏、「文件」菜单或访达右键菜单启动。"
+      },
+      {
+        "q": "可以请求 MacPacker 支持新格式吗？",
+        "a": "可以。在 GitHub 上提交问题，或通过 CompatibilityLab 写信至 apps@sarensw.com。CompatibilityLab 是 MacPacker 用来测试的真实压缩包实验室。目前应请求加入的格式包括 LHA、LZH 和 VHDX。公司也可以请求内置自有编解码器的 MacPacker 版本，或以公司名义发布的 MacPacker。"
       }
     ]
   },
   "footer": {
-    "tagline": "这是 macOS 上早该存在的压缩包管理工具。免费且开源。",
-    "developerNote": "MacPacker 由独立 macOS 开发者 Stephan Arenswald 打造，基于 GPL-3.0 许可证开源——欢迎在 GitHub 上查看、复刻或贡献代码。",
+    "tagline": "专业人士的压缩包管理器。由独立 macOS 开发者 Stephan Arenswald 打造，基于 GPL-3.0 开源。",
     "author": "Stephan Arenswald",
     "madeFor": "专为 macOS 打造",
     "sections": {
@@ -116,6 +97,9 @@
       "legal": "法律"
     },
     "links": {
+      "formats": "格式",
+      "integrity": "完整性",
+      "automation": "自动化",
       "docs": "文档",
       "blog": "博客",
       "vsKeka": "MacPacker 对比 Keka",
@@ -232,90 +216,357 @@
   "meta": {
     "title": "MacPacker — 免费开源的 Mac 压缩与解压软件",
     "titleTemplate": "%s | MacPacker",
-    "description": "MacPacker 是一款免费、开源的 macOS 压缩包管理器。无需解压即可预览嵌套压缩包、查看文件内容，并只拖出你需要的文件。支持 ZIP、RAR、7z、DMG 等 51 种格式。",
+    "description": "MacPacker 是一款免费开源的 Mac 压缩包管理器，面向专业人士：支持 51 种格式，从安装包、虚拟机磁盘到 StuffIt，并能测试压缩包是否损坏。",
     "siteName": "MacPacker"
   },
   "home": {
-    "fork": "Fork 本项目",
-    "more": "更多下载方式",
-    "dmgTitle": "下载 .dmg",
-    "dmgSub": "直接下载，自动更新",
-    "zipTitle": "下载 .zip",
-    "zipSub": "同一个应用，以 ZIP 打包",
-    "githubTitle": "GitHub 版本发布",
-    "githubSub": "所有版本，包括测试版",
-    "storeNote": "App Store 版本需经 Apple 审核，可能晚几天上架。",
-    "appStoreAlt": "在 Mac App Store 下载",
-    "free": "免费开源",
-    "platform": "macOS 14.6 或更高版本 · Apple 芯片原生",
+    "stars": "GitHub 星标 {n}",
+    "dmg": "下载 .dmg",
+    "noKey": "无需许可证密钥",
+    "noAccount": "无需账户",
+    "noData": "不收集任何数据",
     "screenshotAlt": "MacPacker 在原生 macOS 窗口中显示 ZIP 压缩包的内容",
-    "awardsLabel": "奖项",
-    "trendshiftAlt": "Trendshift：Swift 每日第 3 名",
-    "ghTrendingLabel": "GitHub 趋势榜",
-    "ghTrendingRank": "Swift 第 8 名 · 2026 年 10 月",
-    "sayTitle": "大家怎么说",
-    "videoBy": "Snazzy Labs · YouTube",
-    "videoNote": "视频介绍的第一款应用就是 MacPacker（0:26 起）",
-    "pressLead": "其他报道",
-    "featuredLead": "入选",
-    "listedLead": "收录于",
-    "listedStars": "{n} 星标",
-    "directoriesLead": "另收录于",
-    "featuresTitle": "它能做什么",
-    "browseTitle": "像浏览文件夹一样浏览压缩包",
-    "browseBody": "打开压缩包，在原生窗口中逐层浏览，就像在访达里浏览文件夹一样。",
-    "browseAlt": "MacPacker 列出 markdown-kit.zip 中的文件夹和文件",
-    "previewTitle": "无需解压即可预览",
-    "previewBody": "在压缩包中选中文件并按空格键，它会在「快速查看」中打开，不会先写入磁盘。",
-    "previewAlt": "压缩包内的 README.md 在快速查看中打开",
-    "spaceKey": "space",
-    "nestedTitle": "嵌套压缩包",
-    "nestedBody": ".dmg 里的 .tar.gz 里的 .zip，原地打开，层数不限。面包屑路径带你退回上一层。",
-    "extractTitle": "只提取需要的文件",
-    "extractBody": "把压缩包中的任意文件或文件夹拖到访达。从 2 GB 的压缩包里取一个配置文件只需一秒。",
-    "extractAlt": "正在把 Brand Guidelines.pdf 拖出压缩包",
-    "nestedAlt": "在 Photo Delivery.zip 中打开的 Raw Files.zip，面包屑路径可以退回上一层",
-    "finderAlt": "访达右键菜单中的 MacPacker 子菜单：打开、解压和压缩",
-    "compressTitle": "拖放即可压缩",
-    "compressBody": "把文件拖到压缩窗口，即可打包成 ZIP、7z、tar.gz、ISO、DMG 等格式。格式和选项都在窗口里。",
-    "compressAlt": "把 PDF 文件拖到 MacPacker 的快速压缩窗口",
-    "finderTitle": "在访达中压缩",
-    "finderBody": "右键点按文件或文件夹，选择 MacPacker。菜单显示哪些项目，可在设置中决定。",
-    "createTitle": "种可创建的格式",
-    "createBody": "ZIP、7z、tar 及其压缩包、WIM、ISO 和 DMG。除 DMG 外，已有的压缩包也能添加新文件、删除旧文件。",
-    "formatsTitle": "种可打开的格式",
-    "formatsBody": "从 7z、RAR、ZIP 到 DMG、ISO 等磁盘镜像，共 {extensions} 个文件扩展名。",
-    "formatsLink": "所有格式",
-    "langsTitle": "种界面语言",
-    "langsLink": "全部 23 种语言",
-    "ossTitle": "免费且开源",
-    "ossBody": "MacPacker 完全免费：没有付费版本，没有试用期，也不需要账户。源代码以 GPL-3.0 许可证发布在 GitHub 上，任何人都可以阅读代码、报告问题或参与翻译。",
-    "ossAsk": "如果 MacPacker 对你有用，欢迎捐赠支持它继续发展。",
-    "ossSource": "GitHub 上的源代码",
-    "paypal": "通过 PayPal 捐赠",
-    "sponsor": "Sponsor",
-    "sponsorLabel": "在 GitHub 上赞助 @sarensw",
-    "bmcAlt": "Buy Me a Coffee",
-    "specsTitle": "格式与语言",
-    "supported": "支持格式",
-    "read": "读取",
-    "readSum": "{formats} 种格式，共 {extensions} 个文件扩展名",
+    "cliBeta": "1.5 测试版",
+    "numbersLabel": "MacPacker 数据一览",
+    "rOpens": "可打开的格式",
+    "rCreates": "可创建的格式",
+    "rEncodings": "文件名编码",
+    "rAes": "位 AES 加密",
+    "rLanguages": "界面语言",
+    "rMacos": "macOS · 通用二进制",
+    "trendshift": "Trendshift 当日 Swift 仓库第 3 名",
+    "helloGitHub": "HelloGitHub 推荐",
+    "awesomeMac": "收录于 Awesome Mac",
+    "rolesLabel": "适用人群",
+    "roles": {
+      "dev": {
+        "label": "开发者",
+        "title": "各个平台的发布构建和软件包。",
+        "body": "从构建产物中取出一个文件，在供应商交付的文件进入仓库前先检查一遍，为 Linux 服务器打包 tar.zst。"
+      },
+      "admin": {
+        "label": "IT 与 Mac 管理员",
+        "title": "安装程序运行之前，先看清里面有什么。",
+        "body": "无需安装或挂载，即可打开软件包、光盘镜像和 Windows 安装程序。还能制作 ISO、DMG 或 WIM 交给他人。"
+      },
+      "vm": {
+        "label": "DevOps 与虚拟化",
+        "title": "无需启动即可查看虚拟机磁盘。",
+        "body": "虚拟磁盘和文件系统镜像像普通压缩包一样打开，直达你要找的那个文件。"
+      },
+      "archive": {
+        "label": "档案管理员与冷门格式",
+        "title": "老压缩包，正确读取。",
+        "body": "经典 Mac、Amiga 和 DOS 格式，文件名按当年写入时的代码页显示。"
+      }
+    },
+    "formatsLabel": "格式",
+    "formatsTitle": "{formats} 种格式，按内容识别，而不是按名称。",
+    "formatsLead": "MacPacker 读取的是字节，而不是扩展名：.ipa、.apk 或 .jar 会作为它本来的 ZIP 打开，磁盘镜像会以其中的文件系统打开。从 7-Zip 26.06、libarchive 到处理 StuffIt 的 XADMaster，九个库各补所缺。若有多个库都能打开某种格式，由你选择用哪一个。",
+    "barsLabel": "各应用可打开的格式数",
+    "barsFoot": "各应用可打开的格式，按对比表的行数计。",
+    "fullComparison": "完整对比 →",
     "archives": "压缩包",
     "compressedTar": "压缩 tar",
     "compression": "单文件压缩",
     "diskImages": "磁盘镜像",
+    "creates": "可创建",
+    "byContent": "按内容识别",
+    "byContentNote": "基于 ZIP 的容器无论叫什么名字都按 ZIP 打开：.jar .war .apk .ipa .appx .xpi .epub .cbz。分卷在打开时自动合并：.z01、.zip.001、.7z.001。",
+    "formatsFoot": "ZIP 和 7z 还可设置密码（AES-256）并分卷。除 DMG 外，它创建的格式都能编辑：添加或删除文件后保存。访达可直接压缩为 ZIP、7z 或 tar.gz。",
+    "stamp": "{formats} 种格式，每种都有真实的压缩包",
+    "integrityLabel": "完整性",
+    "integrityTitle": "先测试，再信任。",
+    "integrityLead": "「测试压缩包」会解码每个文件并与其校验和比对，不向磁盘写入任何内容。结果会指出损坏的文件，或说明压缩包本身提前结束、未通过自身校验。",
+    "checks": "检查",
+    "checksVal": "每个条目的校验和、压缩包自身的校验和（DMG、XAR）、被截断的结尾、缺失的中央目录",
+    "from": "入口",
+    "fromVal": "工具栏、「文件」菜单、起始页和访达的右键菜单。无需打开窗口。",
+    "encrypted": "加密",
+    "encryptedVal": "使用密码测试。密码错误时会再次询问，而不会报告为损坏。",
+    "honest": "如实",
+    "honestVal": "无法解码的压缩方法会显示「无法检查」，绝不默默通过。没有引擎能测试的格式也会如实说明。",
+    "pwAlt": "MacPacker 的进度窗口，显示测试结果",
+    "automationLabel": "自动化",
+    "automationTitle": "在终端中列出、解压、测试和创建。",
+    "automationLead": "一个 macpacker 命令，用于脚本、CI 任务和批量部署。列出、解压、测试、创建和删除，提供可据以分支的退出码、可通过管道传递的 JSON，也不会有等着无人点击的对话框。",
+    "automationBeta": "它随 MacPacker 1.5 发布，目前处于测试阶段。",
+    "exitLabel": "退出状态",
+    "exit0": "完成；测试的压缩包均完好",
+    "exit1": "警告：并非所有条目都能检查",
+    "exit2": "出错，或发现损坏",
+    "exit7": "命令行参数错误",
+    "exit255": "已取消",
+    "cliInstall": "在 MacPacker 的「设置 ▸ CLI」中安装到 PATH 中的文件夹。",
+    "ints": {
+      "finder": {
+        "label": "访达",
+        "title": "右键即可。",
+        "body": "在右键菜单中打开、解压、压缩和测试，无需打开窗口。"
+      },
+      "services": {
+        "label": "「服务」菜单",
+        "title": "扩展去不了的地方。",
+        "body": "在 iCloud 云盘和其他文件提供程序中解压和压缩。"
+      },
+      "quicklook": {
+        "label": "快速查看",
+        "title": "按下空格键。",
+        "body": "在访达中直接查看压缩包里的内容，连同其中嵌套的压缩包。"
+      },
+      "agents": {
+        "label": "AI 智能体",
+        "title": "为编程智能体准备的技能。",
+        "body": "运行 macpacker skill install，Claude Code 和 Codex 就会使用这个命令。"
+      }
+    },
+    "fidelityLabel": "保真",
+    "fidelityTitle": "解压结果与打包时完全一致。",
+    "fidelityLead": "各家压缩工具的差别在于疑难情况。以下是 MacPacker 处理正确的情况，每一项都对应一个已修复的问题。",
+    "fidCase": "疑难情况",
+    "fidResult": "结果",
+    "fidIssue": "问题",
+    "fid": {
+      "exec": {
+        "case": "7z 中的可执行权限和符号链接",
+        "result": "仍可执行，仍是链接"
+      },
+      "signed": {
+        "case": "由访达压缩的已签名 .app",
+        "result": "解压后可正常启动，签名完好"
+      },
+      "forks": {
+        "case": "`__MACOSX` 和 `._` 文件中的资源分支、访达信息和自定义图标",
+        "result": "合并回所属的文件"
+      },
+      "encodings": {
+        "case": "GBK、Big5、Shift-JIS、CP949、CP866 或 CP1251 编码的文件名",
+        "result": "自动识别，或手动选择"
+      },
+      "zip64": {
+        "case": "来自 Nextcloud 和 ownCloud 的 Zip64 下载",
+        "result": "像其他 zip 一样打开"
+      },
+      "folders": {
+        "case": "来自下载网站、没有文件夹条目的 zip",
+        "result": "文件夹拖出来仍是文件夹"
+      },
+      "stored": {
+        "case": "内含 7z 的 zip",
+        "result": "保存后仍是 zip"
+      },
+      "overwrite": {
+        "case": "解压位置已有同名文件",
+        "result": "不会被覆盖"
+      },
+      "windows": {
+        "case": "为 Windows 用户压缩",
+        "result": "没有 .DS_Store、`__MACOSX` 或 `._` 文件"
+      }
+    },
+    "labLead": "CompatibilityLab 是测试 MacPacker 各种格式的地方：{archives} 个真实的压缩包，由压缩包真正的来源工具制作，其中包括损坏的、加密的和名称古怪的。MacPacker 的每次改动都会用它们跑一遍测试。实验室也承接格式相关的工作：MacPacker 还打不开的格式、内置贵公司专有编解码器的 MacPacker 版本，或以贵公司名义发布的 MacPacker。",
+    "factFormatsN": "{formats}/{formats}",
+    "factFormats": "MacPacker 可打开的格式，在实验室中都有真实的压缩包",
+    "factTests": "项自动化测试，每次改动都在实验室中运行",
+    "factVms": "全新虚拟机",
+    "factVmsBody": "界面测试在全新安装的 macOS 上运行，与用户拿到应用时一样",
+    "labFoot": "目前应请求加入的有 LHA 和 LZH（[#9]({i9})）以及 VHDX（[#41]({i41})）。",
+    "fullList": "完整列表 →",
+    "visitLab": "访问 CompatibilityLab →",
+    "ossLabel": "开源",
+    "ossTitle": "免费使用，代码公开可审。",
+    "ossLead": "MacPacker 是 GPL-3.0 软件，在 GitHub 上公开开发：代码、问题、拉取请求和每个版本都公开。没有价格、没有试用期、没有许可证密钥、没有账户。无需采购单，就能装到团队的每台 Mac 上。",
+    "license": "许可证",
+    "licenseVal": "GPL-3.0。可在任何地方使用，阅读并修改代码。你分发的修改仍须采用相同许可证。",
+    "price": "价格",
+    "priceVal": "所有渠道均免费：Homebrew、DMG 和 Mac App Store。没有付费档位、订阅或应用内购买。",
+    "privacy": "隐私",
+    "privacyVal": "不收集任何数据。压缩包永远不会离开你的 Mac。",
+    "engines": "引擎",
+    "enginesVal": "同样开源：7-Zip、libarchive、XADMaster、SWCompression、Zstandard、Brotli、LZ4、lzlib 和 lrzip。",
+    "inPublic": "公开",
+    "inPublicVal": "所有问题和拉取请求都公开，任何人都可以提交。",
+    "licTitle": "价格与许可证",
+    "licFoot": "数据来自对比表。",
+    "supportBody": "如果 MacPacker 对你有用，欢迎捐赠支持它继续发展。",
+    "paypal": "通过 PayPal 捐赠",
+    "sponsor": "Sponsor",
+    "sponsorLabel": "在 GitHub 上赞助 @sarensw",
+    "bmcAlt": "Buy Me a Coffee",
+    "releasesLabel": "版本",
+    "releasesTitle": "自 {date} 以来发布了 {n} 个版本。",
+    "releasesTitleRecent": "最近的版本。",
+    "releasesLead": "每个版本的要点，摘自更新日志。",
+    "comingNext": "即将推出",
+    "fullChangelog": "完整更新日志 →",
+    "specsTitle": "规格",
+    "sOpens": "打开",
+    "sOpensVal": "{formats} 种格式，共 {extensions} 个扩展名",
+    "sCreates": "创建",
+    "sCreatesVal": "{writes} 种格式：ZIP、7z、tar、八种 tar 压缩包、WIM、ISO 和 DMG。ZIP 和 7z 支持 AES-256 加密和分卷",
+    "sEdits": "编辑",
+    "sEditsVal": "在 ZIP、7z、tar、tar 压缩包、WIM 和 ISO 中添加或删除文件",
+    "sTests": "测试",
+    "sTestsVal": "逐条目校验和、压缩包自身的校验和、被截断的结尾",
+    "sEngines": "引擎",
+    "sEnginesVal": "7-Zip 26.06、libarchive、XADMaster、SWCompression、Zstandard、Brotli、LZ4、lzlib 和 lrzip，按格式选用",
+    "sNames": "文件名",
+    "sNamesVal": "UTF-8 和 21 个旧代码页，自动识别或手动选择",
+    "sSystem": "系统",
+    "sSystemVal": "访达右键菜单、「服务」菜单、快速查看、菜单栏",
+    "sCli": "命令行",
+    "sCliVal": "macpacker：列出、解压、测试、创建、删除和查看信息，支持 JSON 输出",
+    "sRequires": "系统要求",
+    "sRequiresVal": "macOS 14.6 或更高版本，Apple 芯片或 Intel",
+    "sInstall": "安装",
+    "sInstallVal": "Homebrew、Mac App Store、经签名和公证的 DMG 或 ZIP、GitHub Releases",
+    "sLicense": "许可证",
+    "sLicenseVal": "GPL-3.0。免费、无需账户、不收集数据",
+    "sLanguages": "语言",
+    "sLanguagesVal": "23 种，含英语",
     "allFormats": "所有格式及扩展名",
-    "write": "写入",
-    "writeSum": "{formats} 种格式",
-    "create": "创建",
-    "createVal": "ZIP 和 7z 还可分卷、可设置密码",
-    "edit": "编辑",
-    "editVal": "在已有压缩包中添加和删除文件，然后保存：上述格式中除 DMG 外均可",
-    "languages": "语言",
-    "languagesSum": "23 种语言",
-    "faqTitle": "常见问题",
+    "getLabel": "下载",
     "getTitle": "下载 MacPacker",
-    "getBody": "免费且开源。需要 macOS 14.6 或更高版本。"
+    "githubReleases": "GitHub Releases",
+    "appStoreAlt": "在 Mac App Store 下载",
+    "free": "免费",
+    "requires": "macOS 14.6 或更高版本",
+    "storeNote": "App Store 版本需经 Apple 审核，可能晚几天上架",
+    "directoriesLead": "另收录于"
+  },
+  "lab": {
+    "metaTitle": "CompatibilityLab：按需支持格式与定制 MacPacker 版本",
+    "metaDescription": "MacPacker 的各种格式在 {archives} 个真实压缩包上测试。可请求支持尚未支持的格式、内置贵公司编解码器的版本，或以贵公司名义发布的 MacPacker。",
+    "by": "MacPacker 出品",
+    "title": "按需支持格式，\n为贵公司定制版本。",
+    "lead": "CompatibilityLab 是测试 MacPacker 各种格式的地方：{archives} 个真实压缩包，由它们真正的来源工具制作，另有 {tests}+ 项自动化测试，每次改动都会运行。实验室也承接格式相关的工作：MacPacker 还打不开的格式、内置贵公司专有编解码器的 MacPacker 版本，或以贵公司名义发布的 MacPacker。",
+    "inquiryCta": "发送咨询",
+    "offersLabel": "可以请求什么",
+    "metaPublic": "结果公开",
+    "metaPrivate": "压缩包不公开",
+    "metaSince": "始于 2025 年 11 月",
+    "numbersLabel": "实验室数据一览",
+    "rArchives": "压缩包",
+    "rFormats": "覆盖的格式",
+    "rTests": "自动化测试",
+    "rCodePages": "代码页压缩包",
+    "rEncrypted": "加密的",
+    "rDamaged": "故意损坏的",
+    "counted": "统计于 {date}。",
+    "offersSec": "按需",
+    "offersTitle": "可以请求什么。",
+    "offersLead": "从让免费应用多支持一种格式，到只属于贵公司的 MacPacker。",
+    "offers": {
+      "format": {
+        "for": "面向所有人",
+        "title": "MacPacker 还打不开的格式",
+        "body": "告诉我们格式并发送样本。如果 MacPacker 能支持，它会随常规版本发布，对所有人免费，此后实验室会持续测试它。",
+        "short": "加入免费应用"
+      },
+      "codec": {
+        "for": "面向你的团队",
+        "title": "你们自己的压缩编解码器",
+        "body": "贵公司用自有格式打包文件？我们可以构建能打开和创建该格式的 MacPacker，并在实验室的私有部分用你们的压缩包测试。",
+        "short": "能打开和创建它的 MacPacker"
+      },
+      "brand": {
+        "for": "面向贵公司",
+        "title": "以贵公司名义发布的 MacPacker",
+        "body": "你们的名称、图标和默认设置，开启团队需要的格式，为你们的 Mac 签名并公证。",
+        "short": "你们的名称、图标和默认设置"
+      },
+      "archives": {
+        "for": "面向你的软件",
+        "title": "实验室的压缩包",
+        "body": "在开发读取压缩包的软件？可授权使用实验室自有的压缩包进行测试。绝不包括他人发来的文件。",
+        "short": "授权用于你们自己的测试"
+      }
+    },
+    "howSec": "流程",
+    "howTitle": "咨询如何进行。",
+    "how": [
+      {
+        "dt": "你",
+        "dd": "告诉我们你的需求：格式、编解码器或品牌、Mac 数量，如有样本文件也请附上。"
+      },
+      {
+        "dt": "我们",
+        "dd": "通过电子邮件回复所需的工作、所需时间，以及版本如何送达你们的 Mac。"
+      },
+      {
+        "dt": "实验室",
+        "dd": "你们的样本会加入私有测试集。版本只有通过这些测试后才会交付。"
+      },
+      {
+        "dt": "每次发布",
+        "dd": "MacPacker 每发布一个版本，你们的版本也会随之更新，并再次测试。"
+      }
+    ],
+    "shippedSec": "已交付",
+    "shippedTitle": "有人请求，已经交付。",
+    "shippedLead": "用户请求 MacPacker 打开的格式和文件，以 GitHub 问题的形式记录。",
+    "colRequest": "请求内容",
+    "colAsked": "提出",
+    "colClosed": "关闭",
+    "colIssue": "问题",
+    "shipped": {
+      "lha": "LHA 和 LZH 压缩包",
+      "chinese": "中文文件名显示为乱码",
+      "vhdx": "VHDX 等磁盘镜像",
+      "comics": "通过「打开方式」打开 CBZ 和 CBR 漫画",
+      "folders": "来自下载网站、解压出「?」文件的 zip"
+    },
+    "openRequests": "尚未完成的请求：DAR（Disk ARchive 格式，[#276]({dar})）和 ESD（Windows 的压缩安装镜像，[#379]({esd})）。",
+    "insideSec": "实验室内部",
+    "insideTitle": "经过测试，而非空口声称。",
+    "insideLead": "同一个文件夹树用每种格式打包，再加上疑难情况：旧代码页、加密、损坏、嵌套，以及同一个应用由五种不同的压缩工具打包。",
+    "corpus": {
+      "defaultArchives": "同一个文件夹树，用每种格式打包",
+      "encodings": "旧代码页编码的文件名，附带干扰项",
+      "zip": "应用包、Zip64、AppleDouble、跨卷压缩包",
+      "alternative-extensions": "同样的压缩包，换用它们的其他扩展名",
+      "rar": "RAR 2、4 和 5：固实、分卷、恢复记录、自解压",
+      "lha_lzh": "LHA 和 LZH 的各种变体",
+      "zip-packages": "APK、IPA、EPUB、MSIX、NuGet 等，各由其专用工具制作",
+      "password": "ZipCrypto、WinZip AES、7z AES、加密文件头",
+      "sevenzip": "7z 的各种压缩方法和过滤器，固实与分卷",
+      "damaged": "错误的校验和、被截断的文件、缺失中央目录",
+      "lrzip": "用 bzip2、gzip、LZO、ZPAQ 和不压缩制作的 tar.lrz，以及加密的",
+      "archivers": "同一个应用，分别由访达、ditto、Info-ZIP、Keka、7-Zip 打包",
+      "nested": "压缩包中的压缩包"
+    },
+    "moreFolders": "另外 {n} 个",
+    "corpusRest": "从 Apple II 磁盘、StuffIt 到 GameCube 镜像",
+    "makersLabel": "制作工具",
+    "privateSec": "公开与私有",
+    "privateTitle": "结果公开，压缩包不公开。",
+    "privateLead": "实验室测试什么是公开的。用于测试的文件以及公司发来的任何内容都不公开。",
+    "publicHead": "公开",
+    "publicList": [
+      "MacPacker 可打开的格式，见本网站和文档",
+      "测试代码本身，位于 [MacPacker 的 GPL-3.0 仓库]({repo})",
+      "针对免费应用的格式请求，以 GitHub 问题的形式",
+      "与其他压缩工具的对比"
+    ],
+    "privateHead": "私有",
+    "privateList": [
+      "实验室的压缩包",
+      "公司发来的样本和编解码器：仅用于其委托的工作，绝不公开，绝不授权他人",
+      "定制版本：只交付给提出请求的公司"
+    ],
+    "inquirySec": "咨询",
+    "inquiryTitle": "发送咨询。",
+    "inquiryLead": "请写信至 {email}，我们会通过电子邮件回复。",
+    "askLabel": "请附上",
+    "ask": [
+      "你的需求：某种格式、内置你们编解码器的版本、以你们名义发布的 MacPacker，或实验室的压缩包",
+      "格式、编解码器或文件扩展名，如有样本文件也请附上",
+      "这些文件是什么、来自哪里，以及有多少台 Mac",
+      "如代表公司来信，请注明公司名称"
+    ],
+    "mailCta": "发送咨询邮件",
+    "mailSubject": "CompatibilityLab 咨询",
+    "inquiryFoot": "针对免费应用的格式请求也可以提交到 [GitHub]({issues})，但请不要附上文件：那里的附件是公开的。"
   },
   "thanks": {
     "metaTitle": "感谢你的捐赠",

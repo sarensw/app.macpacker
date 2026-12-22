@@ -32,21 +32,21 @@ describe("i18n configuration", () => {
 describe("getTranslations", () => {
   it("loads English translations", async () => {
     const t = await getTranslations("en");
-    expect(t.nav.features).toBe("Features");
+    expect(t.nav.lab).toBe("CompatibilityLab");
     expect(t.hero.eyebrowFree).toContain("open source");
     expect(t.meta.title).toContain("MacPacker");
   });
 
   it("loads Chinese translations", async () => {
     const t = await getTranslations("zh");
-    expect(t.nav.features).toBe("功能");
+    expect(t.nav.compare).toBe("对比");
     expect(t.hero.eyebrowFree).toContain("免费开源");
     expect(t.meta.title).toContain("MacPacker");
   });
 
   it("falls back to English for unknown locale", async () => {
-    const t = await getTranslations("fr");
-    expect(t.nav.features).toBe("Features");
+    const t = await getTranslations("fr" as never);
+    expect(t.nav.compare).toBe("Compare");
   });
 });
 
@@ -123,11 +123,10 @@ describe("translation content", () => {
     expect(zh.meta.siteName).toBe("MacPacker");
   });
 
-  it("has all 4 feature sections in en", () => {
-    expect(en.features.peek.title).toBeDefined();
-    expect(en.features.nested.title).toBeDefined();
-    expect(en.features.selective.title).toBeDefined();
-    expect(en.features.editing.title).toBeDefined();
+  // placeholders are filled at render time; a typo would show as "{formts}" on the page
+  it("uses only the placeholders the pages fill", () => {
+    const known = new Set(["formats", "extensions", "writes", "n", "date", "archives", "tests", "i9", "i41", "dar", "esd", "repo", "issues", "email"]);
+    for (const [match, name] of JSON.stringify([en, zh]).matchAll(/\{(\w+)\}/g)) expect(known, match).toContain(name);
   });
 
   it("brew command is correct", () => {
@@ -139,7 +138,7 @@ describe("translation content", () => {
   it("states the app's language count as lib/languages.ts has it", () => {
     const count = String(LANGUAGES.length);
     for (const t of [en, zh]) {
-      for (const text of [t.home.langsLink, t.home.languagesSum, t.press.fLanguagesValue]) {
+      for (const text of [t.home.sLanguagesVal, t.press.fLanguagesValue]) {
         expect(text).toContain(count);
       }
     }

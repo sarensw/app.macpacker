@@ -7,6 +7,8 @@ interface BrewCopyButtonProps {
   command: string;
   copyLabel: string;
   copiedLabel: string;
+  /** on a dark band the box needs a light edge to stand out */
+  onDark?: boolean;
 }
 
 function tokenize(command: string) {
@@ -25,6 +27,7 @@ export default function BrewCopyButton({
   command,
   copyLabel,
   copiedLabel,
+  onDark = false,
 }: BrewCopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
@@ -52,7 +55,7 @@ export default function BrewCopyButton({
 
   return (
     <div
-      className="flex items-center justify-between gap-3 px-4 py-1.5 rounded-md bg-[#1b1b1b] border-[0.5px] border-border-default max-w-[460px]"
+      className={`flex items-center justify-between gap-3 px-4 py-1.5 rounded-md bg-[#1b1b1b] border-[0.5px] max-w-[460px] ${onDark ? "border-white/20" : "border-border-default"}`}
       aria-label={`Install command: ${command}`}
     >
       <code className="font-mono text-[13px] truncate">
