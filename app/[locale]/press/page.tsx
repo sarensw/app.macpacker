@@ -394,7 +394,7 @@ export default async function PressPage({
               <p className="m-0 mt-1.5 text-[14px] text-ink-primary">{PRESS_EMAIL}</p>
             </a>
             <a
-              href="https://github.com/sarensw/MacPacker"
+              href="https://github.com/MacPacker/MacPacker"
               target="_blank"
               rel="noopener noreferrer"
               className={`${surface} px-5 py-4 no-underline hover:border-border-strong transition-colors`}
@@ -405,7 +405,7 @@ export default async function PressPage({
                 </span>
                 GitHub
               </span>
-              <p className="m-0 mt-1.5 text-[14px] text-ink-primary">github.com/sarensw/MacPacker</p>
+              <p className="m-0 mt-1.5 text-[14px] text-ink-primary">github.com/MacPacker/MacPacker</p>
             </a>
           </div>
 

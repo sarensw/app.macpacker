@@ -58,6 +58,8 @@ export async function generateMetadata({
             "7z",
             "DMG",
             "开源",
+            "专业压缩软件",
+            "压缩包完整性测试",
           ]
         : [
             "MacPacker",
@@ -69,6 +71,8 @@ export async function generateMetadata({
             "7z",
             "DMG",
             "open source",
+            "archive manager for professionals",
+            "test archive integrity",
           ],
     openGraph: {
       title: t.meta.title,
@@ -116,8 +120,8 @@ function JsonLd({
 }) {
   const description =
     locale === "zh"
-      ? "预览嵌套压缩包，仅提取所需文件。这是 macOS 上早该存在的压缩包管理工具。"
-      : "Preview nested archives, extract only what you need. The macOS archive manager that should have existed all along.";
+      ? `面向专业人士的 macOS 压缩包管理器。可打开 ${formatCount} 种格式，从安装包、虚拟机磁盘到 StuffIt，可创建其中 ${writeExtensions.length} 种，并能测试压缩包是否损坏。免费开源。`
+      : `The archive manager for professionals on macOS. Opens ${formatCount} formats, from installers and VM disks to StuffIt, creates ${writeExtensions.length}, and tests archives for damage. Free and open source.`;
 
   const softwareApp = {
     "@context": "https://schema.org",
@@ -138,7 +142,7 @@ function JsonLd({
       "https://apps.apple.com/us/app/macpacker/id6473273874",
       dmgUrl,
       zipUrl,
-      "https://github.com/sarensw/MacPacker/releases",
+      "https://github.com/MacPacker/MacPacker/releases",
     ],
     installUrl: "https://apps.apple.com/us/app/macpacker/id6473273874",
     softwareHelp: {
@@ -157,6 +161,9 @@ function JsonLd({
             "在 ZIP、7z、tar、tar 压缩包、WIM 和 ISO 中添加或删除文件并保存",
             "从访达直接将文件和文件夹压缩为 ZIP、7z 或 tar.gz",
             `支持 ${formatCount} 种格式，包括 ZIP、RAR、7z、TAR、DMG 和 ISO`,
+            "测试压缩包：将每个文件与其校验和比对，并指出损坏的文件",
+            "打开安装包、磁盘镜像和虚拟机磁盘（PKG、MSI、DMG、ISO、VMDK、VHDX、QCOW2）",
+            "识别旧代码页编码的文件名（GBK、Big5、Shift-JIS、CP866）",
             "打开受密码保护/加密的压缩包",
             "原生 SwiftUI 界面，Apple 芯片原生运行",
           ]
@@ -169,6 +176,9 @@ function JsonLd({
             "Add or delete files in ZIP, 7z, tar, tarball, WIM and ISO archives, and save",
             "Compress files and folders to ZIP, 7z or tar.gz from Finder",
             `Supports ${formatCount} formats including ZIP, RAR, 7z, TAR, DMG, and ISO`,
+            "Test archives for damage: every file against its checksum, the damaged ones named",
+            "Open installers, disk images and virtual-machine disks (PKG, MSI, DMG, ISO, VMDK, VHDX, QCOW2)",
+            "Detect file names in legacy code pages (GBK, Big5, Shift-JIS, CP866)",
             "Open password-protected / encrypted archives",
             "Native SwiftUI interface, Apple Silicon native",
           ],
@@ -215,10 +225,10 @@ function JsonLd({
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
-      url: "https://github.com/sarensw/MacPacker/issues",
+      url: "https://github.com/MacPacker/MacPacker/issues",
     },
     sameAs: [
-      "https://github.com/sarensw/MacPacker",
+      "https://github.com/MacPacker/MacPacker",
       "https://apps.apple.com/us/app/macpacker/id6473273874",
       "https://formulae.brew.sh/cask/macpacker",
       `${SITE_URL}/en/press`,
@@ -232,7 +242,7 @@ function JsonLd({
     name: "MacPacker",
     url: SITE_URL,
     inLanguage: locale === "zh" ? "zh-CN" : "en-US",
-    dateModified: "2026-07-09",
+    dateModified: "2026-12-22",
     publisher: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale, Translations } from "@/lib/i18n";
+import { REPO_URL } from "@/lib/links";
 
 interface FooterProps {
   locale: Locale;
@@ -21,27 +22,29 @@ export default function Footer({ locale, t }: FooterProps) {
   ] as const;
 
   return (
-    <footer className="b-footer">
-      <div className="b-wrap b-footer-grid">
+    <footer className="mp-footer">
+      <div className="mp-wrap mp-cols">
         <div>
-          <Link href={home} className="b-brand">
+          <Link href={home} className="mp-brand">
             <Image src="/logo.png" alt="" width={26} height={26} />
             MacPacker
           </Link>
-          <p className="b-tagline">{t.footer.tagline}</p>
+          <p className="mp-small">{t.footer.tagline}</p>
         </div>
 
-        <div className="b-fcol">
-          <span className="b-fcol-label">{sections.product}</span>
-          <Link href={`${home}#features`}>{t.nav.features}</Link>
-          <Link href={`${home}#specs`}>{t.nav.formats}</Link>
+        <div className="mp-fcol">
+          <span className="mp-fhead">{sections.product}</span>
+          <Link href={`${home}#formats`}>{links.formats}</Link>
+          <Link href={`${home}#integrity`}>{links.integrity}</Link>
+          <Link href={`${home}#automation`}>{links.automation}</Link>
+          <Link href={`${home}/compatibilitylab`}>{t.nav.lab}</Link>
           <Link href={`${home}/docs`}>{links.docs}</Link>
           <Link href={`${home}/changelog`}>{t.nav.changelog}</Link>
           <Link href={`${home}/blog`}>{links.blog}</Link>
         </div>
 
-        <div className="b-fcol">
-          <span className="b-fcol-label">{sections.compare}</span>
+        <div className="mp-fcol">
+          <span className="mp-fhead">{sections.compare}</span>
           {compare.map(([slug, label]) => (
             <Link key={label} href={`${home}/compare${slug ? `/${slug}` : ""}`}>
               {label}
@@ -49,23 +52,23 @@ export default function Footer({ locale, t }: FooterProps) {
           ))}
         </div>
 
-        <div className="b-fcol">
-          <span className="b-fcol-label">{sections.openSource}</span>
-          <a href="https://github.com/sarensw/MacPacker" {...external}>{links.github}</a>
-          <a href="https://github.com/sarensw/MacPacker/issues" {...external}>{links.reportBug}</a>
+        <div className="mp-fcol">
+          <span className="mp-fhead">{sections.openSource}</span>
+          <a href={REPO_URL} {...external}>{links.github}</a>
+          <a href={`${REPO_URL}/issues`} {...external}>{links.reportBug}</a>
           <Link href={`${home}#support`}>{links.donate}</Link>
           <a href="https://poeditor.com/join/project/J2Qq2SUzYr" {...external}>{links.translate}</a>
           <Link href={`${home}/press`}>{links.press}</Link>
         </div>
 
-        <div className="b-fcol">
-          <span className="b-fcol-label">{sections.legal}</span>
+        <div className="mp-fcol">
+          <span className="mp-fhead">{sections.legal}</span>
           <Link href={`${home}/privacy`}>{links.privacy}</Link>
           <Link href={`${home}/imprint`}>{links.imprint}</Link>
         </div>
       </div>
 
-      <div className="b-wrap b-copyright">
+      <div className="mp-wrap mp-copyright">
         © {new Date().getFullYear()}{" "}
         <a href="https://sarensw.com" {...external}>
           {t.footer.author}

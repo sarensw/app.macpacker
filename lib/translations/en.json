@@ -1,16 +1,16 @@
 {
   "nav": {
-    "features": "Features",
-    "formats": "Formats",
-    "changelog": "Changelog",
-    "docs": "Docs",
+    "label": "Main navigation",
     "compare": "Compare",
+    "lab": "CompatibilityLab",
+    "docs": "Docs",
+    "changelog": "Changelog",
     "downloadCta": "Download"
   },
   "hero": {
     "eyebrowFree": "Free & open source",
-    "title": "The archive manager for macOS.",
-    "sub": "Browse archives like folders. Preview files without extracting. Drag out only the ones you need — or create and edit ZIP, 7z, tar.gz and more.",
+    "title": "The archive manager for professionals.",
+    "sub": "Opens {formats} formats, from installers and VM disks to 30-year-old StuffIt archives, and creates {writes}. Tests an archive and names the broken file. Free and open source.",
     "brewCommand": "brew install --cask macpacker",
     "copy": "Copy",
     "copied": "Copied",
@@ -18,36 +18,10 @@
     "zipCta": ".zip",
     "appStore": "App Store",
     "appStoreNote": "App Store updates may lag a few days behind direct downloads due to Apple review.",
-    "releasesCta": "Releases",
-    "screenshotPlaceholder": "MacPacker showing an archive's contents"
+    "releasesCta": "Releases"
   },
   "whatIs": {
-    "title": "What is MacPacker?",
-    "body": "MacPacker is a free, open-source archive manager for macOS. Unlike Archive Utility — the built-in macOS tool that unpacks everything at once into a new folder — MacPacker lets you open an archive and browse its contents like a Finder window, seeing folders, file names, and sizes without extracting anything. You can preview individual files with Quick Look, drill straight into nested archives (archives stored inside other archives), and drag out just the one file you need instead of unpacking gigabytes. And MacPacker is no longer read-only: you can create ZIP, 7z, tar, tar.gz and other tarballs, WIM, ISO and DMG from scratch, add or delete files in an existing archive and save, or compress files and folders straight from Finder. Whether you're a developer pulling a single file out of a build artifact or just want to peek inside a download before unpacking it, MacPacker turns a clumsy multi-step chore into one drag. It supports 51 formats — including ZIP, RAR, 7z, TAR, DMG, and ISO — runs natively on Apple Silicon (macOS 14.6 and later), and is released under the GPL-3.0 license."
-  },
-  "features": {
-    "heading": "Core features",
-    "peek": {
-      "title": "Peek inside",
-      "description": "Browse the full contents of any archive without extracting a single byte."
-    },
-    "nested": {
-      "title": "Nested archives",
-      "description": "Archives inside archives? Drill in seamlessly — no intermediate extractions."
-    },
-    "selective": {
-      "title": "Selective extraction",
-      "description": "Drag out exactly the files you need. No more 2 GB extractions for one config file."
-    },
-    "editing": {
-      "title": "Create & edit",
-      "description": "Create ZIP and 7z archives from scratch, add or delete files, and save. Compress straight from Finder. More formats on the way."
-    }
-  },
-  "formats": {
-    "eyebrow": "Supported Formats",
-    "title": "Supported Formats",
-    "fullListLink": "See full list →"
+    "body": "MacPacker is a free, open-source archive manager for macOS, built for professionals: developers, IT and Mac admins, DevOps engineers and archivists. It supports 51 formats, from ZIP, RAR, 7z and TAR to installers (PKG, MSI, CAB), disk images (DMG, ISO), virtual-machine disks (VMDK, VHDX, QCOW2, VDI) and classic Mac, Amiga and DOS archives (StuffIt, LHA, ARJ), and recognizes a format by its content, not its extension. You can browse an archive like a Finder window, preview files with Quick Look, open nested archives directly, and drag out only the files you need. Test Archive checks every file against its checksum and names the broken ones. MacPacker creates ZIP, 7z, tar, eight kinds of tarball, WIM, ISO and DMG, adds or deletes files in existing archives, and compresses straight from Finder. File names in legacy code pages such as GBK, Big5 and Shift-JIS are detected or picked by hand. It runs natively on Apple Silicon and Intel Macs (macOS 14.6 and later), collects no data, and is released under the GPL-3.0 license."
   },
   "download": {
     "heading": "Get MacPacker",
@@ -101,12 +75,19 @@
       {
         "q": "Can MacPacker create archives?",
         "a": "Yes. MacPacker creates ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.lz, tar.zst, tar.br, tar.lz4, tar.lrz, WIM, ISO and DMG from scratch, ZIP and 7z optionally split into volumes and protected with a password. It adds or deletes files in an existing archive in any of these formats but DMG and saves it, and compresses files and folders straight from Finder to ZIP, 7z or tar.gz."
+      },
+      {
+        "q": "Can MacPacker check an archive for damage?",
+        "a": "Yes. Test Archive decodes every file in an archive, checks it against its checksum and writes nothing to disk. The result names the damaged files, or says when the archive ends early or fails its own checksum. Encrypted archives are tested with their password. Start it from the toolbar, the File menu or Finder's context menu."
+      },
+      {
+        "q": "Can I ask MacPacker to support a new format?",
+        "a": "Yes. Open an issue on GitHub, or write to apps@sarensw.com through CompatibilityLab, the lab of real archives MacPacker is tested against. Formats added on request so far include LHA, LZH and VHDX. Companies can also ask for a MacPacker build with their own codec, or MacPacker under their name."
       }
     ]
   },
   "footer": {
-    "tagline": "The macOS archive manager that should have existed all along. Free and open source.",
-    "developerNote": "MacPacker is built by Stephan Arenswald, an independent macOS developer. It's open source under the GPL-3.0 license — inspect, fork, or contribute on GitHub.",
+    "tagline": "The archive manager for professionals. Built by Stephan Arenswald, an independent macOS developer. Open source under GPL-3.0.",
     "author": "Stephan Arenswald",
     "madeFor": "Made for macOS",
     "sections": {
@@ -116,6 +97,9 @@
       "legal": "Legal"
     },
     "links": {
+      "formats": "Formats",
+      "integrity": "Integrity",
+      "automation": "Automation",
       "docs": "Docs",
       "blog": "Blog",
       "vsKeka": "MacPacker vs Keka",
@@ -232,90 +216,357 @@
   "meta": {
     "title": "MacPacker — Free, Open-Source Archiver for Mac",
     "titleTemplate": "%s | MacPacker",
-    "description": "MacPacker is a free, open-source macOS archive manager. Preview nested archives, peek inside without extracting, and drag out only the files you need.",
+    "description": "MacPacker is a free, open-source archive manager for Mac. It opens 51 formats, from installers and VM disks to StuffIt, and tests archives for damage.",
     "siteName": "MacPacker"
   },
   "home": {
-    "fork": "Fork me",
-    "more": "More download options",
-    "dmgTitle": "Download .dmg",
-    "dmgSub": "Direct download with automatic updates",
-    "zipTitle": "Download .zip",
-    "zipSub": "The same app, packed as ZIP",
-    "githubTitle": "GitHub Releases",
-    "githubSub": "Every version, including betas",
-    "storeNote": "App Store builds can arrive a few days later, after Apple's review.",
-    "appStoreAlt": "Download on the Mac App Store",
-    "free": "Free and open source",
-    "platform": "macOS 14.6 or later · Apple Silicon native",
+    "stars": "★ {n} on GitHub",
+    "dmg": "Download .dmg",
+    "noKey": "No license key",
+    "noAccount": "No account",
+    "noData": "Collects no data",
     "screenshotAlt": "MacPacker showing the contents of a ZIP archive in a native macOS window",
-    "awardsLabel": "Awards",
-    "trendshiftAlt": "Trendshift: #3 Swift repository of the day",
-    "ghTrendingLabel": "GitHub Trending",
-    "ghTrendingRank": "#8 in Swift · October 2026",
-    "sayTitle": "What people say",
-    "videoBy": "Snazzy Labs on YouTube",
-    "videoNote": "MacPacker is the first app in the video, at 0:26",
-    "pressLead": "Also written about by",
-    "featuredLead": "Featured in",
-    "listedLead": "Listed in",
-    "listedStars": "{n} stars",
-    "directoriesLead": "Also listed on",
-    "featuresTitle": "What it does",
-    "browseTitle": "Browse archives like folders",
-    "browseBody": "Open an archive and move through it in a native window, the way you move through folders in Finder.",
-    "browseAlt": "MacPacker listing the folders and files inside markdown-kit.zip",
-    "previewTitle": "Preview without extracting",
-    "previewBody": "Select a file inside the archive and press Space. It opens in Quick Look, and nothing is written to disk first.",
-    "previewAlt": "README.md from inside the archive, open in Quick Look",
-    "spaceKey": "space",
-    "nestedTitle": "Nested archives",
-    "nestedBody": "A .zip inside a .tar.gz inside a .dmg opens in place, however deep it goes. Breadcrumbs take you back out.",
-    "extractTitle": "Extract single files",
-    "extractBody": "Drag any file or folder from the archive into Finder. Getting one config file out of a 2 GB archive takes a second.",
-    "extractAlt": "Brand Guidelines.pdf being dragged out of the archive",
-    "nestedAlt": "Raw Files.zip open inside Photo Delivery.zip, with the breadcrumb that leads back out",
-    "finderAlt": "Finder's context menu with the MacPacker submenu: open, extract and compress",
-    "compressTitle": "Compress with a drop",
-    "compressBody": "Drop files onto the compress window to pack them as ZIP, 7z, tar.gz, ISO, DMG and more. The format and its options are right in the window.",
-    "compressAlt": "PDF files dropped onto MacPacker's quick compress window",
-    "finderTitle": "Compress from Finder",
-    "finderBody": "Right-click files or a folder and choose MacPacker. Settings decide which entries the menu shows.",
-    "createTitle": "formats it creates",
-    "createBody": "ZIP, 7z, tar and its tarballs, WIM, ISO and DMG. All but DMG also take new files and let go of old ones.",
-    "formatsTitle": "formats it opens",
-    "formatsBody": "From 7z, RAR and ZIP to disk images like DMG and ISO, under {extensions} file extensions.",
-    "formatsLink": "Every format",
-    "langsTitle": "languages in the app",
-    "langsLink": "All 23 languages",
-    "ossTitle": "Free and open source",
-    "ossBody": "MacPacker costs nothing: no paid tier, no trial, no account. The source code is on GitHub under GPL-3.0, and anyone can read it, report bugs or help translate.",
-    "ossAsk": "If MacPacker is useful to you, a donation helps keep it going.",
-    "ossSource": "Source code on GitHub",
-    "paypal": "Donate with PayPal",
-    "sponsor": "Sponsor",
-    "sponsorLabel": "Sponsor @sarensw on GitHub",
-    "bmcAlt": "Buy Me a Coffee",
-    "specsTitle": "Formats and languages",
-    "supported": "Supported",
-    "read": "Read",
-    "readSum": "{formats} formats under {extensions} file extensions",
+    "cliBeta": "1.5 beta",
+    "numbersLabel": "MacPacker in numbers",
+    "rOpens": "formats it opens",
+    "rCreates": "formats it creates",
+    "rEncodings": "file-name encodings",
+    "rAes": "bit AES encryption",
+    "rLanguages": "app languages",
+    "rMacos": "macOS · universal",
+    "trendshift": "#3 Swift repository of the day, Trendshift",
+    "helloGitHub": "Featured in HelloGitHub",
+    "awesomeMac": "Listed in Awesome Mac",
+    "rolesLabel": "Who it is for",
+    "roles": {
+      "dev": {
+        "label": "Developers",
+        "title": "Release builds and packages from every platform.",
+        "body": "Pull one file out of a build artifact, check a vendor drop before it goes into the repo, pack a tar.zst for a Linux server."
+      },
+      "admin": {
+        "label": "IT & Mac admins",
+        "title": "See what an installer carries before it runs.",
+        "body": "Open packages, disc images and Windows installers without installing or mounting anything. Build an ISO, DMG or WIM to hand on."
+      },
+      "vm": {
+        "label": "DevOps & virtualization",
+        "title": "Look inside VM disks without booting them.",
+        "body": "Virtual disks and file-system images open like any archive, down to the file you came for."
+      },
+      "archive": {
+        "label": "Archivists & the long tail",
+        "title": "Old archives, read correctly.",
+        "body": "Classic Mac, Amiga and DOS formats, with names in the code page they were written in."
+      }
+    },
+    "formatsLabel": "Formats",
+    "formatsTitle": "{formats} formats, recognized by what they are, not what they're called.",
+    "formatsLead": "MacPacker reads the bytes, not the extension: an .ipa, .apk or .jar opens as the ZIP it is, and a disk image opens as the file system inside it. Nine libraries, from 7-Zip 26.06 and libarchive to XADMaster for StuffIt, cover what no single one does. Where more than one can open a format, you choose which.",
+    "barsLabel": "Formats each app can open",
+    "barsFoot": "Formats each app can open, counted as rows of the comparison matrix.",
+    "fullComparison": "Full comparison →",
     "archives": "Archives",
     "compressedTar": "Compressed tar",
     "compression": "Compression",
     "diskImages": "Disk images",
+    "creates": "Creates",
+    "byContent": "By content",
+    "byContentNote": "ZIP-based containers open as ZIP whatever they are called: .jar .war .apk .ipa .appx .xpi .epub .cbz. Split sets join on open: .z01, .zip.001, .7z.001.",
+    "formatsFoot": "ZIP and 7z also take a password (AES-256) and split into volumes. Everything it creates but DMG can be edited: add or delete files, then save. Finder compresses to ZIP, 7z or tar.gz.",
+    "stamp": "A real archive for each of the {formats} formats",
+    "integrityLabel": "Integrity",
+    "integrityTitle": "Test before you trust.",
+    "integrityLead": "Test Archive decodes every file and checks it against its checksum, and writes nothing to disk. The verdict names the broken files, or says when the archive itself ends early or fails its own checksum.",
+    "checks": "Checks",
+    "checksVal": "The checksum of every entry, the archive's own checksum (DMG, XAR), a cut-off end, a missing central directory",
+    "from": "From",
+    "fromVal": "The toolbar, the File menu, the start page and Finder's context menu. No window needed.",
+    "encrypted": "Encrypted",
+    "encryptedVal": "Tested with its password. A wrong password is asked for again, not reported as damage.",
+    "honest": "Honest",
+    "honestVal": "A compression method it can't decode is \"Can't check\", never a silent pass. Formats no engine can test say so.",
+    "pwAlt": "MacPacker's progress window with test verdicts",
+    "automationLabel": "Automation",
+    "automationTitle": "List, extract, test and create from a shell.",
+    "automationLead": "One macpacker command for scripts, CI jobs and provisioning. List, extract, test, create and delete, with exit codes you can branch on, JSON you can pipe, and no dialog waiting for a click nobody will make.",
+    "automationBeta": "It ships with MacPacker 1.5, in beta now.",
+    "exitLabel": "Exit status",
+    "exit0": "Done; every archive tested is whole",
+    "exit1": "Warning: not every entry could be checked",
+    "exit2": "An error, or damage found",
+    "exit7": "A command-line error",
+    "exit255": "Cancelled",
+    "cliInstall": "Install it from MacPacker's Settings ▸ CLI, into a folder on your PATH.",
+    "ints": {
+      "finder": {
+        "label": "Finder",
+        "title": "Right-click, done.",
+        "body": "Open, extract, compress and test from the context menu, without a window."
+      },
+      "services": {
+        "label": "Services menu",
+        "title": "Where extensions can't go.",
+        "body": "Extract and compress in iCloud Drive and other file providers."
+      },
+      "quicklook": {
+        "label": "Quick Look",
+        "title": "Press Space.",
+        "body": "Look inside an archive, and the archives inside it, from Finder."
+      },
+      "agents": {
+        "label": "AI agents",
+        "title": "A skill for coding agents.",
+        "body": "macpacker skill install teaches Claude Code and Codex to use the command."
+      }
+    },
+    "fidelityLabel": "Fidelity",
+    "fidelityTitle": "Extracted exactly as it was packed.",
+    "fidelityLead": "Archivers differ in the hard cases. These are the ones MacPacker gets right, each one a fixed issue.",
+    "fidCase": "The hard case",
+    "fidResult": "What you get",
+    "fidIssue": "Issue",
+    "fid": {
+      "exec": {
+        "case": "Executable bits and symlinks in a 7z",
+        "result": "Still executable, still links"
+      },
+      "signed": {
+        "case": "A signed .app, compressed by Finder",
+        "result": "Launches after extraction, its signature seal intact"
+      },
+      "forks": {
+        "case": "Resource forks, Finder info and custom icons in `__MACOSX` and `._` files",
+        "result": "Folded back onto the files they belong to"
+      },
+      "encodings": {
+        "case": "Names in GBK, Big5, Shift-JIS, CP949, CP866 or CP1251",
+        "result": "Detected, or picked by hand"
+      },
+      "zip64": {
+        "case": "Zip64 downloads from Nextcloud and ownCloud",
+        "result": "Open like any other zip"
+      },
+      "folders": {
+        "case": "Zips from download sites, with no folder entries",
+        "result": "Folders drag out as folders"
+      },
+      "stored": {
+        "case": "A zip that stores a 7z",
+        "result": "Stays a zip when you save it"
+      },
+      "overwrite": {
+        "case": "A file of the same name where you extract",
+        "result": "Not overwritten"
+      },
+      "windows": {
+        "case": "Compressing for someone on Windows",
+        "result": "No .DS_Store, no `__MACOSX`, no `._` files"
+      }
+    },
+    "labLead": "CompatibilityLab is where MacPacker's formats are tested: {archives} real archives, made by the tools archives actually come from, damaged, encrypted and oddly named ones included. Every change to MacPacker runs its tests against them. The lab also takes on format work: a format MacPacker doesn't open yet, a MacPacker build with your company's own codec, or MacPacker under your name.",
+    "factFormatsN": "{formats} of {formats}",
+    "factFormats": "formats MacPacker opens have a real archive in the lab",
+    "factTests": "automated tests, run against the lab on every change",
+    "factVms": "Fresh VMs",
+    "factVmsBody": "UI tests run on clean macOS installs, the way users get the app",
+    "labFoot": "Added on request so far include LHA and LZH ([#9]({i9})) and VHDX ([#41]({i41})).",
+    "fullList": "Full list →",
+    "visitLab": "Visit CompatibilityLab →",
+    "ossLabel": "Open source",
+    "ossTitle": "Free to use. Open to audit.",
+    "ossLead": "MacPacker is GPL-3.0 software, built in public on GitHub: the code, the issues, the pull requests and every release. No price, no trial, no license key, no account. Put it on every Mac in the team without a purchase order.",
+    "license": "License",
+    "licenseVal": "GPL-3.0. Use it anywhere, read the code, change it. Changes you distribute stay under the same license.",
+    "price": "Price",
+    "priceVal": "Free on every channel: Homebrew, the DMG and the Mac App Store. No paid tier, no subscription, no in-app purchase.",
+    "privacy": "Privacy",
+    "privacyVal": "Collects no data. Archives never leave your Mac.",
+    "engines": "Engines",
+    "enginesVal": "Open source too: 7-Zip, libarchive, XADMaster, SWCompression, Zstandard, Brotli, LZ4, lzlib and lrzip.",
+    "inPublic": "In public",
+    "inPublicVal": "Every issue and pull request is in the open, and anyone can file one.",
+    "licTitle": "Price and license",
+    "licFoot": "From the comparison matrix.",
+    "supportBody": "If MacPacker is useful to you, a donation helps keep it going.",
+    "paypal": "Donate with PayPal",
+    "sponsor": "Sponsor",
+    "sponsorLabel": "Sponsor @sarensw on GitHub",
+    "bmcAlt": "Buy Me a Coffee",
+    "releasesLabel": "Releases",
+    "releasesTitle": "{n} releases since {date}.",
+    "releasesTitleRecent": "Recent releases.",
+    "releasesLead": "What each release leads with, from the changelog.",
+    "comingNext": "Coming next",
+    "fullChangelog": "Full changelog →",
+    "specsTitle": "Specifications",
+    "sOpens": "Opens",
+    "sOpensVal": "{formats} formats under {extensions} file extensions",
+    "sCreates": "Creates",
+    "sCreatesVal": "{writes} formats: ZIP, 7z, tar, eight tarball formats, WIM, ISO and DMG. ZIP and 7z with AES-256 encryption and split volumes",
+    "sEdits": "Edits",
+    "sEditsVal": "Add or delete files in ZIP, 7z, tar, tarball, WIM and ISO archives",
+    "sTests": "Tests",
+    "sTestsVal": "Per-entry checksums, the archive's own checksum, cut-off ends",
+    "sEngines": "Engines",
+    "sEnginesVal": "7-Zip 26.06, libarchive, XADMaster, SWCompression, Zstandard, Brotli, LZ4, lzlib and lrzip, chosen per format",
+    "sNames": "File names",
+    "sNamesVal": "UTF-8 and 21 legacy code pages, detected or chosen",
+    "sSystem": "System",
+    "sSystemVal": "Finder context menu, Services menu, Quick Look, menu bar",
+    "sCli": "Command line",
+    "sCliVal": "macpacker: list, extract, test, create, delete and info, with JSON output",
+    "sRequires": "Requires",
+    "sRequiresVal": "macOS 14.6 or later, Apple Silicon or Intel",
+    "sInstall": "Install",
+    "sInstallVal": "Homebrew, Mac App Store, signed and notarized DMG or ZIP, GitHub Releases",
+    "sLicense": "License",
+    "sLicenseVal": "GPL-3.0. Free, no account, collects no data",
+    "sLanguages": "Languages",
+    "sLanguagesVal": "23, English included",
     "allFormats": "Every format with its extensions",
-    "write": "Write",
-    "writeSum": "{formats} formats",
-    "create": "Create",
-    "createVal": "ZIP and 7z also split into volumes and protected with a password",
-    "edit": "Edit",
-    "editVal": "Add and delete files in existing archives, then save: every format above but DMG",
-    "languages": "Languages",
-    "languagesSum": "23 languages",
-    "faqTitle": "Common questions",
+    "getLabel": "Download",
     "getTitle": "Download MacPacker",
-    "getBody": "Free and open source. Requires macOS 14.6 or later."
+    "githubReleases": "GitHub Releases",
+    "appStoreAlt": "Download on the Mac App Store",
+    "free": "Free",
+    "requires": "macOS 14.6 or later",
+    "storeNote": "App Store builds can arrive a few days later, after Apple's review",
+    "directoriesLead": "Also listed on"
+  },
+  "lab": {
+    "metaTitle": "CompatibilityLab: formats on request and custom MacPacker builds",
+    "metaDescription": "MacPacker's formats, tested on {archives} real archives. Ask for a format it doesn't open yet, a build with your company's codec, or MacPacker under your name.",
+    "by": "by MacPacker",
+    "title": "Formats on request. Builds for your company.",
+    "lead": "CompatibilityLab is where MacPacker's formats are tested: {archives} real archives, made by the tools they come from, and {tests}+ automated tests that run on every change. The lab also takes on format work: a format MacPacker doesn't open yet, a MacPacker build with your company's own codec, or MacPacker under your name.",
+    "inquiryCta": "Send an inquiry",
+    "offersLabel": "What you can ask for",
+    "metaPublic": "Results public",
+    "metaPrivate": "Archives private",
+    "metaSince": "Since November 2025",
+    "numbersLabel": "The lab in numbers",
+    "rArchives": "archives",
+    "rFormats": "formats covered",
+    "rTests": "automated tests",
+    "rCodePages": "code-page archives",
+    "rEncrypted": "encrypted",
+    "rDamaged": "damaged on purpose",
+    "counted": "Counted on {date}.",
+    "offersSec": "On request",
+    "offersTitle": "What you can ask for.",
+    "offersLead": "From one more format in the free app to a MacPacker only your company has.",
+    "offers": {
+      "format": {
+        "for": "For everyone",
+        "title": "A format MacPacker doesn't open",
+        "body": "Tell us the format and send a sample. If MacPacker can learn it, it ships in a regular release, free for everyone, and the lab tests it from then on.",
+        "short": "Added to the free app"
+      },
+      "codec": {
+        "for": "For your team",
+        "title": "Your own compression codec",
+        "body": "Your company packs files in a format of its own? We build a MacPacker that opens and creates it, tested on your archives in a private part of the lab.",
+        "short": "A MacPacker that opens and creates it"
+      },
+      "brand": {
+        "for": "For your company",
+        "title": "MacPacker under your name",
+        "body": "Your name, icon and defaults, the formats your team needs switched on, signed and notarized for your Macs.",
+        "short": "Your name, icon and defaults"
+      },
+      "archives": {
+        "for": "For your software",
+        "title": "The lab's archives",
+        "body": "Building software that reads archives? License the lab's own archives for your tests. Never the files people send in.",
+        "short": "Licensed for your own tests"
+      }
+    },
+    "howSec": "How it works",
+    "howTitle": "How an inquiry works.",
+    "how": [
+      {
+        "dt": "You",
+        "dd": "Tell us what you need: the format, codec or brand, how many Macs, and a sample file if you have one."
+      },
+      {
+        "dt": "We",
+        "dd": "Reply by e-mail with what it takes, how long it takes and how the build reaches your Macs."
+      },
+      {
+        "dt": "The lab",
+        "dd": "Your samples join a private test set. A build reaches you only after it passes them."
+      },
+      {
+        "dt": "Each release",
+        "dd": "When MacPacker ships a release, your build follows, tested again."
+      }
+    ],
+    "shippedSec": "Shipped",
+    "shippedTitle": "Asked for, and shipped.",
+    "shippedLead": "Formats and files people asked MacPacker to open, as GitHub issues.",
+    "colRequest": "Asked for",
+    "colAsked": "Asked",
+    "colClosed": "Closed",
+    "colIssue": "Issue",
+    "shipped": {
+      "lha": "LHA and LZH archives",
+      "chinese": "Chinese file names shown garbled",
+      "vhdx": "VHDX and other disk images",
+      "comics": "CBZ and CBR comics from “Open With”",
+      "folders": "Zips from download sites that extract a “?” file"
+    },
+    "openRequests": "Open requests: DAR, the Disk ARchive format ([#276]({dar})), and ESD, Windows' compressed install images ([#379]({esd})).",
+    "insideSec": "Inside the lab",
+    "insideTitle": "Tested, not claimed.",
+    "insideLead": "One folder tree packed in every format, then the hard cases: legacy code pages, encryption, damage, nesting, and the same app packed by five different archivers.",
+    "corpus": {
+      "defaultArchives": "One folder tree, packed in every format",
+      "encodings": "Names in legacy code pages, with decoys",
+      "zip": "App bundles, Zip64, AppleDouble, spanned sets",
+      "alternative-extensions": "The same archives under the other names they go by",
+      "rar": "RAR 2, 4 and 5: solid, volumes, recovery records, self-extracting",
+      "lha_lzh": "LHA and LZH variants",
+      "zip-packages": "APK, IPA, EPUB, MSIX, NuGet and more, each made by its own tool",
+      "password": "ZipCrypto, WinZip AES, 7z AES, encrypted headers",
+      "sevenzip": "7z methods and filters, solid and split",
+      "damaged": "Bad checksums, cut-off files, no central directory",
+      "lrzip": "tar.lrz made with bzip2, gzip, LZO, ZPAQ and no compression, and with a password",
+      "archivers": "One app, packed by Finder, ditto, Info-ZIP, Keka, 7-Zip",
+      "nested": "Archives stored inside archives"
+    },
+    "moreFolders": "{n} more",
+    "corpusRest": "From Apple II disks and StuffIt to GameCube images",
+    "makersLabel": "Made with",
+    "privateSec": "Public and private",
+    "privateTitle": "The results are public. The archives aren't.",
+    "privateLead": "What the lab tests is out in the open. The files it tests with, and anything a company sends in, stay private.",
+    "publicHead": "Public",
+    "publicList": [
+      "The formats MacPacker opens, on this site and in the docs",
+      "The tests themselves, in [MacPacker's GPL-3.0 repository]({repo})",
+      "Format requests for the free app, as GitHub issues",
+      "The comparison with other archivers"
+    ],
+    "privateHead": "Private",
+    "privateList": [
+      "The lab's archives",
+      "Samples and codecs companies send in: used for their work only, never published, never licensed",
+      "Custom builds: they go to the company that asked for them"
+    ],
+    "inquirySec": "Inquiry",
+    "inquiryTitle": "Send an inquiry.",
+    "inquiryLead": "Write to {email}. We reply by e-mail.",
+    "askLabel": "What to include",
+    "ask": [
+      "What you need: a format, a build with your codec, MacPacker under your name, or the lab's archives",
+      "The format, codec or file extension, and a sample file if you have one",
+      "What the files are, where they come from, and how many Macs",
+      "Your company, if you write for one"
+    ],
+    "mailCta": "E-mail an inquiry",
+    "mailSubject": "CompatibilityLab inquiry",
+    "inquiryFoot": "Format requests for the free app can go to [GitHub]({issues}) too, without the file: attachments there are public."
   },
   "thanks": {
     "metaTitle": "Thank you for your donation",

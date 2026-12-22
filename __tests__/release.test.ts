@@ -39,10 +39,10 @@ describe("getReleaseData", () => {
     stubFetch();
     const r = await getReleaseData("en");
     expect(r.latestDmgUrl).toBe(
-      "https://github.com/sarensw/MacPacker/releases/download/v0.21.0/MacPacker_v0.21.0.dmg",
+      "https://github.com/MacPacker/MacPacker/releases/download/v0.21.0/MacPacker_v0.21.0.dmg",
     );
     expect(r.latestZipUrl).toBe(
-      "https://github.com/sarensw/MacPacker/releases/download/v0.21.0/MacPacker_v0.21.0.zip",
+      "https://github.com/MacPacker/MacPacker/releases/download/v0.21.0/MacPacker_v0.21.0.zip",
     );
     expect(r.releases[0].date).toBe("Mon, 24 Aug 2026 23:49:32 +0000");
   });
@@ -52,6 +52,6 @@ describe("getReleaseData", () => {
       throw new Error("offline");
     });
     const r = await getReleaseData("en");
-    expect(r.latestDmgUrl).toContain("github.com/sarensw/MacPacker/releases/download/");
+    expect(r.latestDmgUrl).toContain("github.com/MacPacker/MacPacker/releases/download/");
   });
 });

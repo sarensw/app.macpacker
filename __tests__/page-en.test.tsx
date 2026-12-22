@@ -24,15 +24,26 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/en",
 }));
 
-vi.mock("@/lib/release", () => ({
+vi.mock("@/lib/release", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/release")>()),
   getReleaseData: vi.fn().mockResolvedValue(releaseFixture),
+}));
+
+// no request to GitHub from a test
+vi.mock("@/lib/links", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/links")>()),
+  getStars: vi.fn().mockResolvedValue(1776),
 }));
 
 import HomePage from "@/app/[locale]/page";
 import ImprintPage from "@/app/[locale]/imprint/page";
 import ThanksPage, { generateMetadata as thanksMetadata } from "@/app/[locale]/thanks/page";
 import ChangelogPage from "@/app/[locale]/changelog/page";
-import { formatCount, extensionCount } from "@/lib/format-chips";
+import LabPage, { generateMetadata as labMetadata } from "@/app/[locale]/compatibilitylab/page";
+import { formatCount, extensionCount, writeExtensions } from "@/lib/format-chips";
+import { fill } from "@/lib/i18n";
+import { REPO_URL, RELEASES_URL } from "@/lib/links";
+import { SHIPPED } from "@/lib/lab";
 
 async function renderEnPage() {
   const paramsPromise = Promise.resolve({ locale: "en" });
@@ -52,14 +63,14 @@ describe("English page - header", () => {
     expect(screen.getByRole("banner")).toHaveTextContent("MacPacker");
   });
 
-  it("links Features, Docs, Changelog and Compare", async () => {
+  it("links Compare, CompatibilityLab, Docs and Changelog", async () => {
     await renderEnPage();
     const nav = screen.getByRole("navigation");
     for (const [label, href] of [
-      ["Features", "/en#features"],
+      ["Compare", "/en/compare"],
+      ["CompatibilityLab", "/en/compatibilitylab"],
       ["Docs", "/en/docs"],
       ["Changelog", "/en/changelog"],
-      ["Compare", "/en/compare"],
     ]) {
       expect(nav.querySelector(`a[href="${href}"]`)?.textContent).toBe(label);
     }
@@ -67,7 +78,7 @@ describe("English page - header", () => {
 
   it("sends the Download button to the download section", async () => {
     await renderEnPage();
-    const dl = screen.getByRole("navigation").querySelector('a[href="/en#get"]');
+    const dl = screen.getByRole("banner").querySelector('a[href="/en#get"]');
     expect(dl?.textContent).toBe(en.nav.downloadCta);
   });
 });
@@ -85,11 +96,25 @@ describe("English page - directories", () => {
 });
 
 describe("English page - hero", () => {
-  it("renders the title, the lede and the latest version", async () => {
+  it("renders the title, the lede with the registry's counts and the latest version", async () => {
     await renderEnPage();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(en.hero.title);
-    expect(screen.getByText(en.hero.sub)).toBeInTheDocument();
+    const sub = fill(en.hero.sub, { formats: formatCount, writes: writeExtensions.length });
+    expect(sub).not.toContain("{");
+    expect(screen.getByText(sub)).toBeInTheDocument();
     expect(screen.getByText("v0.15.1")).toBeInTheDocument();
+  });
+
+  it("keeps free and open source above the fold, with the live star count", async () => {
+    await renderEnPage();
+    const tag = screen.getByText(en.hero.eyebrowFree).closest("a");
+    expect(tag).toHaveAttribute("href", REPO_URL);
+    expect(tag).toHaveTextContent("★ 1,776 on GitHub");
+  });
+
+  it("tags the command line as a beta until 1.5.0 is the latest release", async () => {
+    await renderEnPage();
+    expect(screen.getAllByText(en.home.cliBeta).length).toBeGreaterThan(0);
   });
 
   it("links the App Store badge, in the hero and the download section", async () => {
@@ -101,19 +126,12 @@ describe("English page - hero", () => {
     }
   });
 
-  it("links Fork me to the repository", async () => {
+  it("puts the DMG, ZIP, Homebrew and GitHub Releases in the download band", async () => {
     await renderEnPage();
-    expect(linkOf(en.home.fork)).toHaveAttribute("href", "https://github.com/sarensw/MacPacker");
-  });
-
-  it("puts the DMG, ZIP, Homebrew and GitHub Releases in the download menu", async () => {
-    await renderEnPage();
-    expect(screen.getAllByText(en.home.dmgTitle)[0].closest("a")).toHaveAttribute("href", releaseFixture.latestDmgUrl);
-    expect(screen.getAllByText(en.home.zipTitle)[0].closest("a")).toHaveAttribute("href", releaseFixture.latestZipUrl);
-    expect(screen.getAllByText(en.home.githubTitle)[0].closest("a")).toHaveAttribute(
-      "href",
-      "https://github.com/sarensw/MacPacker/releases",
-    );
+    const get = document.getElementById("get")!;
+    expect(get.querySelector(`a[href="${releaseFixture.latestDmgUrl}"]`)).toHaveTextContent(en.home.dmg);
+    expect(get.querySelector(`a[href="${releaseFixture.latestZipUrl}"]`)).toHaveTextContent(en.hero.zipCta);
+    expect(get.querySelector(`a[href="${RELEASES_URL}"]`)).toHaveTextContent(en.home.githubReleases);
     expect(screen.getAllByText("brew").length).toBeGreaterThan(0);
     expect(screen.getAllByText("--cask").length).toBeGreaterThan(0);
   });
@@ -133,11 +151,27 @@ describe("English page - plausible download events", () => {
 });
 
 describe("English page - sections", () => {
-  it("renders the feature tiles", async () => {
-    await renderEnPage();
-    for (const title of [en.home.browseTitle, en.home.previewTitle, en.home.nestedTitle, en.home.extractTitle, en.home.finderTitle, en.home.compressTitle, en.home.createTitle]) {
-      expect(screen.getByText(title)).toBeInTheDocument();
+  it("renders the numbered sections in order", async () => {
+    const { container } = await renderEnPage();
+    const ids = [...container.querySelectorAll("main section[id]")].map((s) => s.id);
+    expect(ids).toEqual(["formats", "integrity", "automation", "fidelity", "lab", "open-source", "releases", "specs", "faq", "get"]);
+    for (const title of [en.home.integrityTitle, en.home.automationTitle, en.home.fidelityTitle, en.lab.title, en.home.ossTitle]) {
+      expect(screen.getByRole("heading", { level: 2, name: title })).toBeInTheDocument();
     }
+  });
+
+  it("draws the comparison bars from the matrix, MacPacker first", async () => {
+    const { container } = await renderEnPage();
+    const bars = [...container.querySelectorAll(".mp-bar")];
+    expect(bars).toHaveLength(5);
+    expect(bars[0]).toHaveClass("mp-me");
+  });
+
+  it("lists the releases from the changelog with their dates", async () => {
+    await renderEnPage();
+    const releases = document.getElementById("releases")!;
+    expect(releases).toHaveTextContent(releaseFixture.releases[0].version);
+    expect(releases.querySelector('a[href="/en/changelog"]')).not.toBeNull();
   });
 
   it("states the format counts from the registry", async () => {
@@ -149,8 +183,9 @@ describe("English page - sections", () => {
 
   it("lists every extension group and the 23 languages", async () => {
     await renderEnPage();
+    const table = document.querySelector("#formats .mp-fmt")!;
     for (const ext of ["7z", "rar", "tar.gz", "lzma", "dmg", "iso"]) {
-      expect(screen.getAllByText(ext).length).toBeGreaterThan(0);
+      expect(table).toHaveTextContent(ext);
     }
     expect(screen.getByText("Tiếng Việt")).toBeInTheDocument();
     expect(screen.getByText("繁體中文").closest("li")).toHaveAttribute("lang", "zh-Hant-TW");
@@ -178,7 +213,7 @@ describe("English page - footer", () => {
   it("links every page with the locale prefix", async () => {
     await renderEnPage();
     const footer = screen.getByRole("contentinfo");
-    for (const href of ["/en/privacy", "/en/imprint", "/en/changelog", "/en/docs", "/en/press", "/en#specs", "/en/compare/keka"]) {
+    for (const href of ["/en/privacy", "/en/imprint", "/en/changelog", "/en/docs", "/en/press", "/en#formats", "/en/compatibilitylab", "/en#support", "/en/compare/keka"]) {
       expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
   });
@@ -207,6 +242,32 @@ describe("English changelog page", () => {
   it("renders the coming next line", async () => {
     await renderChangelog();
     expect(screen.getByText(releaseFixture.comingNext as string)).toBeInTheDocument();
+  });
+});
+
+describe("English CompatibilityLab page", () => {
+  const params = Promise.resolve({ locale: "en" });
+
+  it("states the offer, marks its place in the nav and lists what shipped", async () => {
+    render(<>{await LabPage({ params })}</>);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(en.lab.title);
+    expect(screen.getByRole("navigation").querySelector('a[aria-current="page"]')).toHaveAttribute("href", "/en/compatibilitylab");
+    for (const { issue } of SHIPPED) {
+      expect(screen.getByRole("link", { name: `#${issue}` })).toHaveAttribute("href", `${REPO_URL}/issues/${issue}`);
+    }
+  });
+
+  it("sends the inquiry by e-mail and counts it in Plausible", async () => {
+    render(<>{await LabPage({ params })}</>);
+    const mail = screen.getByRole("link", { name: en.lab.mailCta });
+    expect(mail.getAttribute("href")).toMatch(/^mailto:apps@sarensw\.com\?subject=/);
+    expect(mail).toHaveClass("plausible-event-name=Inquiry");
+  });
+
+  it("has its own canonical and a description without placeholders", async () => {
+    const meta = await labMetadata({ params });
+    expect(meta.alternates?.canonical).toBe("https://macpacker.app/en/compatibilitylab");
+    expect(String(meta.description)).not.toContain("{");
   });
 });
 

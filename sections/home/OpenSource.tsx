@@ -1,6 +1,10 @@
-import type { Translations } from "@/lib/i18n";
+import Link from "next/link";
+import type { Locale, Translations } from "@/lib/i18n";
+import { getComparison } from "@/lib/compare";
+import Section from "@/components/Section";
 
 interface OpenSourceProps {
+  locale: Locale;
   t: Translations;
 }
 
@@ -13,18 +17,57 @@ const HeartIcon = () => (
   </svg>
 );
 
-// Free and open source, with the three services' own donation buttons
-// (the same accounts the app's About settings link to).
-export default function OpenSource({ t }: OpenSourceProps) {
+// Free and open source: the facts, price and licence beside the other apps of the
+// comparison, and the three services' own donation buttons (the accounts the app's
+// About settings link to). The footer's Donate link lands here, on #support.
+export default function OpenSource({ locale, t }: OpenSourceProps) {
   const h = t.home;
+  const facts = [
+    [h.license, h.licenseVal],
+    [h.price, h.priceVal],
+    [h.privacy, h.privacyVal],
+    [h.engines, h.enginesVal],
+    [h.inPublic, h.inPublicVal],
+  ];
+  const { apps } = getComparison(locale);
 
   return (
-    <section id="support" className="b-wrap b-section">
-      <div className="b-tile b-free">
-        <h2 className="b-h2">{h.ossTitle}</h2>
-        <p>{h.ossBody}</p>
-        <p>{h.ossAsk}</p>
-        <div className="b-support-actions">
+    <Section id="open-source" n="06" label={h.ossLabel}>
+      <h2>{h.ossTitle}</h2>
+      <p className="mp-sec-lead">{h.ossLead}</p>
+      <div className="mp-split">
+        <dl className="mp-spec">
+          {facts.map(([dt, dd]) => (
+            <div key={dt}>
+              <dt>{dt}</dt>
+              <dd>{dd}</dd>
+            </div>
+          ))}
+        </dl>
+        <div>
+          <span className="mp-label">{h.licTitle}</span>
+          <table className="mp-lic">
+            <tbody>
+              {apps.map((app) => (
+                <tr key={app.id} className={app.id === "macpacker" ? "mp-me" : undefined}>
+                  <td>
+                    {app.name} {app.version.split(" ")[0]}
+                  </td>
+                  <td>{app.price}</td>
+                  <td>{app.licence}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mp-foot">
+            {h.licFoot} <Link href={`/${locale}/compare`}>{h.fullComparison}</Link>
+          </p>
+        </div>
+      </div>
+
+      <div className="mp-support" id="support">
+        <p>{h.supportBody}</p>
+        <div className="mp-support-buttons">
           <a className="bmc-button" href="https://www.buymeacoffee.com/sarensw" {...external}>
             {/* eslint-disable-next-line @next/next/no-img-element -- the service's own button */}
             <img src="/img/badges/bmc-default-yellow.png" alt={h.bmcAlt} width={143} height={40} />
@@ -43,10 +86,7 @@ export default function OpenSource({ t }: OpenSourceProps) {
             {h.sponsor}
           </a>
         </div>
-        <a className="b-support-source" href="https://github.com/sarensw/MacPacker" {...external}>
-          {h.ossSource}
-        </a>
       </div>
-    </section>
+    </Section>
   );
 }

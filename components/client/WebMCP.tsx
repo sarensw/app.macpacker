@@ -66,7 +66,7 @@ function handleGetInstallOptions() {
       method: "Download the latest .zip directly",
     },
     github_releases: {
-      url: "https://github.com/sarensw/MacPacker/releases",
+      url: "https://github.com/MacPacker/MacPacker/releases",
       method: "Browse all releases on GitHub",
     },
   };
@@ -77,13 +77,13 @@ function handleGetLatestRelease() {
     version: r.latestVersion,
     download_dmg: r.latestDmgUrl,
     download_zip: r.latestZipUrl,
-    releases_page: "https://github.com/sarensw/MacPacker/releases",
+    releases_page: "https://github.com/MacPacker/MacPacker/releases",
     app_store: "https://apps.apple.com/us/app/macpacker/id6473273874",
     platform: "macOS 14.6+",
     architecture: "Apple Silicon native (Universal)",
     license: "GPL-3.0",
     price: "Free",
-    repository: "https://github.com/sarensw/MacPacker",
+    repository: "https://github.com/MacPacker/MacPacker",
   };
 }
 
@@ -163,7 +163,7 @@ function handleOpenIssueTemplate(params: Record<string, unknown>) {
     question: "question",
   };
 
-  const baseUrl = "https://github.com/sarensw/MacPacker/issues/new";
+  const baseUrl = "https://github.com/MacPacker/MacPacker/issues/new";
   const searchParams = new URLSearchParams();
 
   if (labels[type]) {

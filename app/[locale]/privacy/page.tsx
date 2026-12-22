@@ -106,7 +106,7 @@ export default async function PrivacyPage({
           <p className="text-[15px] leading-[1.7] text-ink-secondary mb-10">
             {isZh ? "如有疑问，请通过 " : "For questions, reach out via "}
             <a
-              href="https://github.com/sarensw/MacPacker/issues"
+              href="https://github.com/MacPacker/MacPacker/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="text-ink-primary underline underline-offset-[3px] decoration-[0.5px] decoration-border-strong hover:decoration-ink-primary"

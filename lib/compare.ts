@@ -168,7 +168,7 @@ export const bands: FormatBand[] = [
       { label: "GZIP", ext: ".gz", cells: "yn yy yn yy yy" },
       { label: "BZIP2", ext: ".bz2", cells: "yn yy yn yy yy" },
       { label: "XZ", ext: ".xz", cells: "yn yy yn yy yy" },
-      { label: "LZMA (raw)", ext: ".lzma", cells: "nn yn yn yn nn" },
+      { label: "LZMA (raw)", ext: ".lzma", cells: "yn yn yn yn nn" },
       { label: "Unix compress", ext: ".Z", cells: "yn yn yn yn yy", fn: {6: 2} },
       { label: "LZ4", ext: ".lz4", cells: "yn nn nn yn nn", fn: {6: 2} },
       { label: "Zstandard", ext: ".zst", cells: "yn yn nn yy yy" },
@@ -210,6 +210,9 @@ export const bands: FormatBand[] = [
     ],
   },
 ];
+
+/** Rows of the matrix: the unit the pages count formats in. */
+export const rowCount = (): number => bands.reduce((n, band) => n + band.rows.length, 0);
 
 export const capabilities: CapabilityRow[] = [
   { id: "open-split-multi-volume-sets", label: "Open split / multi-volume sets", note: "Joining archives that arrive as .001, .z01 or .r00 parts.", cells: "p y y y y", fn: {0: 11} },

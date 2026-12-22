@@ -26,8 +26,8 @@ const FIXED_DATE = new Date("2020-01-01T00:00:00Z");
 
 const LINKS = {
   appStore: "https://apps.apple.com/us/app/macpacker/id6473273874",
-  github: "https://github.com/sarensw/MacPacker",
-  releases: "https://github.com/sarensw/MacPacker/releases",
+  github: "https://github.com/MacPacker/MacPacker",
+  releases: "https://github.com/MacPacker/MacPacker/releases",
   homebrew: "brew install --cask macpacker",
   website: "https://macpacker.app",
 };

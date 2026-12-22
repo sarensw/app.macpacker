@@ -5,3 +5,6 @@
 export const downloadEvent = (
   method: "dmg" | "zip" | "brew" | "appstore" | "github",
 ) => `plausible-event-name=Download plausible-event-method=${method}`;
+
+// The CompatibilityLab inquiry, an e-mail: count the clicks on its address.
+export const inquiryEvent = "plausible-event-name=Inquiry";

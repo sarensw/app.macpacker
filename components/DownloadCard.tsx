@@ -67,7 +67,7 @@ export default function DownloadCard({
           {t.hero.appStore}
         </a>
         <a
-          href="https://github.com/sarensw/MacPacker/releases"
+          href="https://github.com/MacPacker/MacPacker/releases"
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center gap-2 h-9 px-3.5 rounded-md bg-bg-surface text-ink-primary text-[13px] font-medium border-[0.5px] border-border-strong hover:bg-bg-page transition-colors ${downloadEvent("github")}`}

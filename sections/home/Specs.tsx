@@ -1,84 +1,54 @@
 import Link from "next/link";
-import type { Locale, Translations } from "@/lib/i18n";
-import { extensionCount, extensionsByCategory, formatCount, writeExtensions } from "@/lib/format-chips";
+import { fill, type Locale, type Translations } from "@/lib/i18n";
+import { extensionCount, formatCount, writeExtensions } from "@/lib/format-chips";
 import { LANGUAGES } from "@/lib/languages";
+import Section from "@/components/Section";
 
 interface SpecsProps {
   locale: Locale;
   t: Translations;
+  /** the command-line tool is in a beta, not a release yet */
+  cliBeta: boolean;
 }
 
-// Formats and languages: what it reads (every format, from the registry), what
-// it writes (writeExtensions), and the languages, as one data sheet.
-export default function Specs({ locale, t }: SpecsProps) {
+// The data sheet: every count from the registry, the languages from lib/languages.ts.
+export default function Specs({ locale, t, cliBeta }: SpecsProps) {
   const h = t.home;
-  const readSum = h.readSum
-    .replace("{formats}", String(formatCount))
-    .replace("{extensions}", String(extensionCount));
+  const counts = { formats: formatCount, extensions: extensionCount, writes: writeExtensions.length };
+  const rows = [
+    [h.sOpens, fill(h.sOpensVal, counts)],
+    [h.sCreates, fill(h.sCreatesVal, counts)],
+    [h.sEdits, h.sEditsVal],
+    [h.sTests, h.sTestsVal],
+    [h.sEngines, h.sEnginesVal],
+    [h.sNames, h.sNamesVal],
+    [h.sSystem, h.sSystemVal],
+    [h.sCli, h.sCliVal],
+    [h.sRequires, h.sRequiresVal],
+    [h.sInstall, h.sInstallVal],
+    [h.sLicense, h.sLicenseVal],
+  ];
 
   return (
-    <section id="specs" className="b-wrap b-section">
-      <h2 className="b-h2">{h.specsTitle}</h2>
-      <dl className="b-spec">
-        <div>
-          <dt>{h.supported}</dt>
-          <dd className="b-caps">
-            <div>
-              <p className="b-cap-head">
-                <b>{h.read}</b>
-                <span>{readSum}</span>
-              </p>
-              <div className="b-ext-groups">
-                {extensionsByCategory.map((group) => (
-                  <div key={group.key}>
-                    <span className="b-ext-label">{h[group.key]}</span>
-                    <ul className="b-ext-grid">
-                      {group.extensions.map((extension) => (
-                        <li key={extension}>{extension}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-              <Link className="b-spec-more" href={`/${locale}/docs`}>
-                {h.allFormats}
-              </Link>
-            </div>
-            <div>
-              <p className="b-cap-head">
-                <b>{h.write}</b>
-                <span>{h.writeSum.replace("{formats}", String(writeExtensions.length))}</span>
-              </p>
-              <div className="b-ext-groups">
-                <div>
-                  <span className="b-ext-label">{h.create}</span>
-                  <div>
-                    <ul className="b-ext-grid">
-                      {writeExtensions.map((extension) => (
-                        <li key={extension}>{extension}</li>
-                      ))}
-                    </ul>
-                    <p className="b-ext-note">{h.createVal}</p>
-                  </div>
-                </div>
-                <div>
-                  <span className="b-ext-label">{h.edit}</span>
-                  <p>{h.editVal}</p>
-                </div>
-              </div>
-            </div>
-          </dd>
-        </div>
-        <div>
-          <dt>{h.languages}</dt>
+    <Section id="specs" n="08" label={h.specsTitle}>
+      <h2>{h.specsTitle}</h2>
+      <dl className="mp-specs">
+        {rows.map(([dt, dd]) => (
+          <div key={dt}>
+            <dt>{dt}</dt>
+            <dd>
+              {dd}
+              {dt === h.sCli && cliBeta && <> <b className="mp-tag">{h.cliBeta}</b></>}
+            </dd>
+          </div>
+        ))}
+        <div className="mp-wide">
+          <dt>{h.sLanguages}</dt>
           <dd>
-            <p>{h.languagesSum}</p>
-            <ul className="b-langs">
-              {LANGUAGES.map(([lang, flag, name]) => (
+            {fill(h.sLanguagesVal, { n: LANGUAGES.length })}
+            <ul className="mp-langs">
+              {LANGUAGES.map(([lang, , name]) => (
                 <li key={lang} lang={lang}>
-                  <span className="b-flag" aria-hidden="true">
-                    {flag}
-                  </span>
                   {name}
                 </li>
               ))}
@@ -86,6 +56,9 @@ export default function Specs({ locale, t }: SpecsProps) {
           </dd>
         </div>
       </dl>
-    </section>
+      <p className="mp-foot">
+        <Link href={`/${locale}/docs`}>{h.allFormats}</Link>
+      </p>
+    </Section>
   );
 }
