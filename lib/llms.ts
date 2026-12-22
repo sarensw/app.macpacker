@@ -270,7 +270,7 @@ ${homeFaq}
 
 ## How MacPacker compares to other macOS archivers
 
-Compiled 10 August 2026 against the app versions listed below; MacPacker's entries rechecked 7 December 2026 against 1.4.0. MacPacker is an archive browser: its strength is opening and inspecting formats. It creates ZIP, 7z, tar, eight tarball formats, WIM, ISO and DMG, and edits all of them but DMG; ZIP and 7z optionally with a password (AES-256) and split into volumes.
+Compiled 10 August 2026 against the app versions listed below; MacPacker's entries rechecked 22 December 2026 against 1.4.0. MacPacker's strength is opening, inspecting and testing formats. It creates ZIP, 7z, tar, eight tarball formats, WIM, ISO and DMG, and edits all of them but DMG; ZIP and 7z optionally with a password (AES-256) and split into volumes.
 
 ### All five apps
 
