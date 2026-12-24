@@ -41,7 +41,7 @@
     },
     "editing": {
       "title": "Create & edit",
-      "description": "Create ZIP and 7z archives from scratch, add or delete files, and save. Compress straight from Finder. More formats on the way."
+      "description": "Create ZIP and 7z archives from scratch, add or delete files, and save. Compress straight from Finder."
     }
   },
   "formats": {
@@ -100,7 +100,7 @@
       },
       {
         "q": "Can MacPacker create archives?",
-        "a": "Yes — ZIP and 7z. MacPacker creates new ZIP and 7z archives from scratch, optionally split into volumes and protected with a password, adds or deletes files in an existing one and saves it, and compresses files and folders straight from Finder. It started as a browser and extractor, and write support for more formats is being developed in the open on GitHub."
+        "a": "Yes — ZIP and 7z. MacPacker creates new ZIP and 7z archives from scratch, optionally split into volumes and protected with a password, adds or deletes files in an existing one and saves it, and compresses files and folders straight from Finder."
       }
     ]
   },
@@ -177,7 +177,7 @@
     "feat3Title": "Selective extraction",
     "feat3Desc": "Individual files or folders can be extracted instead of the entire archive.",
     "feat4Title": "Create & edit ZIP and 7z archives",
-    "feat4Desc": "New ZIP and 7z archives can be created from scratch, split into volumes and protected with a password, and files can be added to or deleted from an existing archive and saved. Files and folders can also be compressed from Finder. Write support currently covers ZIP and 7z.",
+    "feat4Desc": "New ZIP and 7z archives can be created from scratch, split into volumes and protected with a password, and files can be added to or deleted from an existing archive and saved. Files and folders can also be compressed from Finder. Write support covers ZIP and 7z.",
     "scopeEyebrow": "Scope",
     "scopeTitle": "What it is, and what it will become",
     "scopeIsLabel": "What it is today",
@@ -189,11 +189,10 @@
     ],
     "scopeFutureLabel": "What it will become",
     "scopeFuture": [
-      "Write support for more formats than ZIP and 7z",
       "Richer editing — rename, reorder, and more",
       "Growing into a full general-purpose archive manager"
     ],
-    "scopeNote": "Write support — ZIP creation and editing in 0.18, passwords and split volumes in 1.0, 7z editing in 1.1 — is the foundation for general archive creation and management. More will follow, format by format.",
+    "scopeNote": "Write support — ZIP creation and editing in 0.18, passwords and split volumes in 1.0, 7z editing in 1.1 — is the foundation for general archive creation and management.",
     "formatsEyebrow": "Supported formats",
     "formatsTitle": "formats, one app",
     "fmtArchives": "Archives",
