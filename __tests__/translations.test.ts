@@ -145,11 +145,15 @@ describe("translation content", () => {
     }
   });
 
-  // the FAQ and the press kit still said 45 when the registry had 51
+  // The counts in the texts are typed by hand, so they can drift from the registry.
   it("states the format count as the registry has it", () => {
     const stated = [...JSON.stringify([en, zh]).matchAll(/(\d+) (?:archive and disk-image formats|formats|supported|种(?:压缩包和磁盘镜像)?(?:格式|"))/g)];
     expect(stated.length).toBeGreaterThan(5);
     for (const [match, n] of stated) expect(Number(n), match).toBe(formatCount);
+  });
+
+  it("lists only ZIP and 7z as written, which is all the released app writes", () => {
+    expect(writeExtensions).toEqual(["zip", "7z"]);
   });
 
   it("writes only formats the registry knows", () => {

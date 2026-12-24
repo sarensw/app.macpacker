@@ -1433,7 +1433,7 @@ export function getFormatBySlug(slug: string): FormatEntry | undefined {
 }
 
 /** Get all format slugs (for static path generation) */
-/** The extensions of a guide's format that MacPacker also creates, e.g. ["tar.gz"] for the gz guide. */
+/** The extensions of a guide's format that MacPacker also creates, e.g. ["7z"] for the 7z guide. */
 export function writtenExtensions(format: FormatEntry): string[] {
   return format.extensions
     .map((e) => e.slice(1).toLowerCase())

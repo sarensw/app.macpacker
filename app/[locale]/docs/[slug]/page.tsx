@@ -59,10 +59,9 @@ export default async function ArticlePage({
   const release = await getReleaseData(locale);
   const isZh = locale === "zh";
   const related = getLocalizedRelatedFormats(slug, locale);
-  // what MacPacker writes of this format: one bullet, if any; it edits all but DMG
+  // what MacPacker writes of this format: one bullet, if any
   const written = writtenExtensions(format);
   const creates = written.length ? [written.map((e) => `.${e}`).join(", ")] : [];
-  const edits = !written.includes("dmg");
 
   const baseUrl = SITE_URL;
 
@@ -252,7 +251,7 @@ export default async function ArticlePage({
                     "使用 Quick Look 预览文件而无需提取",
                     "通过拖放提取单个文件",
                     "导航嵌套的压缩包（压缩包中的压缩包）",
-                    ...creates.map((list) => `创建 ${list} 文件${edits ? "，也能在已有文件中添加或删除内容" : ""}`),
+                    ...creates.map((list) => `创建 ${list} 文件，也能在已有文件中添加或删除内容`),
                     "以原生 SwiftUI 界面享受流畅体验",
                   ]
                 : [
@@ -260,7 +259,7 @@ export default async function ArticlePage({
                     "Preview files with Quick Look without extracting",
                     "Extract individual files via drag and drop",
                     "Navigate nested archives (archives within archives)",
-                    ...creates.map((list) => `Create ${list} files${edits ? ", and add or delete files in existing ones" : ""}`),
+                    ...creates.map((list) => `Create ${list} files, and add or delete files in existing ones`),
                     "Enjoy a native SwiftUI interface that feels right at home on macOS",
                   ]
               ).map((item) => (

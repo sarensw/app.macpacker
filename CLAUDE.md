@@ -30,7 +30,7 @@ those before non-trivial work.
   Page sections live in `sections/home/*`; shared UI in `components/`.
 - **`lib/`** — `i18n.ts`, `release.ts` (live version + download URLs from the S3
   changelog / Sparkle appcast, with `release.fallback.json`), `formats*.ts`,
-  `format-chips.ts` (every count the site states, e.g. "51 formats under 78
+  `format-chips.ts` (every count the site states, e.g. "45 formats under 69
   extensions", comes from here, and `writeExtensions` lists what the app creates,
   after `CompressionOptions.Format` in the app). `format-registry.json` is a copy of
   the app's `Modules/Sources/Core/Formats/Catalog.json` (id, name, kind, extensions) —
