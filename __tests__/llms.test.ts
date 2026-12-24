@@ -42,10 +42,11 @@ describe("llms.txt builders", () => {
 
   it("states what MacPacker writes, in the matrix and the format list", () => {
     const full = buildLlmsFullTxt(releaseFixture);
-    for (const row of ["ZIP \\(\\.zip[^)]*\\)", "7z \\(\\.7z\\)", "TAR \\(\\.tar\\)", "ISO 9660 \\(\\.iso\\)", "Apple Disk Image \\([^)]*\\)", "Windows imaging \\([^)]*\\)"]) {
-      expect(full).toMatch(new RegExp(`^${row}: MacPacker yes/yes`, "m"));
-    }
+    // Only the ZIP and 7z rows may say that MacPacker writes the format.
+    const written = [...full.matchAll(/^(.+?) \(.*?\): MacPacker \w+\/(?:yes|partial)/gm)].map((m) => m[1]);
+    expect(new Set(written)).toEqual(new Set(["ZIP", "7z"]));
+    expect(full).toMatch(/^Brotli \(\.br\): MacPacker no\/no/m);
     expect(full).not.toMatch(/writes ZIP only/);
-    expect(buildLlmsTxt(releaseFixture)).toContain(`Creates (${writeExtensions.length}): zip, 7z, tar, tar.gz,`);
+    expect(buildLlmsTxt(releaseFixture)).toContain(`Creates (${writeExtensions.length}): zip, 7z. Edits both`);
   });
 });
